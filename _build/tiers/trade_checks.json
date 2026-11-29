@@ -9048,5 +9048,245 @@
   "trade": "Nail salon",
   "src": "Google listing category",
   "on": "2026-11-28"
+ },
+ "chuck-s-meats-deli-danville-va": {
+  "v": "restaurant",
+  "trade": "Butcher shop deli",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "ashley-s-diner-goldsboro-nc": {
+  "v": "restaurant",
+  "trade": "Diner",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "el-gallito-bakery-miami-fl": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "community-automotive-service-repair-burien-wa": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "fazio-s-pizza-italian-food-arnold-pa": {
+  "v": "restaurant",
+  "trade": "Pizza restaurant",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "caracas-bakery-coral-gables-coral-gables-fl": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "elizabeth-s-alterations-olathe-ks": {
+  "v": "tailor",
+  "trade": "Tailor",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "super-donut-schertz-tx": {
+  "v": "donut",
+  "trade": "Donut shop",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "awada-tailors-toledo-oh": {
+  "v": "tailor",
+  "trade": "Tailor",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "rose-boutique-houston-tx": {
+  "v": "boutique",
+  "trade": "Women's clothing store",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "h-i-autobody-seatown-autoworks-seattle-wa": {
+  "v": "autobody",
+  "trade": "Auto body shop",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "aa-auto-repair-transmission-la-mesa-ca": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "lioe-s-automotive-service-seattle-wa": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "lulu-s-thrift-shoppe-carbondale-co": {
+  "v": "thrift",
+  "trade": "Thrift store",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "helton-s-wrecker-repair-services-conway-ar": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "lisa-s-manicure-and-pedicure-spa-a-green-salon-toledo-oh": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "helen-s-alterations-port-charlotte-fl": {
+  "v": "tailor",
+  "trade": "Clothing alteration service",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "oak-st-hair-studio-frederick-co": {
+  "v": "salon",
+  "trade": "Hair salon",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "di-lishi-yogurt-coffee-smoothies-danville-danville-va": {
+  "v": "icecream",
+  "trade": "Frozen yogurt shop",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "alex-ivan-waynesboro-pa": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "raymond-s-paint-and-body-shop-douglasville-ga": {
+  "v": "autobody",
+  "trade": "Auto body shop",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "main-street-tattoo-yuma-az": {
+  "v": "tattoo",
+  "trade": "Tattoo shop",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "fly-boutique-miami-fl": {
+  "v": "boutique",
+  "trade": "Vintage clothing store",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "jester-s-lawnmower-shop-redlands-ca": {
+  "v": "smallengine",
+  "trade": "Lawn mower repair service",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "falls-church-antique-annex-falls-church-va": {
+  "v": "thrift",
+  "trade": "Antique store",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "wags-woofs-dog-grooming-service-hamilton-mt": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "r17-hair-lounge-harrison-ny": {
+  "v": "salon",
+  "trade": "Hair salon",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "el-tenampa-le-sueur-mn": {
+  "v": "restaurant",
+  "trade": "Restaurant",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "jr-s-auto-repair-llc-austell-ga": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "wildflower-bakery-llc-new-kensington-pa": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "suncoast-alteration-and-home-decor-punta-gorda-fl": {
+  "v": "tailor",
+  "trade": "Sewing shop",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "hubbards-automotive-lynchburg-va": {
+  "v": "transmission",
+  "trade": "Transmission shop",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "j-c-automotive-conway-ar": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "george-s-express-lawn-mower-el-cajon-ca": {
+  "v": "smallengine",
+  "trade": "Lawn mower repair service",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "sky-nails-ripon-ca": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "southern-hairitage-co-bullard-tx": {
+  "v": "salon",
+  "trade": "Hair salon",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "nail-care-albemarle-nc": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "kenny-s-auto-care-renton-wa": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "joe-son-hardwood-flooring-ltd-green-bay-wi": {
+  "v": "flooring",
+  "trade": "Wood floor refinishing service",
+  "src": "Google listing category",
+  "on": "2026-11-29"
+ },
+ "lee-s-market-perth-amboy-nj": {
+  "v": "restaurant",
+  "trade": "Breakfast restaurant",
+  "src": "Google listing category",
+  "on": "2026-11-29"
  }
 }
