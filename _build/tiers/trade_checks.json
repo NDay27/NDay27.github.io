@@ -9540,5 +9540,245 @@
   "trade": "Auto body shop",
   "src": "Google listing category",
   "on": "2026-11-30"
+ },
+ "tony-s-italian-restaurant-starke-fl": {
+  "v": "restaurant",
+  "trade": "Italian restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "all-american-services-of-georgia-covington-ga": {
+  "v": "hvac",
+  "trade": "HVAC contractor",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "tuan-auto-repair-st-paul-mn": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "golden-nails-spa-moscow-id": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "vivid-beauty-salon-allen-park-mi": {
+  "v": "salon",
+  "trade": "Beauty salon",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "chatty-s-fleetwood-pa": {
+  "v": "restaurant",
+  "trade": "Breakfast restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "coat-of-many-colors-bedford-tx": {
+  "v": "thrift",
+  "trade": "Thrift store",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "lawrence-towing-llc-indianapolis-in": {
+  "v": "towing",
+  "trade": "Towing service",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "blackhawk-welding-and-metal-fabrication-pinellas-park-fl": {
+  "v": "welding",
+  "trade": "Welder",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "under-the-gun-tattoo-studio-columbus-oh": {
+  "v": "tattoo",
+  "trade": "Tattoo shop",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "david-s-cafe-earlsboro-ok": {
+  "v": "restaurant",
+  "trade": "American restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "brooklyn-barber-shop-bound-brook-nj": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "paws-appeal-grooming-and-doggy-day-care-lake-elsinore-ca": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "collision-bonilla-minneapolis-mn": {
+  "v": "autobody",
+  "trade": "Auto body shop",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "red-dragon-tattoo-modesto-ca": {
+  "v": "tattoo",
+  "trade": "Tattoo shop",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "la-guelaguetza-esperanza-bakery-albertville-al": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "aps-appliances-racine-wi": {
+  "v": "appliance",
+  "trade": "Used appliance store",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "doggie-dream-salon-howell-township-nj": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "shaver-road-auto-services-portage-mi": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "oasis-root-coffee-and-kava-lounge-jupiter-fl": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "daves-towing-service-inc-smithfield-ri": {
+  "v": "towing",
+  "trade": "Towing service",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "the-hair-lounge-wyandotte-mi": {
+  "v": "salon",
+  "trade": "Hair salon",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "stryker-auto-service-st-paul-mn": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "elena-s-hair-salon-lodi-nj": {
+  "v": "salon",
+  "trade": "Hair salon",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "lam-son-tailor-indianapolis-in": {
+  "v": "tailor",
+  "trade": "Tailor",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "ye-olde-skull-tattoo-jackson-mi": {
+  "v": "tattoo",
+  "trade": "Tattoo shop",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "cedarburg-auto-repair-services-cedarburg-wi": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "matus-brothers-auto-body-bridgeport-pa": {
+  "v": "autobody",
+  "trade": "Auto body shop",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "tom-s-auto-service-covington-ga": {
+  "v": "auto",
+  "trade": "Car repair and maintenance service",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "pup-s-n-bubbles-pet-grooming-lake-elsinore-ca": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "transmissions-by-jeff-pacific-mo": {
+  "v": "transmission",
+  "trade": "Transmission shop",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "joyful-massage-lake-elsinore-ca": {
+  "v": "massage",
+  "trade": "Massage therapist",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "tommy-s-lawnmower-small-engine-repair-burleson-tx": {
+  "v": "smallengine",
+  "trade": "Lawn mower repair service",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "ea-beauty-studio-evans-ga": {
+  "v": "salon",
+  "trade": "Hair salon",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "tails-of-lake-norman-pet-spa-troutman-nc": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "nu-way-heating-air-conditioning-florissant-mo": {
+  "v": "hvac",
+  "trade": "HVAC contractor",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "born-2-lose-tattoos-modesto-ca": {
+  "v": "tattoo",
+  "trade": "Tattoo shop",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "am-tech-automotive-service-norristown-pa": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "hanford-trading-post-hanford-ca": {
+  "v": "thrift",
+  "trade": "Thrift store",
+  "src": "Google listing category",
+  "on": "2026-12-01"
+ },
+ "g-a-auto-repair-llc-portage-mi": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-01"
  }
 }
