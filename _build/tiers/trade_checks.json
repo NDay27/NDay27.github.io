@@ -9780,5 +9780,245 @@
   "trade": "Auto repair shop",
   "src": "Google listing category",
   "on": "2026-12-01"
+ },
+ "elm-st-bakery-everett-ma": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "flip-flops-nails-spa-sandy-ut": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "boutique-nail-bar-san-tan-valley-az": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "lovely-nails-sandy-oregon-sandy-or": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "j-a-nails-chisago-city-mn": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "gosselin-s-bakery-bangor-me": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "dazzle-nails-sandy-or": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "brentwood-alteration-tailoring-brentwood-mo": {
+  "v": "tailor",
+  "trade": "Clothing alteration service",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "richard-s-restaurant-marion-sc": {
+  "v": "restaurant",
+  "trade": "American restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "arina-s-alterations-tailor-shop-st-louis-mo": {
+  "v": "tailor",
+  "trade": "Tailor",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "valley-barber-shop-belgrade-mt": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "mccrum-s-bakery-elmwood-park-nj": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "b-b-small-engine-repair-greer-sc": {
+  "v": "smallengine",
+  "trade": "Small engine repair service",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "hong-s-alterations-bridal-formal-wear-logan-ut": {
+  "v": "tailor",
+  "trade": "Clothing alteration service",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "carmen-s-unisex-croton-on-hudson-ny": {
+  "v": "salon",
+  "trade": "Beauty salon",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "tink-s-antiques-pa-tamaqua-pa": {
+  "v": "thrift",
+  "trade": "Antique store",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "the-hair-shop-ingleside-tx": {
+  "v": "salon",
+  "trade": "Beauty salon",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "the-dog-house-pet-salon-queen-creek-az": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "champion-pet-lodge-warren-oh": {
+  "v": "petcare",
+  "trade": "Kennel",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "alterations-more-fountain-inn-sc": {
+  "v": "tailor",
+  "trade": "Clothing alteration service",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "v-vota-mechanical-inc-long-beach-ny": {
+  "v": "hvac",
+  "trade": "HVAC contractor",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "elmer-s-jewelry-los-angeles-ca": {
+  "v": "jewelry",
+  "trade": "Jewelry repair service",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "independent-mercedes-walnut-creek-ca": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "lincoln-brewhouse-lincoln-al": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "ee-electric-inc-san-jose-ca": {
+  "v": "electrical",
+  "trade": "Electrician",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "theresa-s-farmhouse-finds-reading-pa": {
+  "v": "furniture",
+  "trade": "Furniture store",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "c-c-kustoms-automotive-repair-diesel-and-performance-duncan-sc": {
+  "v": "auto",
+  "trade": "Mechanic",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "casa-colombia-restaurant-and-bakery-chelsea-ma": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "tootsie-s-pet-grooming-and-dog-training-burlington-nc": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "evans-small-engine-repair-anderson-sc": {
+  "v": "smallengine",
+  "trade": "Lawn mower repair service",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "armanios-upholstery-interior-llc-midland-park-nj": {
+  "v": "upholstery",
+  "trade": "Upholstery shop",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "como-en-casa-chelsea-ma": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "pawz-play-n-stay-milwaukie-or": {
+  "v": "petcare",
+  "trade": "Dog day care center",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "waldorf-auto-care-waldorf-md": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "oriental-massage-braselton-ga": {
+  "v": "massage",
+  "trade": "Massage therapist",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "animas-trading-co-durango-co": {
+  "v": "boutique",
+  "trade": "Clothing store",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "perfect-fit-tailor-shop-st-louis-mo": {
+  "v": "tailor",
+  "trade": "Tailor",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "hi-bob-korean-restaurant-donaldsonville-la": {
+  "v": "restaurant",
+  "trade": "Korean restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "r-c-automotive-tallmadge-oh": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-02"
+ },
+ "lepis-customs-auto-body-concord-ca": {
+  "v": "autobody",
+  "trade": "Auto body shop",
+  "src": "Google listing category",
+  "on": "2026-12-02"
  }
 }
