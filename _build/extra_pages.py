@@ -257,6 +257,45 @@ SCORE_FAQ = [
     ("Can I offer a discount for a Google review?", "No. Google's rules do not allow payment, discounts or free goods in exchange for a review. Ask every customer, and offer nothing in return."),
 ]
 
+HOLIDAY = """
+<p class="crumbs"><a href="/">Home</a> › Guides › Holiday hours on Google</p>
+<h1>How to set holiday hours on your Google listing</h1>
+<p class="lede">Around a holiday, Google puts a warning on business listings that haven't confirmed their hours: "Hours might differ". Customers read that as "they might be closed" and call someone else. <b>The fix is free and takes about a minute.</b></p>
+
+<h2>Check yours first</h2>
+<p>Search your own business name on Google. Look at the hours line. If you see "Hours might differ" or "Holiday hours" in a different color, Google is telling customers it isn't sure you're open.</p>
+
+<h2>Set them, step by step</h2>
+<ol class="steps">
+<li><b>Sign in</b> to the Google account that manages your business, then search your business name on Google or open the Google Maps app.</li>
+<li><b>Tap "Edit profile"</b>, then <b>"Hours"</b>.</li>
+<li><b>Find "Holiday hours"</b> (Google also calls them special hours). It lists the holidays coming up.</li>
+<li><b>For each one, choose Closed or enter the hours you'll be open.</b> If your hours that day are the same as normal, confirm them anyway. Confirming is what removes the warning.</li>
+<li><b>Save.</b> Changes usually show within minutes, though Google reviews some edits and that can take longer.</li>
+</ol>
+
+<h2>The days people forget</h2>
+<ul class="checks">
+<li>Christmas Eve and New Year's Eve, when many shops close early</li>
+<li>The day after Thanksgiving and the day after Christmas</li>
+<li>Monday holidays like Memorial Day and Labor Day</li>
+<li>Days you close for your own reasons: a vacation week, a trade show, a family event. Add those as special hours too.</li>
+</ul>
+
+<h2>Match it everywhere</h2>
+<p>If your Facebook page, your website and your voicemail say three different things, customers trust none of them. When you change holiday hours on Google, change them in the other places the same day.</p>
+
+<h2>While you're in there</h2>
+<p>Holiday hours are one of twelve things I check on a Google listing. The free score takes two minutes and tells you which three to fix first.</p>
+<div class="ctas"><a class="btn" href="/tools/google-listing-score/">Score my Google listing</a><a class="btn ghost" href="{M_GBP}">Have it done for me, $149</a></div>
+"""
+
+HOLIDAY_FAQ = [
+    ("Why does my Google listing say hours might differ?", "Google shows that note around holidays on listings that have not confirmed holiday hours. Setting or confirming your hours for that day removes it."),
+    ("Does it cost anything to set holiday hours on Google?", "No. Editing your Google Business Profile, including holiday hours, is free."),
+    ("Do I have to set holiday hours if I'm open as usual?", "Yes, confirm them. Google can't tell whether you're open, so it warns customers until you say so."),
+]
+
 PAGES = [
     ("/tools/missed-call-calculator/", "Missed-Call Cost Calculator for Small Businesses · Nolan Day Studio",
      "Free calculator: see roughly how much work missed calls may be costing your business each month, from your own numbers.", CALC_FAQ, CALC),
@@ -266,6 +305,8 @@ PAGES = [
      "Refer a small business that needs a website. When they become a paying client, Nolan Day Studio sends you $50 by Venmo or Cash App.", PARTNER_FAQ, PARTNERS),
     ("/guides/website-cost-small-business/", "How Much Does a Small Business Website Cost in 2026? · Nolan Day Studio",
      "Honest 2026 guide to small business website costs: DIY builders, freelancers, agencies and monthly services, plus hidden costs and questions to ask.", COST_FAQ, COST),
+    ("/guides/google-holiday-hours/", "How to Set Holiday Hours on Your Google Listing (Free Guide)",
+     "Step-by-step guide to setting holiday hours on your Google Business Profile so customers stop seeing the 'Hours might differ' warning.", HOLIDAY_FAQ, HOLIDAY),
     ("/guides/google-business-profile-setup/", "How to Set Up a Google Business Profile, Step by Step (Free Guide)",
      "Free step-by-step guide to creating and verifying your Google Business Profile, choosing categories, hiding your address and getting real reviews.", GBP_FAQ, GBP),
 ]

@@ -231,6 +231,7 @@ def related(current):
                         ("/tools/missed-call-calculator/", "Missed-call cost calculator"),
                         ("/guides/website-cost-small-business/", "What a small business website costs"),
                         ("/guides/google-business-profile-setup/", "Set up your Google listing (free guide)"),
+                        ("/guides/google-holiday-hours/", "Set holiday hours on Google (free guide)"),
                         ("/refer/", "Refer a business, get $50"),
                         ("/partners/", "White-label sites for agencies")]:
         if href != current:
