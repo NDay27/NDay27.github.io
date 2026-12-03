@@ -296,3 +296,4 @@ html:not(.js) .ink .d{stroke-dashoffset:0}
 html:not(.js) .layer-step{opacity:1}
 html:not(.js) .compare .sketch{clip-path:inset(0 50% 0 0)}
 .svc .pic picture,.frame picture{display:block;height:100%}
+.qpage .dock{display:none!important}
