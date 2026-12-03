@@ -257,7 +257,7 @@
   <h2 class="rv" id="closeH">Let's put it online today.</h2>
   <p class="sub rv" style="margin:0 auto 6px">One tap starts it. You still pay only after you approve it.</p>
   <div class="ctas rv"><a class="btn shop" id="closeYes" href="/yes/">Make it mine</a><a class="btn ghost" id="proposalLink" href="/proposal/">See the full proposal</a></div>
-  <p class="fine rv" id="contactLine">Questions first? Email <a href="mailto:hanbackj1@gmail.com">hanbackj1@gmail.com</a> or reply to my text.</p>
+  <p class="fine rv" id="contactLine">Questions first? <a id="askText" href="sms:+13092167131">Text me at (309) 216-7131</a> or email <a href="mailto:hanbackj1@gmail.com">hanbackj1@gmail.com</a>. It's just me, so you get a straight answer.</p>
 </div></section>
 </main>
 
@@ -401,6 +401,9 @@ var dock=$("dock");window.addEventListener("scroll",function(){dock.classList.to
 
 NDS.loadShop().then(function(shop){
   NDS.applyColors(shop.colors);render(shop);NDS.count("m-",shop.slug);
+  /* A question is one tap away: their Messages app opens with the shop already named. */
+  var ask=$("askText"),sms=NDS.smsLink("Hi Nolan, this is "+(shop.name||"")+". Question about my site: ");
+  if(ask){if(sms){ask.href=sms;ask.textContent="Text me at "+NDS.STUDIO.phone;ask.addEventListener("click",function(){NDS.count("mt-",shop.slug)})}else ask.replaceWith(document.createTextNode("Reply to my text"))}
 });
 })();
 </script>

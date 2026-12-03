@@ -10,6 +10,8 @@
     owner: "Nolan Day",
     town: "Morton, Illinois",
     email: "hanbackj1@gmail.com",
+    // The number shops text. Blank hides every "Text Nolan" button.
+    phone: "(309) 216-7131",
     // Payment handles. Fill these in once and every pay button on every page appears. Blank hides them.
     venmo: "@NolanDay1",
     cashapp: "$NolanDay2",
@@ -152,6 +154,13 @@
     };
   }
 
+  /* Opens the visitor's own Messages app with a text to Nolan already written. "?&body=" is the one
+     spelling both iPhone and Android accept. Returns "" when no number is set, so callers can hide the button. */
+  function smsLink(body) {
+    var d = String(STUDIO.phone || "").replace(/\D/g, ""); if (d.length === 10) d = "1" + d;
+    return d ? "sms:+" + d + "?&body=" + encodeURIComponent(body || "") : "";
+  }
+
   function copy(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
     return Promise.resolve(legacyCopy(text));
@@ -179,5 +188,5 @@
 
   w.NDS = { STUDIO: STUDIO, PLANS: PLANS, PLAN_ORDER: PLAN_ORDER, clean: clean, params: params, money: money, digits: digits,
     firstName: firstName, loadShop: loadShop, parseShop: parseShop, sender: sender, contactName: contactName, count: count,
-    payLinks: payLinks, applyColors: applyColors, composeLinks: composeLinks, copy: copy, link: link, planFromParam: planFromParam };
+    payLinks: payLinks, applyColors: applyColors, composeLinks: composeLinks, smsLink: smsLink, copy: copy, link: link, planFromParam: planFromParam };
 })(window);
