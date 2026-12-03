@@ -140,8 +140,10 @@ p{margin:0;text-wrap:pretty}
 .shot figcaption,.shot .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(10,9,7,.78));font:500 14.5px/1.35 var(--text)}
 .shot .cap small{display:block;color:var(--muted-d);font-size:12.5px;margin-top:2px}
 @media (hover:hover){.shot:hover img{transform:scale(1.04)}}
-.w1{grid-column:span 7;aspect-ratio:1263/946}.w2{grid-column:span 5;aspect-ratio:3/4}.w3{grid-column:span 7;aspect-ratio:933/560}.w4{grid-column:span 5;aspect-ratio:1}
-@media (max-width:760px){.work{grid-template-columns:1fr 1fr}.w1,.w3{grid-column:span 2}.w2,.w4{grid-column:span 1;aspect-ratio:3/4}}
+.work{grid-auto-rows:clamp(260px,34vw,500px)}
+.w1,.w3{grid-column:span 7}.w2,.w4{grid-column:span 5}
+.shot picture{display:block;height:100%}
+@media (max-width:760px){.work{grid-template-columns:1fr 1fr;grid-auto-rows:auto}.w1,.w3{grid-column:span 2;aspect-ratio:4/3}.w2,.w4{grid-column:span 1;aspect-ratio:3/4}}
 .credit{margin-top:16px;font-size:13px;color:var(--muted)}
 
 /* steps */
@@ -293,3 +295,4 @@ html:not(.js) .rv,html:not(.js) .mask,html:not(.js) .words .w>span,html:not(.js)
 html:not(.js) .ink .d{stroke-dashoffset:0}
 html:not(.js) .layer-step{opacity:1}
 html:not(.js) .compare .sketch{clip-path:inset(0 50% 0 0)}
+.svc .pic picture,.frame picture{display:block;height:100%}
