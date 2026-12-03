@@ -58,9 +58,21 @@ PARTNERS = """
 <li><b>You get $50</b> once they've paid me at least $300: the one-time Essential site, or their third month on a $99-a-month plan.</li>
 </ol>
 
+<h2>A message you can forward</h2>
+<p>Copy this, change the names, and send it. It takes about ten seconds.</p>
+<div class="card copybox">
+<p id="fwd">Hey [name], you mentioned your website. A guy I know in Morton, Nolan Day, builds them for small businesses. He makes a free preview of your actual site first, so you see it before you spend anything. It's $99 a month with nothing down, or $300 one time. Want me to connect you two by email?</p>
+<button class="btn ghost" type="button" id="fwdbtn">Copy the message</button>
+</div>
+<p class="fine">Tell them you'd get a thank-you from me if they sign up. People appreciate knowing.</p>
+<script>
+(function(){var b=document.getElementById("fwdbtn");if(!b)return;b.addEventListener("click",function(){var t=document.getElementById("fwd").textContent;function done(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy the message"},1800)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){})}else{var r=document.createRange();r.selectNodeContents(document.getElementById("fwd"));var s=getSelection();s.removeAllRanges();s.addRange(r)}})})();
+</script>
+
 <h2>What your clients get</h2>
 <ul class="checks">
-<li>Starter Site: $0 down and $99 a month, or $300 one time, live within 2 days of their yes</li>
+<li>Starter Site: $0 down and $99 a month, or $300 one time, live the same day they say yes</li>
 <li>Custom sites from $750 to $1,500 one time</li>
 <li>Phone Desk, an AI receptionist for missed calls, from $197 a month</li>
 <li>A free preview first, everything by email, and plain-language pricing</li>
@@ -166,9 +178,90 @@ GBP_FAQ = [
     ("How do I get more Google reviews?", "Copy your review link from the profile and send it to happy customers after each job. Never buy or write reviews."),
 ]
 
+SCORE = r"""
+<p class="crumbs"><a href="/">Home</a> › Free tools › Google listing score</p>
+<h1>Score your Google listing in two minutes</h1>
+<p class="lede">Open your business on Google in another tab, then tap yes or no on twelve questions. You get a score out of 100 and the three fixes worth doing first. <b>Nothing you tap is sent anywhere.</b></p>
+
+<form id="gls" class="gls" onsubmit="return false" aria-label="Google listing check">
+<ol id="glsq" class="glsq"></ol>
+</form>
+
+<div class="card glsout" id="glsout" role="status" aria-live="polite">
+<p class="glsleft" id="glsleft">12 questions left</p>
+<div id="glsres" hidden>
+<p class="fine" style="margin:0">Your listing scores</p>
+<p class="result"><span id="glsnum">0</span><small> / 100</small></p>
+<div class="glsbar" aria-hidden="true"><i id="glsfill"></i></div>
+<p id="glsband"></p>
+<div id="glsfixwrap"><h3>Fix these first</h3>
+<ol class="steps" id="glsfix"></ol></div>
+<div class="ctas"><a class="btn" id="glsmail" href="{M_GBP}">Email me my score for a free fix list</a></div>
+<p class="fine">The button opens an email with your score and the items you missed. Add your business name and town, send it, and I'll look at your real listing and write back what I'd change, in plain words. Free, no call.</p>
+</div>
+</div>
+<p class="fine">The points are my own judgment of what helps a customer choose you. They are not Google's formula, and no score can promise a ranking.</p>
+
+<h2>Want it done for you?</h2>
+<p>The Google listing fix-up is <b>$149 one time</b>: hours, categories, services, photos and description cleaned up, plus a review link and QR code to share. It's included free with every Starter Site.</p>
+<div class="ctas"><a class="btn ghost" href="{M_GBP}">Ask about the fix-up</a><a class="btn ghost" href="/guides/google-business-profile-setup/">Read the free setup guide</a></div>
+{OFFERS}
+<script>
+(function(){
+  var Q=[
+    ["own",15,"Can you sign in and edit your listing?","Claim it: search your business name on Google, tap \"Own this business?\" and follow the steps. Until you do, anyone can suggest changes to it."],
+    ["cat",15,"Is the main category the closest match to the work you most want?","Change the primary category to the one that names your main job, like \"Plumber\" or \"Auto body shop\". Put the others as extra categories."],
+    ["phone",10,"Is the phone number right, and does someone answer it?","Fix the number, then call it from another phone. A wrong or dead number loses the customer on the spot."],
+    ["hours",8,"Are the hours right, including the next holiday?","Update regular hours and add holiday hours. Google shows a warning when holiday hours are missing."],
+    ["svc",8,"Are your services listed, each with a short description?","Add each service with one or two plain sentences: what it is and who it's for."],
+    ["photos",8,"Are there at least ten real photos, with one added in the last three months?","Add photos of finished work, your truck or storefront and your team. Phone photos are fine. Add a few each month."],
+    ["area",7,"Is your address or service area set the way you actually work?","If customers come to you, show the address. If you go to them, set the towns you serve and hide a home address."],
+    ["site",7,"Does the website button go to a working page of your own?","Link your own site, not a Facebook page or a directory. If the link is broken or missing, people stop there."],
+    ["recent",7,"Has a customer left a review in the last three months?","Copy your review link from the listing and text it to your next few happy customers the day you finish the job. Ask everyone, and never offer anything in return."],
+    ["name",5,"Is the name exactly what's on your sign or truck, with no extra words?","Remove added words like the town or \"best\". Extra keywords break Google's rules and can get a listing suspended."],
+    ["desc",5,"Does the description say what you do and where, in plain words?","Write three or four sentences a customer would understand: the work, the towns, how to reach you."],
+    ["reply",5,"Have you replied to your reviews, good and bad?","Reply to each one in a sentence or two. Thank the good ones by name. Answer a bad one calmly and offer to fix it."]
+  ];
+  var ol=document.getElementById("glsq"),ans={};
+  Q.forEach(function(q,i){
+    var li=document.createElement("li");
+    li.innerHTML='<fieldset><legend>'+q[2]+'</legend><div class="glsyn"><label><input type="radio" name="'+q[0]+'" value="1"><span>Yes</span></label><label><input type="radio" name="'+q[0]+'" value="0"><span>No or not sure</span></label></div></fieldset>';
+    ol.appendChild(li);
+  });
+  var base=document.getElementById("glsmail").getAttribute("href").split("?")[0];
+  function run(){
+    var done=0,score=0,miss=[];
+    Q.forEach(function(q){if(q[0] in ans){done++;if(ans[q[0]])score+=q[1];else miss.push(q)}});
+    var left=Q.length-done,l=document.getElementById("glsleft"),r=document.getElementById("glsres"),o=document.getElementById("glsout"),was=o.className.indexOf("done")>-1;
+    o.className="card glsout"+(left?"":" done");
+    if(left){l.hidden=false;r.hidden=true;l.textContent=left+(left===1?" question left":" questions left");return}
+    l.hidden=true;r.hidden=false;
+    document.getElementById("glsnum").textContent=score;
+    document.getElementById("glsfill").style.width=score+"%";
+    document.getElementById("glsband").textContent=score>=90?"That's a well-kept listing. Keep adding photos and asking for reviews.":score>=70?"Solid, with a few gaps a customer would notice.":score>=45?"Customers can find you, but the listing is leaving doubts. The fixes below are quick.":"This listing is costing you calls. Start at the top of the list below.";
+    var fx=document.getElementById("glsfix");fx.innerHTML="";
+    miss.slice(0,3).forEach(function(q){var li=document.createElement("li");li.textContent=q[3];fx.appendChild(li)});
+    document.getElementById("glsfixwrap").hidden=!miss.length;
+    var body="Business name: \nTown: \n\nMy Google listing score: "+score+" / 100\nWhat I answered no to:\n"+(miss.length?miss.map(function(q){return "- "+q[2]}).join("\n"):"- nothing")+"\n\n(from seo-tools-google-listing-score)";
+    if(!was&&o.scrollIntoView){o.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+    document.getElementById("glsmail").setAttribute("href",base+"?subject="+encodeURIComponent("My Google listing score: "+score)+"&body="+encodeURIComponent(body));
+  }
+  ol.addEventListener("change",function(e){var t=e.target;if(t&&t.name){ans[t.name]=t.value==="1";run()}});
+})();
+</script>
+"""
+
+SCORE_FAQ = [
+    ("Is the Google listing score free?", "Yes. The check runs in your browser and nothing you tap is sent anywhere. If you email your score, Nolan Day Studio writes back a free fix list for your listing."),
+    ("Does a higher score mean I rank higher on Google?", "No one can promise that. The score measures whether your listing gives a customer what they need to choose you: the right category, a working number, correct hours, photos and recent reviews."),
+    ("Can I offer a discount for a Google review?", "No. Google's rules do not allow payment, discounts or free goods in exchange for a review. Ask every customer, and offer nothing in return."),
+]
+
 PAGES = [
     ("/tools/missed-call-calculator/", "Missed-Call Cost Calculator for Small Businesses · Nolan Day Studio",
      "Free calculator: see roughly how much work missed calls may be costing your business each month, from your own numbers.", CALC_FAQ, CALC),
+    ("/tools/google-listing-score/", "Free Google Listing Score for Small Businesses · Nolan Day Studio",
+     "Free two-minute check: answer twelve yes or no questions about your Google Business Profile and get a score out of 100 with the three fixes to do first.", SCORE_FAQ, SCORE),
     ("/refer/", "Referral Partners: Earn $50 per Client · Nolan Day Studio",
      "Refer a small business that needs a website. When they become a paying client, Nolan Day Studio sends you $50 by Venmo or Cash App.", PARTNER_FAQ, PARTNERS),
     ("/guides/website-cost-small-business/", "How Much Does a Small Business Website Cost in 2026? · Nolan Day Studio",

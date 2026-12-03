@@ -48,9 +48,9 @@ FOOT = """
 </ul>
 </main>
 <footer class="wrap"><span>© 2026 Nolan Day Studio · Morton, IL · websites for small businesses, all by email</span><span><a href="mailto:{email}">{email}</a></span></footer>
-</body>
-</html>
 """
+
+COUNT = '<script>/*nds-count*/(function(){try{var ls=function(){try{return localStorage.getItem("nds_nc")}catch(e){return null}};if(location.hash==="#nc"){try{localStorage.setItem("nds_nc","1")}catch(e){}}if(navigator.webdriver||ls())return;var p=location.pathname.replace(/index\\.html$/,"").replace(/^\\/+|\\/+$/g,"");var k=p?(p.indexOf("p/")===0?p.split("/").pop():p.replace(/[^A-Za-z0-9]+/g,"-")):"home";k=k.slice(0,60);if(k.length<3)k="pg-"+k;fetch("https://abacus.jasoncameron.dev/hit/ndstudio/"+k,{keepalive:true}).catch(function(){})}catch(e){}})();</script>'
 
 TOWNS = [
     ("morton", "Morton", "the Pumpkin Capital, and my home town",
@@ -71,6 +71,18 @@ TOWNS = [
     ("bloomington-normal", "Bloomington-Normal", "a busy twin-city market",
      ["Bloomington", "Normal", "Downs", "Hudson", "Heyworth"],
      "Bloomington-Normal is within driving distance of Morton for an in-person look at your preview, though most owners just do it by email."),
+    ("tremont", "Tremont", "home of the Turkey Festival, ten minutes down Route 9",
+     ["Tremont", "Morton", "Mackinaw", "Hopedale", "Delavan"],
+     "Tremont is ten minutes from Morton, so I can stop by with your preview on my phone, or we can do it all by email."),
+    ("metamora", "Metamora", "the Woodford County town around the old courthouse square",
+     ["Metamora", "Germantown Hills", "Washington", "Eureka", "Roanoke"],
+     "Metamora is a short drive from Morton, so meeting in person is easy if you'd like, or we can keep it to email."),
+    ("chillicothe", "Chillicothe", "on the river, north of Peoria",
+     ["Chillicothe", "Rome", "Dunlap", "Mossville", "Lacon"],
+     "Chillicothe is within driving distance of Morton if you'd like to look at your preview together, though most owners do it by email."),
+    ("eureka", "Eureka", "the Woodford County seat and a college town",
+     ["Eureka", "Goodfield", "Roanoke", "Secor", "Washington"],
+     "Eureka is a short drive from Morton, so we can meet in person if you'd like, or do the whole thing by email."),
 ]
 
 # slug, name, plural noun, what customers want, sections, phone angle, sample (path,label) or None, faq list
@@ -126,6 +138,34 @@ TRADES = [
      "After a storm, Phone Desk answers the calls you can't get to, takes the address and what fell, and sends you the list in order.",
      ("samples/prairie-lawn-co/", "Prairie Lawn Co. sample"),
      [("Do you offer emergency messaging on the site?", "If you take emergency jobs, the site says so plainly with your number. If you don't, it won't pretend you do.")]),
+    ("painters", "Painting", "painters",
+     "People hiring a painter want to see finished rooms and houses before they call. If the only place your work lives is your camera roll, the painter with photos on a website gets the estimate request.",
+     ["Interior, exterior, cabinets and deck work as separate, plain sections", "A photo gallery of finished jobs, with before and after pairs if you have them", "The towns you cover", "How estimates work and whether they're free", "A tap-to-call bar that stays on screen", "A short estimate request form with room for a photo"],
+     "You can't answer with a roller in your hand. Phone Desk answers the calls you miss, takes the address and what needs painting, and sends you a summary so you can call back at lunch.",
+     ("samples/oak-ridge-builders/", "Oak Ridge Builders sample"),
+     [("I don't have many photos. Is that a problem?", "No. Send what you have, even five phone photos. I'll build the gallery so new jobs are easy to add, and you can text me photos as you finish work."),
+      ("Can it show that I'm insured?", "Yes. I'll state it the way you give it to me in writing. I won't add licenses or insurance claims you haven't confirmed.")]),
+    ("auto-body", "Auto Body", "auto body and dent repair shops",
+     "After a fender bender or a hailstorm, a driver searches on their phone, usually standing next to the car. They want to know three things fast: do you fix this, where are you, and can they get an estimate.",
+     ["Collision, dent, paint and glass work in plain words", "How estimates work, and whether a photo estimate is possible", "Insurance claims: which ones you work with, stated only as you tell me", "Shop address with a map button, and your hours", "A tap-to-call bar that stays on screen", "An estimate form where the driver can describe the damage"],
+     "Estimate calls come in while you're in the booth. Phone Desk answers the calls you miss, takes the vehicle and the damage, and sends you a summary to call back.",
+     None,
+     [("Can customers send photos of the damage?", "Yes. The estimate form can ask them to email or text photos to the number you choose. Nothing is stored on the site."),
+      ("Do you list the insurers we work with?", "Only if you give me the list in writing. I won't imply a direct-repair relationship you don't have.")]),
+    ("concrete", "Concrete", "concrete and masonry contractors",
+     "Driveways, patios and stonework are big purchases, so homeowners look hard before they call. They want photos of finished work near them and a clear way to ask for a bid.",
+     ["Driveways, patios, sidewalks, steps and stone or brick work as separate sections", "A photo gallery of finished jobs", "The towns you pour or build in", "Your season, and how far ahead you're booking, if you want it shown", "A tap-to-call bar that stays on screen", "A bid request form with the job size and address"],
+     "Nobody answers the phone in the middle of a pour. Phone Desk answers the calls you miss, takes the address and the job, and sends you a summary so you can call back when the truck leaves.",
+     ("samples/oak-ridge-builders/", "Oak Ridge Builders sample"),
+     [("Most of my work is word of mouth. Do I need a site?", "People you're referred to still look you up before they call. A page with your photos and number confirms they've found the right contractor."),
+      ("Can I update it in the off season?", "Yes. Small edits are included on the monthly plan, so send me new photos or a changed service list any time.")]),
+    ("handyman", "Handyman", "handyman services",
+     "People looking for a handyman have a list of small jobs and no idea who takes them. A site that says exactly what you do, what you don't, and where you work gets the call instead of the scroll.",
+     ["The jobs you take, as a plain list", "The jobs you don't take, so the wrong calls stop", "Your service area as a list of towns", "How you price: hourly, by the job, or a minimum, only if you want it shown", "A tap-to-call bar that stays on screen", "A request form where they can list their jobs"],
+     "You're on a ladder when the phone rings. Phone Desk answers the calls you miss, takes the address and the job list, and sends you a summary to call back.",
+     ("samples/oak-ridge-builders/", "Oak Ridge Builders sample"),
+     [("Should I put prices on the site?", "Only if you want to. A minimum charge or an hourly rate cuts down on calls that were never going to fit, but plenty of owners leave prices off."),
+      ("I only want to work in two or three towns. Can it say that?", "Yes. The service area section lists exactly the towns you name.")]),
 ]
 
 
@@ -187,7 +227,8 @@ def related(current):
         href = "/for/%s/" % t[0]
         if href != current:
             items.append('<li><a href="%s">Websites for %s</a></li>' % (href, esc(t[2])))
-    for href, label in [("/tools/missed-call-calculator/", "Missed-call cost calculator"),
+    for href, label in [("/tools/google-listing-score/", "Score your Google listing (free, 2 minutes)"),
+                        ("/tools/missed-call-calculator/", "Missed-call cost calculator"),
                         ("/guides/website-cost-small-business/", "What a small business website costs"),
                         ("/guides/google-business-profile-setup/", "Set up your Google listing (free guide)"),
                         ("/refer/", "Refer a business, get $50"),
@@ -209,7 +250,7 @@ def page(path, title, desc, schema, body):
     url = SITE + path
     src = "seo-" + path.strip("/").replace("/", "-")
     return HEAD.format(title=esc(title), desc=esc(desc), url=url, site=SITE, schema=schema,
-                       start=start_link(src)) + body + FOOT.format(links=related(path), email=EMAIL)
+                       start=start_link(src)) + body + FOOT.format(links=related(path), email=EMAIL) + COUNT + "\n</body>\n</html>\n"
 
 
 def town_page(t):
@@ -219,7 +260,7 @@ def town_page(t):
     faqs = [
         ("How much does a website cost in %s?" % name, "With me, a Starter Site is $0 down and $99 a month, or $300 one time for the Essential site. Bigger custom sites are $750 to $1,500 one time. You see a free preview before paying anything."),
         ("Do I have to meet in person?", "No. " + meet),
-        ("How fast can my site be live?", "A Starter Site goes live within 2 days of your yes, once I have your details."),
+        ("How fast can my site be live?", "A Starter Site can go live the same day you say yes, once I have your details."),
         ("Do you only work with %s businesses?" % name, "No. I build for small businesses across Central Illinois and the rest of the US, but I'm local to the Peoria area."),
     ]
     trades = "".join('<li><a href="/for/%s/">%s</a></li>' % (tr[0], esc(tr[2][0].upper() + tr[2][1:])) for tr in TRADES)
