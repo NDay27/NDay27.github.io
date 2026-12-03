@@ -36,6 +36,18 @@
 <li><b>You get $50</b> once they've paid me at least $300: the one-time Essential site, or their third month on a $99-a-month plan.</li>
 </ol>
 
+<h2>A message you can forward</h2>
+<p>Copy this, change the names, and send it. It takes about ten seconds.</p>
+<div class="card copybox">
+<p id="fwd">Hey [name], you mentioned your website. A guy I know in Morton, Nolan Day, builds them for small businesses. He makes a free preview of your actual site first, so you see it before you spend anything. It's $99 a month with nothing down, or $300 one time. Want me to connect you two by email?</p>
+<button class="btn ghost" type="button" id="fwdbtn">Copy the message</button>
+</div>
+<p class="fine">Tell them you'd get a thank-you from me if they sign up. People appreciate knowing.</p>
+<script>
+(function(){var b=document.getElementById("fwdbtn");if(!b)return;b.addEventListener("click",function(){var t=document.getElementById("fwd").textContent;function done(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy the message"},1800)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){})}else{var r=document.createRange();r.selectNodeContents(document.getElementById("fwd"));var s=getSelection();s.removeAllRanges();s.addRange(r)}})})();
+</script>
+
 <h2>What your clients get</h2>
 <ul class="checks">
 <li>Starter Site: $0 down and $99 a month, or $300 one time, live the same day they say yes</li>
@@ -60,6 +72,10 @@
 <li><a href="/websites/pekin-il/">Websites in Pekin</a></li>
 <li><a href="/websites/washington-il/">Websites in Washington</a></li>
 <li><a href="/websites/bloomington-normal-il/">Websites in Bloomington-Normal</a></li>
+<li><a href="/websites/tremont-il/">Websites in Tremont</a></li>
+<li><a href="/websites/metamora-il/">Websites in Metamora</a></li>
+<li><a href="/websites/chillicothe-il/">Websites in Chillicothe</a></li>
+<li><a href="/websites/eureka-il/">Websites in Eureka</a></li>
 <li><a href="/for/hvac/">Websites for HVAC companies</a></li>
 <li><a href="/for/plumbers/">Websites for plumbers</a></li>
 <li><a href="/for/roofers/">Websites for roofers</a></li>
@@ -68,6 +84,11 @@
 <li><a href="/for/cleaning/">Websites for cleaning businesses</a></li>
 <li><a href="/for/lawn-care/">Websites for lawn care and landscaping companies</a></li>
 <li><a href="/for/tree-service/">Websites for tree service companies</a></li>
+<li><a href="/for/painters/">Websites for painters</a></li>
+<li><a href="/for/auto-body/">Websites for auto body and dent repair shops</a></li>
+<li><a href="/for/concrete/">Websites for concrete and masonry contractors</a></li>
+<li><a href="/for/handyman/">Websites for handyman services</a></li>
+<li><a href="/tools/google-listing-score/">Score your Google listing (free, 2 minutes)</a></li>
 <li><a href="/tools/missed-call-calculator/">Missed-call cost calculator</a></li>
 <li><a href="/guides/website-cost-small-business/">What a small business website costs</a></li>
 <li><a href="/guides/google-business-profile-setup/">Set up your Google listing (free guide)</a></li>
