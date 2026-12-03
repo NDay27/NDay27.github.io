@@ -10020,5 +10020,246 @@
   "trade": "Auto body shop",
   "src": "Google listing category",
   "on": "2026-12-02"
+ },
+ "hoge-s-east-liverpool-oh": {
+  "v": "restaurant",
+  "trade": "American restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "candle-light-bakery-norwalk-ca": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "nails-4-you-belton-mo": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "bx-cuts-barbershop-inc-deland-florida-deland-fl": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "the-suit-outlet-melvindale-mi": {
+  "v": "boutique",
+  "trade": "Men's clothing store",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "allan-tailoring-sterling-heights-mi": {
+  "v": "tailor",
+  "trade": "Tailor",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "l-b-donuts-catering-east-liverpool-oh": {
+  "v": "restaurant",
+  "trade": "Restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "the-blue-stone-alamogordo-nm": {
+  "v": "jewelry",
+  "trade": "Jewelry store",
+  "src": "Google listing category",
+  "on": "2026-12-03",
+  "name_ok": true
+ },
+ "the-house-of-ink-monroe-nc": {
+  "v": "tattoo",
+  "trade": "Tattoo shop",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "eat-your-heart-out-ii-poway-ca": {
+  "v": "restaurant",
+  "trade": "Sandwich shop",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "lumpia-house-poway-ca": {
+  "v": "restaurant",
+  "trade": "Restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "martin-s-cakes-and-bakery-long-beach-ca": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "shallotte-discount-towing-and-winching-supply-nc": {
+  "v": "towing",
+  "trade": "Towing service",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "bayshore-auto-service-inc-keyport-nj": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "shoreline-barbell-club-port-isabel-tx": {
+  "v": "gym",
+  "trade": "Gym",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "gary-s-auto-tech-ii-southfield-mi": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "seans-lawns-nefl-jacksonville-beach-fl": {
+  "v": "lawn",
+  "trade": "Lawn care service",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "traditional-thai-massage-bullhead-city-az": {
+  "v": "massage",
+  "trade": "Massage therapist",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "doll-babee-cheesecakes-lakewood-ca": {
+  "v": "cake",
+  "trade": "Cake shop",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "joyce-bakery-norwalk-ca": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "dan-s-auto-newton-nj": {
+  "v": "muffler",
+  "trade": "Muffler shop",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "depriest-massage-fort-mohave-az": {
+  "v": "massage",
+  "trade": "Massage therapist",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "john-s-barber-shop-deland-fl": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "nikki-s-massage-spa-manassas-va": {
+  "v": "massage",
+  "trade": "Massage spa",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "nostalgia-vintage-and-things-llc-lake-elmo-mn": {
+  "v": "thrift",
+  "trade": "Antique store",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "h-d-hair-studio-tigard-or": {
+  "v": "salon",
+  "trade": "Beauty salon",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "red-clay-coffee-greer-sc": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "happy-hair-salon-des-moines-wa": {
+  "v": "salon",
+  "trade": "Hair salon",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "boomer-auto-repair-claremore-ok": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "jenny-s-donuts-croissants-bellflower-ca": {
+  "v": "donut",
+  "trade": "Donut shop",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "vintage-saddle-coffee-co-greer-sc": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "infamous-tattoo-inc-middletown-de": {
+  "v": "tattoo",
+  "trade": "Tattoo shop",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "murray-s-body-shop-llc-tipton-in": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "calistoga-auto-repair-hidden-valley-lake-ca": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "mandrell-s-body-paint-shop-pomona-ca": {
+  "v": "autobody",
+  "trade": "Auto body shop",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "usa-nails-holly-springs-ms": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "a-mobile-auto-glass-claremore-ok": {
+  "v": "autoglass",
+  "trade": "Auto glass shop",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "harrison-health-services-inc-harrison-nj": {
+  "v": "massage",
+  "trade": "Massage therapist",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "pasquale-brothers-auto-body-medford-ma": {
+  "v": "autobody",
+  "trade": "Auto body shop",
+  "src": "Google listing category",
+  "on": "2026-12-03"
+ },
+ "superior-gm-transmission-rebuilders-claremore-ok": {
+  "v": "transmission",
+  "trade": "Transmission shop",
+  "src": "Google listing category",
+  "on": "2026-12-03"
  }
 }
