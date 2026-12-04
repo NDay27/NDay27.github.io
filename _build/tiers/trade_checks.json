@@ -10261,5 +10261,245 @@
   "trade": "Transmission shop",
   "src": "Google listing category",
   "on": "2026-12-03"
+ },
+ "sue-n-carol-s-kitchen-texarkana-ar": {
+  "v": "restaurant",
+  "trade": "American restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "pointers-bar-and-lounge-waynesboro-ga": {
+  "v": "restaurant",
+  "trade": "American restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "forever-antiques-farmington-mo": {
+  "v": "thrift",
+  "trade": "Antique store",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "the-parrish-house-adel-ga": {
+  "v": "restaurant",
+  "trade": "Southern restaurant (US)",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "him-her-boutique-new-albany-in": {
+  "v": "boutique",
+  "trade": "Clothing store",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "java-island-erie-co": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "lake-auto-repair-muffler-euclid-oh": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "claude-s-auto-services-st-louis-mo": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "wiredcoffeeespress-kannapolis-nc": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "fisher-s-restaurant-carroll-oh": {
+  "v": "restaurant",
+  "trade": "American restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "shear-design-salon-ocean-springs-ms": {
+  "v": "salon",
+  "trade": "Hair salon",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "tom-s-star-smog-auto-repair-registration-services-oakdale-ca": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "groomer-has-it-nashville-tn": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "garys-engine-repair-keller-tx": {
+  "v": "smallengine",
+  "trade": "Lawn mower repair service",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "chu-s-tailor-alterations-carrollton-tx": {
+  "v": "tailor",
+  "trade": "Tailor",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "scooby-pet-salon-fort-myers-fl": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "the-hairy-paw-inn-moore-ok": {
+  "v": "petcare",
+  "trade": "Dog day care center",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "schaefer-auto-care-st-louis-mo": {
+  "v": "auto",
+  "trade": "Car repair and maintenance service",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "michael-s-auto-body-beverly-ma": {
+  "v": "autobody",
+  "trade": "Auto body shop",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "northern-thrift-endicott-ny": {
+  "v": "thrift",
+  "trade": "Thrift store",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "pasteleria-marcela-concord-nc": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "the-morning-grind-adel-ia": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "la-nails-waukesha-wi": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "the-nail-lounge-of-belmont-belmont-ma": {
+  "v": "salon",
+  "trade": "Beauty salon",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "vintage-south-marketplace-muscle-shoals-al": {
+  "v": "thrift",
+  "trade": "Antique store",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "yano-s-automotive-services-willowick-oh": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "rose-tailor-alterations-dallas-tx": {
+  "v": "tailor",
+  "trade": "Tailor",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "santa-maria-s-ramon-s-grille-red-bluff-ca": {
+  "v": "restaurant",
+  "trade": "Barbecue restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "j-j-barbershop-american-canyon-ca": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "sakura-spa-massage-lawrenceville-ga": {
+  "v": "massage",
+  "trade": "Massage therapist",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "high-cotton-coffee-keysville-ga": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "attractive-nails-watertown-ma": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "all-pets-grooming-boarding-naples-fl": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "marsh-tailor-carrollton-tx": {
+  "v": "tailor",
+  "trade": "Tailor",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "big-oak-bbq-waynesboro-ga": {
+  "v": "restaurant",
+  "trade": "Barbecue restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "s-m-autobody-shop-eastlake-oh": {
+  "v": "autobody",
+  "trade": "Auto body shop",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "salon-bella-ocean-springs-ms": {
+  "v": "salon",
+  "trade": "Beauty salon",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "glez-auto-repair-inc-st-louis-mo": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "oakdale-auto-tech-services-oakdale-ca": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-04"
+ },
+ "long-s-tailors-dallas-tx": {
+  "v": "tailor",
+  "trade": "Tailor",
+  "src": "Google listing category",
+  "on": "2026-12-04"
  }
 }
