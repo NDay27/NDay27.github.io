@@ -1,0 +1,93 @@
+# The new plans (proposal, not live until Nolan says yes)
+
+Three plans, each doing a different job for the owner:
+
+| | **Launch** | **Pro** | **Partner** |
+|---|---|---|---|
+| The job | Look legit and get the call | Get found for every service and get better jobs | Keep new customers coming every month |
+| Own it | **$450** one time | **$1,100** one time | n/a |
+| $0 down | **$49/mo** for 12 months, then it's paid off | **$99/mo** for 12 months, then it's paid off | **$249/mo**, drops to **$149/mo** after month 12 |
+| Size | One long page | Full site: home, a page per service (up to 6), work gallery, about, quote page | The Pro site plus monthly work |
+| Ready | 2 days after photos | 7 days after photos | 7 days, then every month |
+| Changes | 1 round | 2 rounds | Unlimited small edits, same or next business day |
+| Best for | Shops with only a Facebook link on Google | Established shops (20+ reviews) with several services | Owners who want more calls and won't post or reply themselves |
+
+Every plan: free preview first, $0 up front, pay only after you approve the finished site, free hosting, your content and domain are yours in writing, no fake reviews or stock photos passed off as your work.
+
+---
+
+## Launch: $450, or $0 down and $49 a month for 12 months
+*The page that turns a Google search into a phone call.*
+
+- One fast page made for phones (under 2 seconds on 4G; see the build standard).
+- Your real job photos, picked from your Google listing or Facebook with your OK, color-matched and cropped to look like one set.
+- Call and Text buttons pinned to the bottom of every phone screen.
+- Your services, each with a "starting at" price if you want prices shown. (Unclear pricing is the #2 reason people skip a business.)
+- Your Google reviews, quoted word for word with names as Google shows them, and a link to all of them.
+- Hours, map, the towns you serve.
+- The "text us" tool: the customer taps the job and the timing, and a clear message to you writes itself on their phone.
+- Set up for Google: page title, description and business details in the format Google reads; your Google listing's website link pointed to it.
+- Free hosting. Your own .com connected (about $15 to $20 a year at the registrar, paid by you).
+- 1 round of changes.
+- On the monthly option, Keep It Running is included while you're paying.
+
+## Pro: $1,100, or $0 down and $99 a month for 12 months
+*A full site that shows up for each thing you do, and brings in better-described jobs.*
+
+Everything in Launch, plus:
+
+- **A page for each main service (up to 6).** Each one says what's included, shows that service's photos, answers its common questions and is built to show up for "[service] near [your town]".
+- **Work gallery** with project stories (what the customer wanted, what you built) and a before/after slider wherever you have both photos.
+- **Quote builder.** Job type, rough size, timing, then name and number. It arrives as a text or email already sorted, so you know the job before you call back.
+- **"How we work"** in plain words, from first call to cleanup, plus an FAQ on deposits, timing, areas and licensing, written from your answers.
+- **Your story page** (family business since when, who does the work) with your photos.
+- **Motion design**: an art-directed opening (for a builder, your sketch turning into the finished job), scroll reveals, the before/after slider, live counts of your real review numbers.
+- **Google Business Profile tune-up (once)**: categories, services, hours, photos and website link fixed.
+- **Review-request kit**: a QR card for the counter or truck and a text you can send happy customers. Never paid or filtered reviews.
+- **Simple visitor stats** so you can see the site being used.
+- 2 rounds of changes.
+- On the monthly option, Keep It Running is included while you're paying.
+
+## Partner: $0 down, $249 a month (then $149 after month 12)
+*I run your online front door every month, so it keeps bringing in calls.*
+
+The full Pro site, plus every month:
+
+- **4 posts on your Google listing** with your own job photos and a Call button.
+- **1 short video of your work** (15 to 30 seconds, made from your photos and clips) for your site, Google listing and Facebook. Over three quarters of people watch video when picking a local business.
+- **Review replies drafted within 2 days.** You approve, then they're posted.
+- **1 new project added** to your gallery from photos you text me.
+- **Unlimited small edits**, done the same or next business day.
+- **Seasonal updates** (a winter offer, holiday hours) you approve.
+- **A 1-page report on the 1st**: calls, website clicks and direction requests from Google, plus site visits. Real numbers only, no guessing at why.
+- **Every quarter:** one new page (a new service or a town you want more work in) or a refresh of an old one.
+
+Terms: 6-month minimum, then month to month. $99 of each month pays off the site; if you stop Partner after month 6, you switch to Pro's $99 a month until 12 site payments are done, then it's yours with nothing more owed. Needs Nolan added as a Manager on your Google listing.
+
+## After a site is paid off (optional)
+**Keep It Running: $29 a month** (was $49). Uptime check, 1 small edit a month within 48 hours, domain renewal reminder. Never required; 3-month minimum, then month to month.
+
+The old "Get Found $99" and "Grow $149" care plans fold into Partner.
+
+---
+
+## Why the jumps make sense
+
+- **Launch → Pro ($450 → $1,100):** Launch is one page that gets a call from someone who already found you. Pro is 9 to 10 pages that get you found for each service, plus the Google listing work, gallery and quote builder. It's about 3x the build time and does a different job: more and better-described leads, not just a nicer page.
+- **Pro → Partner:** Pro is a finished thing. Partner is ongoing work an owner would otherwise have to do every week (posts, replies, photos, video, edits). The $150 a month on top is about 2.5 hours of work for us and replaces a $149 to $349 agency plan for them.
+- **Monthly is rent-to-own, not rent forever.** Launch and Pro end after 12 payments. This answers "I don't want another bill" and "do I own it" in one line.
+
+## What's gone and why
+- **3D (Immersive $1,250 to $1,500): removed.** Nobody asked for it, it's slow on phones, and it's not what makes people call. The best motion ideas from it (sketch-to-photo, build sequence) move into Pro as normal, fast page motion.
+- **Signature $750: replaced by Pro.** $750 bought "more sections and a custom look", which didn't give the owner a reason. Pro is priced on a different job.
+
+## What the money looks like
+- 10 Launch clients on monthly = $490/mo for a year. 10 Pro on monthly = $990/mo.
+- 10 Partner clients = $2,490/mo (then $1,490/mo from month 13 if they stay), about 25 hours of work a month.
+- $10k a month is roughly 30 Partners plus a steady flow of Launch and Pro builds.
+
+## Callers' close line (new)
+> "Want me to put it live this week? Nothing down. It's $49 a month for the one-page site or $99 for the full site, and after 12 payments it's yours. You only start paying once you've seen the finished site and approved it."
+
+## Shops already quoted
+Anyone already sent $300 / $750 / $1,250 or "$0 down and $99 a month" keeps that offer if they say yes (Brecklin's, R.W. Stoneworks, the Dec 3 call sheet and the cold-email batches). The new plans apply to new conversations from the day Nolan approves them.
