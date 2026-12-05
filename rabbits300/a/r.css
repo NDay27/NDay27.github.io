@@ -1,0 +1,117 @@
+/* Rabbit's Sports Cards and Collectibles: shared brand layer for the three plan demos.
+   Each plan page adds its own art direction on top. Colors come from the shop's own window decal:
+   card red, black and white, with the warm espresso of the shop's cabinets. */
+:root{
+  --red:#d3202f;--red2:#ef3b47;--redd:#9e1320;--ink:#15110f;--esp:#211915;--esp2:#2d231d;--cream:#f4eee4;--paper:#fbf8f2;
+  --muted:#6d635b;--line:#e4dacb;--gold:#e8b94a;--gold2:#f6d77e;--ok:#2f9e5b;
+  --disp:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--sans:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",sans-serif;--script:"Yellowtail","Brush Script MT",cursive;
+  --bar:40px;--r:14px;--ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--bar) + 70px)}
+body{margin:0;font:400 17px/1.6 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+img,svg,video,canvas{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:.95;letter-spacing:.005em;margin:0;text-transform:uppercase;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.tnum{font-variant-numeric:tabular-nums}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--red2);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--red);color:#fff;padding:10px 14px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{top:calc(var(--bar) + 10px)}
+.wrap{width:min(1180px,100% - clamp(32px,6vw,80px));margin-inline:auto}
+
+/* ---------- sample bar + plan switcher (same pattern as the Harlow flagship) ---------- */
+.rb-bar{position:sticky;top:0;z-index:120;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 clamp(12px,3vw,28px);
+  background:#0b0908;color:#ece6de;font:500 13px/1 var(--sans);border-bottom:1px solid #ffffff14}
+.rb-bar .note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#bdb3a9}
+.rb-bar .note b{color:#fff;font-weight:600}
+.rb-bar .note a{color:var(--gold2);text-underline-offset:3px}
+.rb-plans{display:flex;gap:2px;padding:3px;border-radius:999px;background:#ffffff14;flex:none}
+.rb-plans a{display:flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;text-decoration:none;color:#d2c9c0;font-weight:600;white-space:nowrap;transition:background-color .2s,color .2s}
+.rb-plans a span{font-weight:500;color:#978d84;transition:color .2s}
+.rb-plans a:hover{color:#fff}
+.rb-plans a[aria-current]{background:var(--red);color:#fff}
+.rb-plans a[aria-current] span{color:#ffd6d9}
+.rb-plans a:active{transform:scale(.97)}
+@media (max-width:720px){.rb-bar .note .long{display:none}.rb-plans a{padding:0 9px}.rb-plans a .nm{display:none}.rb-plans a span{color:inherit}}
+@media (max-width:360px){.rb-bar .note{display:none}.rb-bar{justify-content:center}}
+html.framed .rb-bar{display:none}
+html.framed{--bar:0px}
+
+/* ---------- wordmark (echoes the shop's decal: red script over block caps) ---------- */
+.wm{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit;line-height:1}
+.wm .mk{width:40px;height:40px;flex:none;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff;box-shadow:inset 0 0 0 2px #ffffff30}
+.wm .mk svg{width:26px;height:26px}
+.wm .tx{display:flex;flex-direction:column}
+.wm .tx b{font:400 30px/.8 var(--script);color:var(--red);letter-spacing:.01em;padding-right:4px}
+.wm .tx small{font:800 10.5px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:999px;border:1.5px solid transparent;
+  font:700 16px/1 var(--sans);text-decoration:none;cursor:pointer;transition:background-color .2s var(--ease),color .2s,border-color .2s,transform .12s var(--ease);-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.red{background:var(--red);color:#fff}
+.btn.red:hover{background:var(--redd)}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.ink:hover{background:#000}
+.btn.line{border-color:currentColor;background:transparent}
+.btn.line:hover{background:rgba(21,17,15,.06)}
+.btn.lite{border-color:#ffffff55;color:#fff;background:#ffffff0d}
+.btn.lite:hover{background:#ffffff1f}
+
+/* ---------- live open / closed chip ---------- */
+.live{display:inline-flex;align-items:center;gap:8px;font:600 14px/1.2 var(--sans)}
+.live i{width:9px;height:9px;border-radius:50%;background:#9b9188;flex:none;box-shadow:0 0 0 4px #9b918822}
+.live.open i{background:var(--ok);box-shadow:0 0 0 4px #2f9e5b2a;animation:pulse 2.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #2f9e5b10}}
+
+/* ---------- hours table ---------- */
+.hrs{width:100%;border-collapse:collapse;font:500 16px/1.2 var(--sans)}
+.hrs th,.hrs td{padding:11px 0;border-bottom:1px solid var(--line);text-align:left}
+.hrs td{text-align:right;font-variant-numeric:tabular-nums}
+.hrs tr.today th,.hrs tr.today td{color:var(--red);font-weight:700}
+.hrs tr.off td{color:var(--muted)}
+
+/* ---------- phone call bar ---------- */
+.callbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:110;display:none;gap:8px;padding:8px;border-radius:999px;
+  background:rgba(17,13,11,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 30px rgba(0,0,0,.3);transition:transform .35s var(--ease),opacity .35s}
+.callbar a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;color:#fff;text-decoration:none;font:700 15px/1 var(--sans)}
+.callbar a.c{background:var(--red)}
+.callbar a svg{width:18px;height:18px}
+.callbar.hide{transform:translateY(140%);opacity:0}
+@media (max-width:760px){.callbar{display:flex}.foot{padding-bottom:124px}}
+html.framed .callbar{bottom:10px}
+
+/* ---------- forms (samples never send) ---------- */
+.fld{display:grid;gap:6px}
+.fld label{font:600 14px/1.2 var(--sans)}
+.fld input,.fld select,.fld textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:16px;transition:border-color .2s,box-shadow .2s}
+.fld textarea{min-height:96px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px #d3202f1f}
+.fld .err{color:var(--redd);font-size:13.5px;min-height:0}
+.fld.bad input,.fld.bad select,.fld.bad textarea{border-color:var(--redd)}
+.sent{display:none;padding:18px;border-radius:12px;background:#2f9e5b14;border:1px solid #2f9e5b44;font-weight:500}
+.sent.on{display:block;animation:pop .45s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.demo-note{font-size:13px;color:var(--muted)}
+
+/* ---------- reveal on scroll ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+html.no-js .rv{opacity:1;transform:none}
+
+/* ---------- footer ---------- */
+.foot{background:var(--ink);color:#cfc6bd;padding:56px 0 40px;font-size:15px}
+.foot .wrap{display:grid;gap:28px;grid-template-columns:1.3fr 1fr 1fr}
+.foot h4{margin:0 0 10px;font:800 14px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.foot a{color:#fff;text-underline-offset:3px}
+.foot .wm .tx small{color:#fff}
+.foot .fine{grid-column:1/-1;border-top:1px solid #ffffff1a;padding-top:20px;font-size:13px;color:#9c9188}
+@media (max-width:760px){.foot .wrap{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
