@@ -80,6 +80,22 @@ body{background:#0b0908}
 
 /* end of the walk */
 .made{padding:clamp(72px,10vw,120px) 0;text-align:center;background:radial-gradient(60% 80% at 50% 0%,#d3202f2e,transparent 70%),#0b0908}
+/* motion film: the shop's own photos, brought to life */
+.made.film{position:relative;overflow:hidden;padding:clamp(120px,18vw,220px) 0 clamp(64px,8vw,96px);background:#0b0908;isolation:isolate}
+.film .bgv{position:absolute;inset:0;z-index:-2}
+.film .bgv video,.film .bgv img{width:100%;height:100%;object-fit:cover;opacity:.55;transform:scale(1.04)}
+.film:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0b0908 0%,#0b0908b3 22%,#0b090866 50%,#0b0908e6 82%,#0b0908 100%),radial-gradient(60% 50% at 50% 40%,#d3202f33,transparent 70%)}
+.film .h2{font-size:clamp(44px,8vw,104px);line-height:.92;max-width:11em;text-shadow:0 4px 40px #000a}
+.reel{list-style:none;margin:clamp(56px,8vw,96px) auto 0;padding:0 clamp(16px,4vw,40px);max-width:1240px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);text-align:left}
+.reel li{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:9/16;background:#1a1411;box-shadow:0 30px 60px -30px #000,0 0 0 1px #ffffff14;transform:translateY(var(--ty,0));transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.reel li:nth-child(even){--ty:36px}
+.reel video,.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel li:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#000c)}
+.reel b{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;font:800 clamp(18px,1.9vw,24px)/1 var(--disp);text-transform:uppercase;color:#fff}
+.reel b small{display:block;margin-top:6px;font:500 14px/1.35 var(--sans);text-transform:none;color:#e2d8cd}
+.film .ai{margin:clamp(40px,6vw,64px) auto 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#a89a8c}
+@media (max-width:760px){.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px;scrollbar-width:none}.reel::-webkit-scrollbar{display:none}.reel li{flex:0 0 62%;scroll-snap-align:center;--ty:0!important}}
+@media (prefers-reduced-motion:reduce){.reel li{transition:none;--ty:0!important}}
 .made .h2{max-width:14em;margin:12px auto 0}
 .made .sub{margin:14px auto 0}
 .made .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
@@ -148,7 +164,8 @@ body{background:#0b0908}
   </div>
 </section>
 
-<section class="made" aria-labelledby="h-made">
+<section class="made film" id="film" aria-labelledby="h-made">
+  <div class="bgv" aria-hidden="true"><video data-film muted loop playsinline preload="none" poster="/rabbits1250/m/front.webp"><source src="/rabbits1250/m/front.mp4" type="video/mp4"></video></div>
   <div class="wrap">
     <p class="kick">That's the shop</p>
     <h2 class="h2" id="h-made">Now come see it for real.</h2>
@@ -159,7 +176,15 @@ body{background:#0b0908}
     </div>
     <span class="live" data-live><i></i><span>Checking hours…</span></span>
   </div>
+  <ul class="reel" aria-label="The shop in motion">
+    <li><video data-film muted loop playsinline preload="none" poster="/rabbits1250/m/front.webp" aria-label="The storefront and bunny sign on Main Street"><source src="/rabbits1250/m/front.mp4" type="video/mp4"></video><b>Main Street<small>Find the bunny in the window.</small></b></li>
+    <li><video data-film muted loop playsinline preload="none" poster="/rabbits1250/m/tables.webp" aria-label="The table and stools inside the shop"><source src="/rabbits1250/m/tables.mp4" type="video/mp4"></video><b>Inside the shop<small>Pull up a stool and look around.</small></b></li>
+    <li><video data-film muted loop playsinline preload="none" poster="/rabbits1250/m/wall.webp" aria-label="The Chicago wall"><source src="/rabbits1250/m/wall.mp4" type="video/mp4"></video><b>The Chicago wall<small>Bears and Cubs, up high.</small></b></li>
+    <li><video data-film muted loop playsinline preload="none" poster="/rabbits1250/m/case.webp" aria-label="Cases full of cards"><source src="/rabbits1250/m/case.mp4" type="video/mp4"></video><b>Cases full of cards<small>Come dig in.</small></b></li>
+  </ul>
+  <p class="ai">Motion made with AI from Rabbit's own photos</p>
 </section>
+<script>(function(){var v=document.querySelectorAll("video[data-film]");if(!v.length)return;if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){if(x.preload!=="auto"){x.preload="auto";x.load()}var p=x.play();if(p&&p.catch)p.catch(function(){})}else{x.pause()}})},{rootMargin:"200px 0px"});v.forEach(function(x){io.observe(x)})})();</script>
 
 <section class="sec maker" id="maker" aria-labelledby="h-maker">
   <div class="wrap">
