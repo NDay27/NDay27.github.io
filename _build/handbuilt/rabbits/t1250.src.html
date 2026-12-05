@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rabbit's Sports Cards and Collectibles · Morton, IL</title>
+<meta name="description" content="Walk into downtown Morton's card shop from your phone, design your own Rabbit's card, then come in to buy, sell or trade. Sample site by Nolan Day Studio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0908">
+<meta property="og:title" content="Rabbit's Sports Cards and Collectibles · Immersive plan sample">
+<meta property="og:description" content="A $1,250 Immersive site sample by Nolan Day Studio for Rabbit's on Main Street in Morton.">
+<meta property="og:image" content="https://nday27.github.io/rabbits300/img/corner-1200.webp">
+@@ICON@@
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@700;800;900&family=Yellowtail&display=swap">
+<link rel="preload" as="image" href="/rabbits300/img/decal-476.webp">
+<link rel="stylesheet" href="/rabbits300/a/r.css">
+<link rel="stylesheet" href="/rabbits750/sig.css">
+@@LD@@
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+body{background:#0b0908}
+.top{background:#0b0908b3}
+
+/* ---------- the walk ---------- */
+.walk{position:relative;height:calc(var(--n,9) * 92svh + 100svh);background:#0b0908}
+.walk .stage{position:sticky;top:0;height:100svh;overflow:hidden;contain:paint}
+.sc{position:absolute;inset:0;opacity:0;will-change:opacity}
+.sc:first-child{opacity:1}
+.amb{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(38px) saturate(1.2) brightness(.42);transform:scale(1.1)}
+.fr{position:absolute;left:50%;top:calc(50% + (var(--bar) + 72px) / 2 - 34px);height:min(calc(100svh - var(--bar) - 72px - 150px),860px);aspect-ratio:3/4;transform:translate(-50%,-50%) scale(var(--z,1));border-radius:14px;overflow:hidden;box-shadow:0 50px 100px -30px #000,0 0 0 1px #ffffff1c;will-change:transform}
+.fr.land{aspect-ratio:476/290;height:auto;width:min(86vw,620px)}
+.fr img{width:100%;height:100%;object-fit:cover;display:block}
+.hs{position:absolute;transform:translate(-7px,-50%);display:flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:#fff;font:700 13.5px/1 var(--sans);cursor:default;opacity:0;transition:opacity .45s var(--ease),transform .45s var(--ease);pointer-events:none}
+.hs::before{content:"";width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #d3202f99,0 0 0 11px #d3202f33;flex:none;animation:ping 2.2s infinite}
+.hs span{padding:7px 10px;border-radius:8px;background:#15110fd9;backdrop-filter:blur(6px);white-space:nowrap}
+.hs.l{flex-direction:row-reverse;transform:translate(calc(-100% + 7px),-50%)}
+.sc.on .hs{opacity:1}
+@keyframes ping{50%{box-shadow:0 0 0 7px #d3202f66,0 0 0 15px #d3202f1a}}
+.intro{position:absolute;left:0;right:0;top:calc(var(--bar) + 72px + 4svh);z-index:3;text-align:center;padding:0 20px;pointer-events:none}
+.intro h1{font-size:clamp(54px,9vw,128px);line-height:.86;color:#fff;text-shadow:0 10px 40px #000}
+.intro h1 em{font-style:normal;color:var(--red2)}
+.intro p{margin:14px auto 0;max-width:30em;color:#e2d8cd;font-size:clamp(16px,1.5vw,19px);text-shadow:0 2px 14px #000}
+.cue{position:absolute;left:50%;bottom:22px;z-index:3;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:#e2d8cd;font:700 12px/1 var(--cond);letter-spacing:.2em;text-transform:uppercase}
+.cue i{width:2px;height:34px;background:linear-gradient(#fff,transparent);animation:drip 1.8s infinite var(--ease)}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.capt{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 clamp(16px,4vw,48px) calc(22px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:20px;pointer-events:none}
+.capt .tx{max-width:34em;transition:opacity .35s}
+.capt .st{font:700 12.5px/1 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
+.capt h2{margin-top:8px;font-size:clamp(30px,3.6vw,48px);color:#fff}
+.capt p{margin-top:6px;color:#d6cabe;font-size:15.5px}
+.rail{list-style:none;margin:0;padding:0;display:flex;gap:6px;pointer-events:auto}
+.rail button{width:30px;height:30px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}
+.rail button i{width:8px;height:8px;border-radius:50%;background:#ffffff4d;transition:background-color .3s,transform .3s}
+.rail button[aria-current] i{background:var(--red2);transform:scale(1.5)}
+.capt.hide .tx{opacity:0}
+@media (min-width:761px){.sc.first .fr{top:auto;bottom:calc(70px + 3svh);transform:translate(-50%,0) scale(var(--z,1));width:min(80vw,540px)}}
+@media (max-width:760px){
+  .fr{top:calc(var(--bar) + 72px + 12px);transform:translate(-50%,0) scale(var(--z,1));height:auto;width:calc(100vw - 32px);max-height:calc(100svh - var(--bar) - 72px - 200px)}
+  .fr:not(.land){width:auto;height:min(calc((100vw - 32px) * 4 / 3),calc(100svh - var(--bar) - 72px - 200px))}
+  .capt{flex-direction:column;align-items:flex-start;gap:10px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .rail{gap:0}
+  .hs span{font-size:12.5px;padding:6px 8px}
+  .intro{top:auto;bottom:calc(120px + env(safe-area-inset-bottom))}
+  .cue{display:none}
+  .sc.first .fr{top:calc(var(--bar) + 72px + 9svh)}
+  .view .hint{bottom:8px;font-size:12.5px}
+}
+/* without motion: a plain photo walk, one stop after another */
+.walk.static{height:auto}
+.walk.static .stage{position:relative;height:auto;overflow:visible;padding:calc(72px + 24px) 0 40px}
+.walk.static .sc{position:relative;inset:auto;opacity:1;margin:0 auto 56px;max-width:640px;padding:0 16px}
+.walk.static .amb,.walk.static .cue,.walk.static .capt{display:none}
+.walk.static .fr{position:relative;left:auto;top:auto;transform:none;height:auto;width:100%}
+.walk.static .hs{opacity:1}
+.walk.static .intro{position:relative;top:auto;bottom:auto;margin-bottom:40px}
+.walk.static .sc .cap2{display:block}
+.cap2{display:none;margin-top:14px;color:#d6cabe}
+.cap2 b{display:block;font:800 28px/1 var(--disp);text-transform:uppercase;color:#fff;margin-bottom:6px}
+
+/* end of the walk */
+.made{padding:clamp(72px,10vw,120px) 0;text-align:center;background:radial-gradient(60% 80% at 50% 0%,#d3202f2e,transparent 70%),#0b0908}
+.made .h2{max-width:14em;margin:12px auto 0}
+.made .sub{margin:14px auto 0}
+.made .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.made .live{margin-top:20px;justify-content:center;color:#e2d8cd}
+
+/* ---------- card maker ---------- */
+.maker{background:linear-gradient(#0b0908,#211915)}
+.maker .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.view{position:relative;aspect-ratio:1;border-radius:20px;background:radial-gradient(70% 70% at 50% 40%,#3a2d25,#15110f);overflow:hidden;touch-action:pan-y;cursor:grab}
+.view:active{cursor:grabbing}
+.view canvas.gl{position:absolute;inset:0;width:100%;height:100%}
+.view .flat{position:absolute;left:50%;top:50%;width:52%;transform:translate(-50%,-50%) rotate(-4deg);border-radius:12px;box-shadow:0 40px 70px -30px #000}
+.view .hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#a99d92;font-size:13.5px;pointer-events:none}
+.view .load{position:absolute;inset:0;display:grid;place-items:center;color:#a99d92;font-size:14px}
+.ctrls{display:grid;gap:14px}
+.ctrls .fld label{color:#e9e0d6}
+.ctrls .fld input,.ctrls .fld select{background:#fff;color:var(--ink)}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{width:40px;height:40px;border-radius:50%;border:3px solid transparent;background:var(--c);cursor:pointer;box-shadow:0 0 0 1px #ffffff33;transition:transform .15s}
+.sw button[aria-pressed="true"]{border-color:#fff;transform:scale(1.08)}
+.pics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pics button{position:relative;aspect-ratio:3/4;border:2px solid transparent;border-radius:8px;padding:0;overflow:hidden;cursor:pointer;background:#15110f}
+.pics button img{width:100%;height:100%;object-fit:cover}
+.pics button[aria-pressed="true"]{border-color:var(--red2)}
+.pics label{display:grid;place-items:center;aspect-ratio:3/4;border-radius:8px;border:1.5px dashed #ffffff40;color:#e9e0d6;font:700 11.5px/1.2 var(--sans);text-align:center;cursor:pointer;padding:4px;position:relative}
+.pics label input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.mk-acts{display:flex;flex-wrap:wrap;gap:10px}
+.mk-acts .btn{min-height:46px;font-size:15px}
+.lbl{font:600 14px/1.2 var(--sans);color:#e9e0d6;margin-bottom:8px}
+.toast{min-height:20px;font-size:14px;color:var(--gold2)}
+@media (max-width:900px){.maker .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="rb-bar" role="region" aria-label="Sample site notice">
+  <p class="note"><b>Sample site</b><span class="long"> by Nolan Day Studio for Rabbit's. Facts come from their Google listing.</span> <a href="/meet/?s=rabbits-sports-cards-morton&amp;by=nolan">See all 3 plans</a></p>
+  <nav class="rb-plans" aria-label="Plan versions"><a href="/rabbits300/"><span class="nm">Essential</span><span>$300</span></a><a href="/rabbits750/"><span class="nm">Signature</span><span>$750</span></a><a href="/rabbits1250/" aria-current="page"><span class="nm">Immersive</span><span>$1,250</span></a></nav>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="wm" href="#main" aria-label="Rabbit's Sports Cards and Collectibles, home">
+      <span class="mk">@@MARK@@</span>
+      <span class="tx"><b>Rabbit's</b><small>Sports Cards &amp; Collectibles</small></span>
+    </a>
+    <nav aria-label="Sections"><a href="#walk">Walk in</a><a href="#maker">Make a card</a><a href="#find">What they carry</a><a href="#sell">Sell your cards</a><a href="#visit">Visit</a></nav>
+    <div class="right">
+      <span class="live" data-live data-short><i></i><span>Hours</span></span>
+      <a class="btn red call" href="tel:+13092025673" aria-label="Call (309) 202-5673"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span class="n tnum">(309) 202-5673</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="walk" id="walk" aria-labelledby="h1" data-nobar>
+  <div class="stage" id="stage">
+    <div class="intro" id="intro"><h1 id="h1">Walk into <em>Rabbit's.</em></h1><p>142 S Main St, downtown Morton. Every photo is the shop's own. Scroll to step inside.</p></div>
+    <div id="scenes"></div>
+    <div class="cue" id="cue" aria-hidden="true"><i></i>Scroll</div>
+    <div class="capt" id="capt">
+      <div class="tx" aria-live="polite"><p class="st" id="cst">Stop 1 of 9</p><h2 id="cti">The window on Main Street</h2><p id="csu">Look for the rabbit in his sunglasses.</p></div>
+      <ol class="rail" id="rail" aria-label="Stops on the walk"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="made" aria-labelledby="h-made">
+  <div class="wrap">
+    <p class="kick">That's the shop</p>
+    <h2 class="h2" id="h-made">Now come see it for real.</h2>
+    <p class="sub">Open five days a week on Main Street. Bring a collection, bring the kids, or just come look around.</p>
+    <div class="acts">
+      <a class="btn red" href="tel:+13092025673"><span class="tnum">Call (309) 202-5673</span></a>
+      <a class="btn lite" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rabbit%27s+Sports+Cards+and+Collectibles%2C+142+S+Main+St%2C+Morton%2C+IL+61550" target="_blank" rel="noopener">Directions</a>
+    </div>
+    <span class="live" data-live><i></i><span>Checking hours…</span></span>
+  </div>
+</section>
+
+<section class="sec maker" id="maker" aria-labelledby="h-maker">
+  <div class="wrap">
+    <div class="view" id="view" aria-label="Your Rabbit's card. Drag to turn it.">
+      <div class="load" id="vload">Shuffling the deck…</div>
+      <p class="hint" id="vhint">Drag to turn your card</p>
+    </div>
+    <div>
+      <p class="kick">Make a card</p>
+      <h2 class="h2" style="margin-top:12px">Your own Rabbit's card.</h2>
+      <p class="sub" style="margin-bottom:22px">Put your name on a foil card. Kids love it, and it's a fun thing to share before a visit.</p>
+      <div class="ctrls">
+        <div class="row2">
+          <div class="fld"><label for="c-name">Name on the card</label><input id="c-name" maxlength="18" value="Your Name" autocomplete="off"></div>
+          <div class="fld"><label for="c-num">Number</label><input id="c-num" inputmode="numeric" maxlength="2" value="21" autocomplete="off"></div>
+        </div>
+        <div class="fld"><label for="c-sport">Sport</label><select id="c-sport"><option>Football</option><option>Basketball</option><option>Baseball</option><option>Collector</option></select></div>
+        <div><p class="lbl">Card color</p><div class="sw" id="sw" role="group" aria-label="Card color"></div></div>
+        <div><p class="lbl">Photo</p><div class="pics" id="pics" role="group" aria-label="Card photo"></div></div>
+        <div class="mk-acts">
+          <button class="btn red" type="button" id="c-save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>Save the card</button>
+          <button class="btn lite" type="button" id="c-share">Copy a link to it</button>
+          <button class="btn lite" type="button" id="c-spin">Spin it</button>
+        </div>
+        <p class="toast" id="toast" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+@@SHARED@@
+</main>
+
+@@FOOT@@
+
+<nav class="callbar" aria-label="Quick contact">
+  <a class="c" href="tel:+13092025673"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Call</a>
+  <a href="#sell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg>Sell cards</a>
+</nav>
+
+<script src="/rabbits300/a/r.js" defer></script>
+<script src="/rabbits750/b.js" defer></script>
+<script src="/rabbits1250/w.js" defer></script>
+<script type="module" src="/rabbits1250/c.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+@@COUNT@@
+</body>
+</html>

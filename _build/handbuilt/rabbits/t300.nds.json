@@ -1,0 +1,121 @@
+{
+ "slug": "rabbits-sports-cards-morton",
+ "name": "Rabbit's Sports Cards and Collectibles",
+ "short": "Rabbit's",
+ "town": "Morton",
+ "state": "IL",
+ "phone": "(309) 202-5673",
+ "trade": "Sports cards",
+ "address": "142 S Main St, Morton, IL 61550",
+ "colors": {"acc": "#d3202f", "deep": "#15110f"},
+ "services": ["Sports cards", "Pokémon", "Collectibles"],
+ "samples": {"essential": "/rabbits300/", "signature": "/rabbits750/", "immersive": "/rabbits1250/"},
+ "why": "Rabbit's has no website today. People find you through Google and Facebook, and those two don't agree on whether you're open Thursday. These put your hours, what you carry and how to sell a collection on one phone screen, with your own shop photos.",
+ "thumbs": {
+  "essential": "/p/2e8e4a/rabbits-sports-cards-morton/shots/v300.jpg",
+  "signature": "/p/2e8e4a/rabbits-sports-cards-morton/shots/v750.jpg",
+  "immersive": "/p/2e8e4a/rabbits-sports-cards-morton/shots/v1250.jpg"
+ },
+ "versions": {
+  "essential": {
+   "blurb": "The clean, fast version: one page with your hours, what you carry and a call button. Or $0 down and $99 a month with hosting and changes included.",
+   "features": [
+    "One fast page, up to 5 sections",
+    "A trading card up top with your counter photo. Tap it and it flips to your hours",
+    "Open or closed right now, from your real hours",
+    "Your own shop photos: the box wall, the case, the binders, the card table",
+    "A sell-your-collection form, and a button that saves the shop in a customer's contacts",
+    "Call and Directions on every phone screen",
+    "Set up for Google search, live the same day"
+   ]
+  },
+  "signature": {
+   "blurb": "The one that works the counter for you: people search what you carry, keep a want list and book a time to sell a collection, with photos.",
+   "features": [
+    "Everything in Starter, up to 7 sections",
+    "A binder page of your shop photos that opens full screen",
+    "Will they have it? Search what you carry, with filters for graded, sealed and Pokémon",
+    "Want lists customers build and send to you",
+    "Sell-a-collection requests with photos and a time you're open",
+    "The visit saved to the customer's calendar in one tap",
+    "A map with your window rabbit as the pin",
+    "Two rounds of changes"
+   ]
+  },
+  "immersive": {
+   "blurb": "The showpiece: people walk into Rabbit's from their phone, stop by stop, then make their own Rabbit's card.",
+   "features": [
+    "Everything in Signature",
+    "A scroll-through walk into the shop, in your nine photos",
+    "Spots to notice at each stop: the Butkus jersey, the box wall, the card table",
+    "Make-your-own foil card in 3D, with a name, a number and a photo",
+    "Save the card or send a link to it",
+    "Built to be the site people remember and share"
+   ]
+  }
+ },
+ "compare": [
+  ["Built for phones first, Call and Directions on every screen", 1, 1, 1],
+  ["Open-or-closed status from your real hours", 1, 1, 1],
+  ["Your own shop photos", 1, 1, 1],
+  ["A sell-your-collection form and a save-to-contacts button", 1, 1, 1],
+  ["Business details set up for Google search", 1, 1, 1],
+  ["Live the same day you approve it", 1, 1, 1],
+  ["Search what you carry, with filters", 0, 1, 1],
+  ["Want lists sent to the shop", 0, 1, 1],
+  ["Sell requests with photos and an open time", 0, 1, 1],
+  ["Visit saved to the customer's calendar", 0, 1, 1],
+  ["Scroll-through walk into the shop", 0, 0, 1],
+  ["Make-your-own 3D Rabbit's card", 0, 0, 1],
+  ["Rounds of changes included", "1 (any time on $99/mo)", "2", "2"],
+  ["Sections", "up to 5", "up to 7", "up to 7"]
+ ],
+ "tour": [
+  ["Call or directions in one tap", "Your number, (309) 202-5673, and directions to 142 S Main St stay on every phone screen."],
+  ["Open or closed, right now", "The page reads your hours, Monday to Wednesday and Friday 2 to 6 and Saturday 10 to 5, and says whether you're open this minute, so nobody pulls up to a locked door."],
+  ["Collections come in ready", "Sellers say what they have, football, basketball, baseball or Pokémon, add a few photos and pick a time you're open."],
+  ["Your shop, not a template", "Every photo is one you posted on Google: the box wall, the glass case, the binders and the card table."]
+ ],
+ "tools": {"essential": "Flip-card hours", "signature": "Will they have it? search", "immersive": "a walk into the shop"},
+ "try": {
+  "essential": "Tap the card at the top. It flips over to your hours and says open or closed right now.",
+  "signature": "Type Pokémon in the search under What they carry. Then add a card to the want list.",
+  "immersive": "Keep scrolling from the top. You walk from the window rabbit to the pegboard wall, then make your own card."
+ },
+ "vs": {
+  "site": "Google and Facebook today",
+  "h": "How people find you today, next to the new site.",
+  "sub": "Rabbit's has a 4.8 on Google from 22 reviews. The listing is doing its job. These are the spots where a customer still has to guess. I checked each one on Google and Facebook today.",
+  "rows": [
+   ["A website", "None. Your Google listing shows Add website.", "One page with your name, address, hours and phone, on a link you can share."],
+   ["Thursday", "Google says closed Thursday. Facebook says open Monday to Friday, 2 to 6.", "One set of hours, and a tag that says open or closed this minute."],
+   ["Selling a collection", "A Facebook post says you buy football, basketball, baseball and Pokémon collections. To ask, people message or call.", "Sellers send photos first and pick a time you're open.", "$750 and $1,250"],
+   ["What you carry", "Customers piece it together from photos and reviews.", "Search what you carry, with filters for graded, sealed and Pokémon.", "$750 and $1,250"],
+   ["Hunting one card", "Nowhere to leave a want list.", "Customers build a want list and send it, so you know who to call.", "$750 and $1,250"],
+   ["Old directory listings", "A directory site lists Wednesday to Friday 4 to 7.", "A site of your own that Google can read with the right hours."]
+  ],
+  "note": "Nothing here is a knock on the shop. Your reviews are great. This just gives people one place with the right answers."
+ },
+ "earn": {
+  "h": "Six ways it helps sell cards.",
+  "sub": "No made-up numbers. These are the plain ways a card shop site turns someone looking at their phone into a visit.",
+  "ways": [
+   ["Collections come to you", "A seller sends photos and picks a time, so you see what's coming before they walk in."],
+   ["Want lists bring people back", "When a card they asked for comes in, you already have their name and number. ($750 and $1,250)"],
+   ["No wasted trips", "Open or closed this minute, from your real hours, so nobody drives over on a Thursday and gives up."],
+   ["Found on Google", "Your hours, address and phone are written the way search engines read them. Nobody can promise a ranking, but Google gets the right facts."],
+   ["Parents check first", "Reviews talk about kids and grandkids. A page a parent can check before the drive makes the trip an easy yes."],
+   ["Something kids share", "On the $1,250 version, kids make their own Rabbit's card and send the link to friends. Every link points back to your shop."]
+  ]
+ },
+ "payback": {
+  "h": "A business expense, paid back a sale at a time.",
+  "sub": "A website is ordinarily a business expense, the same as your sign or your sleeves and top loaders. Ask your tax preparer how it applies to you; this is not tax advice. I don't know your prices, so this uses a plain $25 sale as the example.",
+  "unit": "$25 sale",
+  "units": "$25 sales",
+  "price": 25,
+  "start": 3,
+  "max": 20,
+  "note": "$25 is an example, not your prices, and this counts sales, not profit. The slider is your guess, not my promise."
+ }
+}
