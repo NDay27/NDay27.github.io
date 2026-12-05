@@ -1,0 +1,40 @@
+/* build your box (shared by Signature and Immersive) */
+.box{background:var(--bg)}
+.bgrid{display:grid;gap:22px;margin-top:28px;min-width:0}.bgrid>*{min-width:0}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px;border-radius:99px;background:var(--paper);border:1px solid var(--line)}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;font:700 14.5px/1 var(--body);padding:12px 16px;border-radius:99px;border:0;background:transparent;color:var(--mut);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--cream)}
+.items{display:grid;gap:10px;margin-top:14px}
+.it{display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:center;padding:16px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);animation:itin .35s ease both}
+@keyframes itin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.it .itn b{display:block;font:600 20px/1.15 var(--disp)}.it .itn span{font-size:14px;color:var(--mut)}
+.it .pz{font:700 17px/1 var(--body);font-variant-numeric:tabular-nums}
+.it select{grid-column:1}.it .add{grid-column:2;min-height:48px;padding:0 20px;border-radius:99px;border:0;background:var(--acc);color:var(--accink);font:700 15px/1 var(--body);cursor:pointer;transition:transform .15s,background .2s;white-space:nowrap}
+.it .add:active{transform:scale(.95)}.it .add.ok{background:var(--ink);color:var(--cream)}
+.it.nof .add{grid-column:1/-1}
+.sum{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;scroll-margin-top:70px}
+.sum h3{font-size:26px}.sum .empty{color:var(--mut);margin:10px 0 0}
+.lines{list-style:none;margin:12px 0 0;padding:0;display:grid}
+.lines li{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:15.5px}
+.lines li b{display:block;font-weight:700}.lines li small{color:var(--mut);font-size:13.5px}
+.qty{display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--line);border-radius:99px;background:#fff}
+.qty button{width:34px;height:34px;border:0;background:none;font:700 18px/1 var(--body);color:var(--ink);cursor:pointer;border-radius:50%}
+.qty span{min-width:18px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.lines .lp{font-weight:700;font-variant-numeric:tabular-nums;min-width:58px;text-align:right}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);margin-top:10px;padding-top:14px;font-weight:700}
+.tot b{font:600 30px/1 var(--disp);font-variant-numeric:tabular-nums;display:inline-block}.tot b.bump{animation:bump .35s ease}
+@keyframes bump{40%{transform:scale(1.14)}}
+.sum .fine{margin:8px 0 0}
+#boxf{display:grid;gap:14px;margin-top:18px}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{font:700 13px/1.2 var(--body);padding:0;margin-bottom:8px}
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.days::-webkit-scrollbar{display:none}
+.days label{flex:0 0 auto;display:block;cursor:pointer}.days input{position:absolute;opacity:0;width:1px;height:1px;padding:0}
+.days span{display:grid;gap:3px;text-align:center;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:700 13px/1 var(--body);color:var(--mut);min-width:62px}
+.days span b{font:600 21px/1 var(--disp);color:var(--ink)}
+.days input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--cream)}.days input:checked+span b{color:var(--acc)}
+.days input:focus-visible+span{outline:3px solid #f2b63299}
+#boxf .btn{width:100%}
+.done{margin-top:16px;padding:18px;border-radius:14px;background:var(--cream);border:1.5px solid var(--acc)}
+.done h4{font:600 23px/1.15 var(--disp);margin:0 0 8px}.done p{margin:0 0 10px;font-size:15px}.done ul{margin:0 0 12px;padding-left:18px;font-size:15px}
+.done .row{display:grid;gap:8px}.done .btn{width:100%;min-height:48px;font-size:15px}
+@media(min-width:800px){.bgrid{grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}.sum{position:sticky;top:64px;padding:26px}.done .row{grid-template-columns:1fr 1fr}}
