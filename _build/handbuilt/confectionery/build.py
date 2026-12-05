@@ -10,6 +10,7 @@ Photos are stills from Nolan's own videos taken at the bakery that day.
 import html
 import json
 import pathlib
+import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -78,13 +79,16 @@ def pills(active, live):
         if t not in live:
             continue
         cur = ' aria-current="page"' if t == active else ""
-        out.append(f'<a href="/{TIERS[t]["dir"]}/"{cur}>{TIERS[t]["name"]} {TIERS[t]["price"]}</a>')
+        out.append(f'<a href="/{TIERS[t]["dir"]}/"{cur}><span class="nm">{TIERS[t]["name"]} </span>{TIERS[t]["price"]}</a>')
     return "".join(out)
 
 
 def slot(tier, name, default=""):
     p = HERE / f"t{tier}.{name}"
-    return p.read_text() if p.exists() else default
+    if not p.exists():
+        return default
+    # {{inc:file}} pulls in a fragment shared by more than one tier
+    return re.sub(r"\{\{inc:([\w.\-]+)\}\}", lambda m: (HERE / m.group(1)).read_text(), p.read_text())
 
 
 CALLBACK_FORM = """<form class="req rv" id="req" novalidate>

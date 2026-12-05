@@ -1,0 +1,11 @@
+<form class="req rv" id="req" novalidate>
+      <h3>Ask about a custom cake</h3>
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      <label>Occasion<select name="need"><option>Birthday</option><option>Graduation</option><option>Shower</option><option>Office party</option><option>Something else</option></select></label>
+      <label>Day you need it<input name="day" id="cakeday" type="date"><span class="dhint" id="dhint">Open Tuesday to Saturday.</span></label>
+      <label>How many people, and what it should say<textarea name="more" placeholder="About 20 people. Happy 8th Birthday, Owen."></textarea></label>
+      <button class="btn dark" type="submit">Ask for a quote</button>
+      <p class="sent" role="status" aria-live="polite"></p>
+      <p class="fine">Decorated cakes are priced by size and decoration. This is a preview, so nothing is sent yet.</p>
+    </form>
