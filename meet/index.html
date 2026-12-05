@@ -160,6 +160,40 @@
 .future{display:grid;gap:14px;margin-top:22px}
 @media (min-width:860px){.future{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .future div{border-top:2px solid var(--shop);padding-top:12px}.future b{display:block}.future span{color:var(--muted);font-size:15.5px}
+/* Optional per-shop sections, shown only when the shop's preview JSON carries "vs", "earn" or "payback". */
+.vs{margin-top:30px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
+.vs .hd{display:none}
+.vs .rw{padding:18px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.vs .hd+.rw{border-top:0}
+.vs h3{font-size:18px;margin:0}
+.vs p{margin:0;font-size:15.5px;line-height:1.45}
+.vs small{display:block;font:700 11px/1.3 Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.vs .o{color:var(--muted)}
+.vs .n{font-weight:600;color:var(--ink)}
+.vs .n small{color:var(--shop)}
+.vs .n span::before{content:"\2713\00a0";color:var(--shop);font-weight:800}
+.vs .n i{font-style:normal;font-weight:500;color:var(--muted);font-size:14px}
+@media (min-width:860px){.vs .hd,.vs .rw{display:grid;grid-template-columns:.62fr 1fr 1fr;gap:26px;align-items:start;padding:17px 26px}
+.vs .hd{border-bottom:1px solid var(--line);font:700 12px/1.3 Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.vs .hd span:last-child{color:var(--ink)}.vs small{display:none}}
+.earn{display:grid;gap:14px;margin-top:30px;counter-reset:t}
+@media (min-width:760px){.earn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1080px){.earn{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pay{display:grid;gap:18px;margin-top:30px}
+@media (min-width:900px){.pay{grid-template-columns:1fr 1.05fr;align-items:start}}
+.eq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.eq div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column}
+.eq b{font:400 clamp(44px,6vw,60px)/1 "Instrument Serif",Georgia,serif;color:var(--shop);font-variant-numeric:tabular-nums}
+.eq span{font-weight:700;margin-top:8px;line-height:1.3}
+.eq small{color:var(--muted);font-size:14px;margin-top:3px;line-height:1.35}
+.calc{background:var(--ink);color:var(--bg);border-radius:24px;padding:clamp(22px,3vw,32px)}
+.j .calc label{font:400 clamp(24px,3vw,30px)/1.2 "Instrument Serif",Georgia,serif;margin:0}
+.calc label b{font-weight:400;display:inline-block;min-width:1.2ch;text-align:center;border-bottom:2px solid color-mix(in srgb,var(--bg) 55%,transparent)}
+.j .calc input[type=range]{padding:0;border:0;background:transparent;min-height:44px;margin:12px 0 2px;accent-color:var(--bg);cursor:pointer}
+.calc ul{list-style:none;margin:8px 0 0;padding:0;display:grid}
+.calc li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--bg) 20%,transparent);font-size:16px}
+.calc li span{color:color-mix(in srgb,var(--bg) 78%,transparent)}
+.calc li b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.j .calc .fine{color:color-mix(in srgb,var(--bg) 66%,transparent);margin:14px 0 0}
 </style>
 </head>
 <body class="j">
@@ -188,6 +222,14 @@
   </div>
 </div></section>
 
+<section id="vs-s" style="padding-top:0" hidden><div class="shell">
+  <p class="eyebrow rv">Why this one is better</p>
+  <h2 class="rv" id="vsH"></h2>
+  <p class="sub rv" id="vsSub"></p>
+  <div class="vs rv" id="vs"></div>
+  <p class="fine rv" id="vsNote" style="margin-top:14px"></p>
+</div></section>
+
 <section id="versions" style="padding-top:0" hidden><div class="shell">
   <p class="eyebrow rv">Three versions, all built</p>
   <h2 class="rv" id="versH">Pick the one that fits.</h2>
@@ -206,6 +248,28 @@
   <h2 class="rv" id="tourH">Four things it does for you.</h2>
   <p class="sub rv" id="tourSub">Every part of it is there for one reason: to turn someone looking at their phone into a call to you.</p>
   <div class="tour" id="tour"></div>
+</div></section>
+
+<section id="earn-s" style="padding-top:0" hidden><div class="shell">
+  <p class="eyebrow rv">How it makes money</p>
+  <h2 class="rv" id="earnH"></h2>
+  <p class="sub rv" id="earnSub"></p>
+  <div class="earn" id="earn"></div>
+</div></section>
+
+<section id="pay-s" style="padding-top:0" hidden><div class="shell">
+  <p class="eyebrow rv">The business case</p>
+  <h2 class="rv" id="payH"></h2>
+  <p class="sub rv" id="paySub"></p>
+  <div class="pay rv">
+    <div class="eq" id="payEq"></div>
+    <div class="calc">
+      <label for="payRange">If the site brings in <b id="payN">3</b> <span id="payUnit"></span></label>
+      <input type="range" id="payRange" min="1" max="20" step="1" value="3">
+      <ul id="payOut" aria-live="polite"></ul>
+      <p class="fine" id="payNote"></p>
+    </div>
+  </div>
 </div></section>
 
 <div class="why"><div class="shell">
@@ -282,7 +346,8 @@ var TRADES={
   "painting":{who:"homeowners",moment:"People hiring a painter look you up first, because they're letting you into their home.",tour:["Tap-to-call on every screen","so a homeowner ready to paint reaches you in one tap."]},
   "house cleaning":{who:"families",moment:"People hiring a cleaner want to see a real business before they hand over a key.",tour:["Tap-to-call on every screen","so a busy family reaches you in one tap."]},
   "paintless dent repair":{who:"drivers",moment:"After a hailstorm or a parking-lot ding, people search on their phone and call the shop that looks like it knows what it's doing.",tour:["Tap-to-call on every screen","so a driver with a fresh ding reaches you in one tap."]},
-  "ice cream & treats":{who:"customers",moment:"People check hours and the menu on their phone before they drive over.",tour:["Tap-to-call on every screen","so a party order is one tap away."]}
+  "ice cream & treats":{who:"customers",moment:"People check hours and the menu on their phone before they drive over.",tour:["Tap-to-call on every screen","so a party order is one tap away."]},
+  "bakery":{who:"customers",moment:"People check the hours and the menu on their phone before they drive over.",tour:["Call or directions in one tap","so a pie order is one tap away."]}
 };
 function tradeInfo(t){return TRADES[(t||"").toLowerCase()]||{who:"customers",moment:"Even when someone hears your name from a friend, they look you up before they call.",tour:["Tap-to-call on every screen","so anyone who finds you reaches you in one tap."]}}
 
@@ -388,6 +453,32 @@ function render(shop){
     $("stage").querySelector(".devices").innerHTML='<div style="text-align:center;max-width:32ch"><p style="font:400 30px/1.1 \'Instrument Serif\',serif;margin:0 0 10px">Your site is being built.</p><p style="opacity:.75;margin:0">Nolan will text you the link to it today. Everything below is what you get.</p></div>';
     $("stage").querySelector(".switch").hidden=true;$("capLink").hidden=true;$("openFull").hidden=true;
   }
+  /* Optional sections a shop's preview JSON can switch on: its site today next to the new one, how the site earns, and the payback math. */
+  if(shop.vs&&Array.isArray(shop.vs.rows)&&shop.vs.rows.length){var V=shop.vs,vsb=$("vs");vsb.textContent="";
+    $("vsH").textContent=V.h||"Your site today, next to the new one.";$("vsSub").textContent=V.sub||"";
+    var hd=el("div","hd");hd.appendChild(el("span",null,""));hd.appendChild(el("span",null,V.site||"Your site today"));hd.appendChild(el("span",null,"The new site"));vsb.appendChild(hd);
+    V.rows.forEach(function(r){var w=el("div","rw");w.appendChild(el("h3",null,r[0]));
+      var o=el("p","o");o.appendChild(el("small",null,"Today"));o.appendChild(el("span",null,r[1]));w.appendChild(o);
+      var n=el("p","n");n.appendChild(el("small",null,"New site"));n.appendChild(el("span",null,r[2]));if(r[3]){n.appendChild(document.createTextNode(" "));n.appendChild(el("i",null,"("+r[3]+")"))}w.appendChild(n);vsb.appendChild(w)});
+    $("vsNote").textContent=V.note||"";$("vs-s").hidden=false}
+  if(shop.earn&&Array.isArray(shop.earn.ways)&&shop.earn.ways.length){var E=shop.earn,eb=$("earn");eb.textContent="";
+    $("earnH").textContent=E.h||"How it brings in orders.";$("earnSub").textContent=E.sub||"";
+    E.ways.forEach(function(s){var d=el("div","stop rv");d.appendChild(el("h3",null,s[0]));d.appendChild(el("p",null,s[1]));eb.appendChild(d)});$("earn-s").hidden=false}
+  if(shop.payback&&+shop.payback.price>0){var PK=shop.payback,unitPrice=+PK.price,U=PK.unit||"sale",Us=PK.units||U+"s",PL=NDS.PLANS;
+    var need=function(c){return Math.ceil(c/unitPrice-1e-9)},cnt=function(n){return n+" "+(n===1?U:Us)},usd=function(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
+    $("payH").textContent=PK.h||"What it takes to pay for itself.";$("paySub").textContent=PK.sub||"";
+    var eq=$("payEq");eq.textContent="";
+    [[need(PL.own.setup),"cover the "+usd(PL.own.setup)+" site","One time, then it is yours"],
+     [need(PL.signature.setup),"cover the "+usd(PL.signature.setup)+" Signature","One time"],
+     [need(PL.immersive.setup),"cover the "+usd(PL.immersive.setup)+" Immersive",need(1500)+" at the top price of $1,500"],
+     [need(PL.starter.monthly),"a month cover the $"+PL.starter.monthly+" plan","$0 down, cancel any time"]].forEach(function(t){
+      var d=el("div");d.appendChild(el("b",null,String(t[0])));d.appendChild(el("span",null,(t[0]===1?U:Us)+" "+t[1]));d.appendChild(el("small",null,t[2]));eq.appendChild(d)});
+    var rg=$("payRange"),out=$("payOut");rg.max=String(PK.max||20);rg.value=String(PK.start||3);
+    var wk=function(c,k){var w=Math.ceil(c/(k*unitPrice)-1e-9);return w+(w===1?" week":" weeks")};
+    var calc=function(){var k=+rg.value,mo=Math.round(k*52/12),nd=need(PL.starter.monthly);$("payN").textContent=k;$("payUnit").textContent="extra "+(k===1?U:Us)+" a week";out.textContent="";
+      [["That is, in sales",usd(k*unitPrice)+" a week"],[usd(PL.own.setup)+" site covered in",wk(PL.own.setup,k)],[usd(PL.signature.setup)+" Signature covered in",wk(PL.signature.setup,k)],[usd(PL.immersive.setup)+" Immersive covered in",wk(PL.immersive.setup,k)],
+       ["$"+PL.starter.monthly+" a month plan needs "+nd+" a month",(mo>=nd?"covered by about ":"short at about ")+mo+" a month"]].forEach(function(r){var li=el("li");li.appendChild(el("span",null,r[0]));li.appendChild(el("b",null,r[1]));out.appendChild(li)})};
+    rg.addEventListener("input",calc);calc();$("payNote").textContent=PK.note||"Example math only. It counts sales, not profit, and it is not a promise.";$("pay-s").hidden=false}
   observe();
 }
 
