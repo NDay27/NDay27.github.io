@@ -10,7 +10,7 @@
   }
   // menu photo drifts as you scroll
   var mp=document.querySelector(".mphoto img");
-  if(mp&&!rm){var tick=false;addEventListener("scroll",function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;var r=mp.parentNode.getBoundingClientRect(),v=(r.top+r.height/2-innerHeight/2)/innerHeight;if(v>-1.2&&v<1.2)mp.style.transform="scale(1.14) translateY("+(v*-5).toFixed(2)+"%)"})},{passive:true})}
+  if(mp&&!rm&&document.documentElement.classList.contains("t750")){var tick=false;addEventListener("scroll",function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;var r=mp.parentNode.getBoundingClientRect(),v=(r.top+r.height/2-innerHeight/2)/innerHeight;if(v>-1.2&&v<1.2)mp.style.transform="scale(1.14) translateY("+(v*-5).toFixed(2)+"%)"})},{passive:true})}
   // flavor finder across the whole menu
   var cats=document.getElementById("cats"),first=cats&&cats.querySelector("details");
   if(first){

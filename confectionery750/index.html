@@ -111,16 +111,16 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f2b63266;border-color
 }
 @media(prefers-reduced-motion:reduce){.hero picture img{animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 /* Signature: motion, flavor finder, seasonal ribbon, build your box */
-.t750 .hero .eyebrow,.t750 .hero h1,.t750 .lede,.t750 .cta,.t750 .facts{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-.t750 .hero h1{animation-delay:.12s}.t750 .lede{animation-delay:.24s}.t750 .cta{animation-delay:.36s}.t750 .facts{animation-delay:.5s}
+:is(.t750,.t1250) .hero .eyebrow,:is(.t750,.t1250) .hero h1,:is(.t750,.t1250) .lede,:is(.t750,.t1250) .cta,:is(.t750,.t1250) .facts{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+:is(.t750,.t1250) .hero h1{animation-delay:.12s}:is(.t750,.t1250) .lede{animation-delay:.24s}:is(.t750,.t1250) .cta{animation-delay:.36s}:is(.t750,.t1250) .facts{animation-delay:.5s}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 .ribbon{display:block;background:var(--acc);color:var(--accink);text-decoration:none;font-size:15px;padding:13px 0}
 .ribbon .wrap{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
 .ribbon i{font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;font-style:normal;background:var(--ink);color:var(--acc);padding:5px 9px;border-radius:99px}
 .ribbon b{font:600 17px/1.25 var(--disp)}.ribbon u{font-weight:700;text-underline-offset:3px;white-space:nowrap}
-.t750 .strip figure{transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .55s;transform:scale(.93);opacity:.55}.t750 .strip figure.on{transform:none;opacity:1}
+:is(.t750,.t1250) .strip figure{transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .55s;transform:scale(.93);opacity:.55}:is(.t750,.t1250) .strip figure.on{transform:none;opacity:1}
 .dots{display:flex;gap:7px;justify-content:center;margin-top:14px}.dots i{width:7px;height:7px;border-radius:99px;background:var(--line);transition:width .3s,background .3s}.dots i.on{width:22px;background:var(--ink)}
-.t750 .hint{display:none}
+:is(.t750,.t1250) .hint{display:none}
 .t750 .mphoto img{transform:scale(1.14);will-change:transform}
 .find{position:relative;margin:0 0 6px}.find input{padding-left:44px;border-radius:99px;background:var(--bg)}
 .find svg{position:absolute;left:16px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--mut);pointer-events:none}
@@ -131,7 +131,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #f2b63266;border-color
 .mq span{font:italic 500 clamp(30px,7vw,52px)/1 var(--disp);color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:34px}.mq span:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc)}
 @keyframes mq{to{transform:translateX(-50%)}}
 .dhint{font-weight:400;color:var(--mut);font-size:13px}.dhint.bad{color:#a8321f;font-weight:700}
-@media(prefers-reduced-motion:reduce){.t750 .hero .eyebrow,.t750 .hero h1,.t750 .lede,.t750 .cta,.t750 .facts,.mq div,.it{animation:none}.t750 .strip figure{transform:none;opacity:1}.t750 .mphoto img{transform:none}}
+@media(prefers-reduced-motion:reduce){:is(.t750,.t1250) .hero .eyebrow,:is(.t750,.t1250) .hero h1,:is(.t750,.t1250) .lede,:is(.t750,.t1250) .cta,:is(.t750,.t1250) .facts,.mq div,.it{animation:none}:is(.t750,.t1250) .strip figure{transform:none;opacity:1}.t750 .mphoto img{transform:none}}
 /* build your box (shared by Signature and Immersive) */
 .box{background:var(--bg)}
 .bgrid{display:grid;gap:22px;margin-top:28px;min-width:0}.bgrid>*{min-width:0}
@@ -177,7 +177,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend{font:700 13px/1.2 var(--
 </style>
 </head>
 <body>
-<div class="sbar"><span class="who">Free preview for The Confectionery</span><span class="pl"><i>Plan</i><a href="/confectionery300/"><span class="nm">Essential </span>$300</a><a href="/confectionery750/" aria-current="page"><span class="nm">Signature </span>$750</a></span></div>
+<div class="sbar"><span class="who">Free preview for The Confectionery</span><span class="pl"><i>Plan</i><a href="/confectionery300/"><span class="nm">Essential </span>$300</a><a href="/confectionery750/" aria-current="page"><span class="nm">Signature </span>$750</a><a href="/confectionery1250/"><span class="nm">Immersive </span>$1,250</a></span></div>
 
 <header class="hero" id="top">
   <picture><source media="(min-width:800px)" srcset="/confectionery300/img/front-1200.webp 1200w, /confectionery300/img/front-1920.webp 1920w" sizes="100vw"><img src="/confectionery300/img/door-720.webp" srcset="/confectionery300/img/door-720.webp 720w, /confectionery300/img/door-1080.webp 1080w" sizes="100vw" width="720" height="1024" alt="The front door of The Confectionery at 131 S. Plum Ave in Morton" fetchpriority="high"></picture>
@@ -340,7 +340,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend{font:700 13px/1.2 var(--
   }
   // menu photo drifts as you scroll
   var mp=document.querySelector(".mphoto img");
-  if(mp&&!rm){var tick=false;addEventListener("scroll",function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;var r=mp.parentNode.getBoundingClientRect(),v=(r.top+r.height/2-innerHeight/2)/innerHeight;if(v>-1.2&&v<1.2)mp.style.transform="scale(1.14) translateY("+(v*-5).toFixed(2)+"%)"})},{passive:true})}
+  if(mp&&!rm&&document.documentElement.classList.contains("t750")){var tick=false;addEventListener("scroll",function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;var r=mp.parentNode.getBoundingClientRect(),v=(r.top+r.height/2-innerHeight/2)/innerHeight;if(v>-1.2&&v<1.2)mp.style.transform="scale(1.14) translateY("+(v*-5).toFixed(2)+"%)"})},{passive:true})}
   // flavor finder across the whole menu
   var cats=document.getElementById("cats"),first=cats&&cats.querySelector("details");
   if(first){
