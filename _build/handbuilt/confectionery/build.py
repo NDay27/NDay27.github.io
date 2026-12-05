@@ -83,12 +83,14 @@ def pills(active, live):
     return "".join(out)
 
 
+def expand(text):
+    # {{inc:file}} pulls in a fragment shared by more than one tier (may nest)
+    return re.sub(r"\{\{inc:([\w.\-]+)\}\}", lambda m: expand((HERE / m.group(1)).read_text()), text)
+
+
 def slot(tier, name, default=""):
     p = HERE / f"t{tier}.{name}"
-    if not p.exists():
-        return default
-    # {{inc:file}} pulls in a fragment shared by more than one tier
-    return re.sub(r"\{\{inc:([\w.\-]+)\}\}", lambda m: (HERE / m.group(1)).read_text(), p.read_text())
+    return expand(p.read_text()) if p.exists() else default
 
 
 CALLBACK_FORM = """<form class="req rv" id="req" novalidate>
