@@ -12,8 +12,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d141b'/%3E%3Cpath d='M16 6v20M6 16h20' stroke='%23ff8a1f' stroke-width='2.4'/%3E%3Crect x='12' y='12' width='8' height='8' fill='none' stroke='%23e6edf3' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;700&display=swap">
-<link rel="preload" as="fetch" href="/brandenburg/dwg/house-plans-baker.svg" crossorigin>
-<link rel="stylesheet" href="/brandenburg/b.css">
+<link rel="preload" as="fetch" href="../brandenburg/dwg/house-plans-baker.svg" crossorigin>
+<link rel="stylesheet" href="../brandenburg/b.css">
 <style>
 :root{--bg:#0b1117;--bg2:#0f1820;--panel:#121c26;--line:#223140;--line2:#2e4152;--tx:#e6edf3;--mu:#8d9aa7;--accent:#ff8a1f;--onaccent:#101418;--cy:#5fd4e6;--cbg:#0f1820;
 --sans:"Archivo",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--g:clamp(18px,4.2vw,48px)}
@@ -251,7 +251,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <body class="dark">
 <div class="pb" role="region" aria-label="Sample plans">
   <p class="nt"><b>Sample site</b><span class="long"> by Nolan Day Studio for Precision Drafting Solutions</span></p>
-  <nav aria-label="Plan versions"><a href="/brandenburg500/"><span class="nm">Preview</span> $500</a><a href="/brandenburg800/" aria-current="page"><span class="nm">Preview</span> $800</a><a href="/brandenburg1250/"><span class="nm">Site</span> $1,250</a></nav>
+  <nav aria-label="Plan versions"><a href="../brandenburg500/"><span class="nm">Preview</span> $500</a><a href="../brandenburg800/" aria-current="page"><span class="nm">Preview</span> $800</a><a href="../brandenburg1250/"><span class="nm">Site</span> $1,250</a></nav>
   <a class="mine press" href="https://nday27.github.io/yes/?biz=Precision%20Drafting%20Solutions&amp;town=">Make it mine</a>
 </div>
 
@@ -422,7 +422,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const q=new URLSearchParams(location.search);if(q.has('embed'))document.documentElement.classList.add('embed');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TEL='+13098405614',MAIL='dbrandenburg2006@gmail.com',D='/brandenburg/dwg/';
+const TEL='+13098405614',MAIL='dbrandenburg2006@gmail.com',D='../brandenburg/dwg/';
 const TYPES=['Barndominium','Home','Commercial building','Post frame building','Church','Machine shop','Hobby building','Stall barn'];
 const fmt=n=>n.toLocaleString('en-US');
 
@@ -560,7 +560,7 @@ $('#ics').onclick=()=>{if(!need())return;const [h,m]=SLOTS[pick.t];const [y,mo,d
 $('#caltext').onclick=()=>{if(!need())return;location.href=`sms:${TEL}?&body=${encodeURIComponent(`Hi, could we talk about drawings ${sumTxt()}?`)}`};
 
 /* contact card */
-const vc=['BEGIN:VCARD','VERSION:3.0','N:;Precision Drafting Solutions;;;','FN:Precision Drafting Solutions','ORG:Precision Drafting Solutions','TITLE:Certified drafting technician','TEL;TYPE=CELL:+1-309-840-5614','EMAIL:'+MAIL,'URL:'+location.origin+'/brandenburg800/','END:VCARD'].join('\r\n');
+const vc=['BEGIN:VCARD','VERSION:3.0','N:;Precision Drafting Solutions;;;','FN:Precision Drafting Solutions','ORG:Precision Drafting Solutions','TITLE:Certified drafting technician','TEL;TYPE=CELL:+1-309-840-5614','EMAIL:'+MAIL,'URL:'+location.origin+'../brandenburg800/','END:VCARD'].join('\r\n');
 $('#vcard').href='data:text/vcard;charset=utf-8,'+encodeURIComponent(vc);
 
 /* reveals, and hide the call bar while forms are on screen */
