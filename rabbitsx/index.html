@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rabbit's Sports Cards and Collectibles · Morton, IL</title>
+<meta name="description" content="Family friendly sports card store on Main Street in Morton, Illinois. Buy, sell and trade sports cards and Pokémon. Call (309) 202-5673.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-wide.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="img/boxes-1200.webp" media="(max-width:760px)">
+<style>
+:root{--red:#D2232A;--ink:#0E0F11;--ink2:#17191C;--paper:#F4F1EC;--mute:#9BA0A6;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 16px/1.6 Inter,system-ui,sans-serif;color:#fff;background:var(--ink);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.cap{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1.02}
+.k{font:600 12px/1 Inter;letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+.w{max-width:1200px;margin:0 auto;padding:0 28px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;font:600 13px/1 Inter;letter-spacing:.14em;text-transform:uppercase;border:1px solid transparent;transition:.2s}
+.btn.r{background:var(--red);color:#fff}.btn.r:hover{background:#b31c22}
+.btn.o{border-color:rgba(255,255,255,.45)}.btn.o:hover{background:#fff;color:var(--ink)}
+/* sample bar */
+.sb{background:#000;color:#bbb;font:500 12px/1.3 Inter;text-align:center;padding:8px 16px}
+.sb a{color:#fff;text-decoration:underline}
+/* header */
+header{position:absolute;left:0;right:0;z-index:5;transition:.25s}
+header.fix{position:fixed;top:0;background:rgba(14,15,17,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:76px}
+.lg{display:flex;align-items:center;gap:12px}.lg img{height:46px;width:auto;border-radius:3px}
+.lg span{font:600 18px/1 Oswald;letter-spacing:.06em;text-transform:uppercase}
+nav{display:flex;gap:30px;font:500 13px/1 Inter;letter-spacing:.16em;text-transform:uppercase}
+nav a{opacity:.85}nav a:hover{opacity:1;color:#fff}
+.hc{height:44px;padding:0 18px;font-size:12px}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero picture img{transform:scale(1.08);animation:zoom 14s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,.72),rgba(10,10,12,.55) 40%,rgba(10,10,12,.88))}
+.hi{position:relative;z-index:2;padding:120px 24px 90px;max-width:980px}
+.hi .decal{width:min(270px,62vw);margin:0 auto 30px;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.hi h1{font-size:clamp(44px,7.4vw,96px);font-weight:700}
+.hi h1 em{font-style:normal;color:var(--red)}
+.hi p{max-width:600px;margin:20px auto 0;color:#d7d9dc;font-size:18px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.hero .k,.band .k{color:#ff6b70;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;font:500 11px/1 Inter;letter-spacing:.3em;color:#aaa}
+/* proof strip */
+.strip{background:var(--red)}
+.strip .w{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip div{padding:26px 20px;border-left:1px solid rgba(255,255,255,.22);text-align:center}
+.strip div:first-child{border-left:0}
+.strip b{display:block;font:700 26px/1.1 Oswald;letter-spacing:.02em;text-transform:uppercase}
+.strip span{font-size:13px;opacity:.9}
+/* sections */
+section.s{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px}
+.head h2{font-size:clamp(36px,5vw,64px);font-weight:700;margin-top:14px}
+.head p{max-width:420px;color:var(--mute)}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{position:relative;aspect-ratio:3/4;overflow:hidden;background:#222}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.card:hover img{transform:scale(1.06)}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.88))}
+.card div{position:absolute;left:22px;right:22px;bottom:22px;z-index:2}
+.card small{font:600 11px/1 Inter;letter-spacing:.2em;color:var(--red)}
+.card h3{font:600 26px/1.05 Oswald;text-transform:uppercase;margin:8px 0 6px}
+.card p{font-size:14px;color:#cfd2d5;line-height:1.5}
+/* band */
+.band{position:relative;padding:150px 0;overflow:hidden}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band:before{content:"";position:absolute;inset:0;background:rgba(8,8,10,.74);z-index:1}
+.band .w{position:relative;z-index:2;max-width:1000px;text-align:center}
+.band h2{font-size:clamp(38px,5.6vw,72px);font-weight:700;margin:14px 0 18px}
+.band p{color:#d7d9dc;font-size:18px;max-width:620px;margin:0 auto}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:28px 0 34px}
+.chips span{border:1px solid rgba(255,255,255,.35);padding:9px 16px;font:600 12px/1 Inter;letter-spacing:.14em;text-transform:uppercase}
+/* about split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.split img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.split h2{font-size:clamp(34px,4.4vw,56px);font-weight:700;margin:14px 0 22px}
+.split p{color:#c7cacd;margin-bottom:16px}
+.ticks{list-style:none;margin-top:26px;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:center;font-weight:500}
+.ticks li:before{content:"";width:22px;height:22px;flex:none;background:var(--red);clip-path:polygon(14% 52%,38% 76%,86% 26%,94% 34%,38% 92%,6% 60%)}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:10px}
+.gal a{overflow:hidden;background:#222}.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal a:hover img{transform:scale(1.05)}
+.gal .t{grid-row:span 2}
+/* lightbox */
+dialog{border:0;background:rgba(0,0,0,.94);max-width:100vw;max-height:100vh;width:100vw;height:100vh;padding:0}
+dialog img{max-width:92vw;max-height:88vh;margin:4vh auto 0;object-fit:contain}
+dialog button{position:fixed;top:16px;right:20px;background:none;border:0;color:#fff;font:400 40px/1 Inter;cursor:pointer}
+/* visit */
+.visit{background:var(--paper);color:var(--ink)}
+.visit .k{color:var(--red)}
+.vg{display:grid;grid-template-columns:1fr 1.2fr;gap:0;border:1px solid #ddd8cf;background:#fff}
+.vi{padding:48px}
+.vi h2{font-size:clamp(34px,4vw,52px);font-weight:700;margin:12px 0 26px}
+.vi dl{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;font-size:15px}
+.vi dt{font-weight:600}.vi dd{color:#444}
+.vi .note{font-size:13px;color:#777;margin-top:14px}
+.vi .addr{margin:24px 0;font-size:17px;line-height:1.5}
+.vi .btn.o{border-color:#0E0F11;color:#0E0F11}.vi .btn.o:hover{background:#0E0F11;color:#fff}
+.map{min-height:460px;background:#e9e4da url() center/cover}.map iframe{width:100%;height:100%;border:0;min-height:460px;filter:grayscale(.3)}
+footer{background:#000;padding:56px 0 110px;color:#8b9096;font-size:14px}
+.ft{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+.ft img{height:54px;width:auto;border-radius:3px}
+/* mobile call bar */
+.mbar{display:none}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media (max-width:980px){
+ nav{display:none}.svc{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr;gap:40px}.vg{grid-template-columns:1fr}
+ .gal{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+}
+@media (max-width:760px){
+ .w{padding:0 20px}.hd{height:64px}.lg img{height:38px}.lg span{display:none}.hc{display:none}
+ .hi{padding:92px 18px 80px}.hi .decal{width:190px;margin-bottom:22px}.hi .k{font-size:11px;letter-spacing:.16em}.dt{display:none}.hi p{font-size:16px}.btn{height:50px;padding:0 20px;font-size:12px}
+ .strip .w{grid-template-columns:1fr 1fr;padding:0}.strip div{padding:18px 10px;border-top:1px solid rgba(255,255,255,.22)}
+ .strip div:nth-child(3){border-left:0}.strip b{font-size:21px}
+ section.s{padding:76px 0}.head{flex-direction:column;align-items:start;gap:14px;margin-bottom:30px}
+ .svc{grid-template-columns:1fr;gap:12px}.card{aspect-ratio:4/3}
+ .band{padding:100px 0}.vi{padding:30px 22px}.map,.map iframe{min-height:320px}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:9;transition:transform .3s}
+ .mbar a{height:58px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 13px/1 Inter;letter-spacing:.12em;text-transform:uppercase}
+ .mbar a:first-child{background:var(--red)}.mbar a:last-child{background:#1b1d20}
+ .mbar.hide{transform:translateY(100%)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="sb">Sample website for Rabbit's, made by <a href="https://nday27.github.io/go/">Nolan Day Studio</a>. Photos are the shop's own, from its Google listing.</div>
+
+<header id="hd"><div class="w hd">
+ <a class="lg" href="#top" aria-label="Rabbit's Sports Cards home"><img src="img/decal-476.webp" alt="Rabbit's Sports Cards and Collectibles logo" width="476" height="290"><span>Rabbit's</span></a>
+ <nav aria-label="Main"><a href="#shop">Shop</a><a href="#sell">Sell to us</a><a href="#about">About</a><a href="#visit">Visit</a></nav>
+ <a class="btn r hc" href="tel:+13092025673">(309) 202-5673</a>
+</div></header>
+
+<main id="top">
+<section class="hero">
+ <picture><source media="(max-width:760px)" srcset="img/boxes-1200.webp"><img src="img/hero-wide.webp" alt="A wall of sealed sports card boxes at Rabbit's in Morton" fetchpriority="high"></picture>
+ <div class="hi">
+  <img class="decal" src="img/decal-476.webp" alt="" width="476" height="290">
+  <div class="k">142 S Main St<span class="dt"> · Downtown</span> · Morton, IL</div>
+  <h1 class="cap" style="margin-top:16px">Buy. Sell. <em>Trade.</em></h1>
+  <p>A family friendly card shop on Main Street. Packs, sealed boxes, singles and supplies, and people who are easy to talk cards with.</p>
+  <div class="cta"><a class="btn r" href="tel:+13092025673">Call the shop</a><a class="btn o" href="#visit">Hours &amp; directions</a></div>
+ </div>
+ <div class="scroll">SCROLL</div>
+</section>
+
+<div class="strip"><div class="w">
+ <div><b>4.8 ★ Google</b><span>from 22 reviews</span></div>
+ <div><b>Buy · Sell · Trade</b><span>cards and collections</span></div>
+ <div><b>PSA help</b><span>grading submissions</span></div>
+ <div><b>Family friendly</b><span>kids welcome at the table</span></div>
+</div></div>
+
+<section class="s" id="shop"><div class="w">
+ <div class="head rv"><div><div class="k">What's on the shelves</div><h2 class="cap">Come see the wall.</h2></div><p>Every photo here was taken inside the shop. Stock changes every week, so call if you're after something specific.</p></div>
+ <div class="svc">
+  <article class="card rv"><img src="img/boxes-600.webp" srcset="img/boxes-600.webp 600w,img/boxes-1200.webp 1200w" sizes="(max-width:760px) 100vw,25vw" alt="Shelves of sealed card boxes" loading="lazy"><div><small>01</small><h3>Sealed boxes</h3><p>Topps, Panini and more, plus single packs for the kids.</p></div></article>
+  <article class="card rv"><img src="img/counter-600.webp" srcset="img/counter-600.webp 600w,img/counter-1200.webp 1200w" sizes="(max-width:760px) 100vw,25vw" alt="Glass case of graded cards under a Butkus 51 jersey" loading="lazy"><div><small>02</small><h3>Singles &amp; slabs</h3><p>A glass case of graded cards and singles for every budget.</p></div></article>
+  <article class="card rv"><img src="img/binders-600.webp" srcset="img/binders-600.webp 600w,img/binders-1200.webp 1200w" sizes="(max-width:760px) 100vw,25vw" alt="Binders and card boxes on lit shelves" loading="lazy"><div><small>03</small><h3>Supplies</h3><p>Binders, sleeves, top loaders and storage boxes.</p></div></article>
+  <article class="card rv"><img src="img/pegboard-600.webp" srcset="img/pegboard-600.webp 600w,img/pegboard-1200.webp 1200w" sizes="(max-width:760px) 100vw,25vw" alt="Pegboard of hanging card packs" loading="lazy"><div><small>04</small><h3>Grading help</h3><p>Ask at the counter about sending cards in to PSA.</p></div></article>
+ </div>
+</div></section>
+
+<section class="band" id="sell">
+ <img src="img/counter-wide.webp" alt="" loading="lazy">
+ <div class="w rv">
+  <div class="k">Cleaning out the closet?</div>
+  <h2 class="cap">Bring your collection in.</h2>
+  <p>Rabbit's buys collections. Bring the shoebox, the binders or the whole basement, and get an honest look across the counter.</p>
+  <div class="chips"><span>Football</span><span>Basketball</span><span>Baseball</span><span>Pokémon</span></div>
+  <a class="btn r" href="tel:+13092025673">Call before you come</a>
+ </div>
+</section>
+
+<section class="s" id="about"><div class="w split">
+ <img class="rv" src="img/table-1200.webp" alt="The card-collage table and stools inside Rabbit's" loading="lazy">
+ <div class="rv">
+  <div class="k">About the shop</div>
+  <h2 class="cap">A card shop like they used to be.</h2>
+  <p>Rabbit's is a family friendly sports card store in downtown Morton. Pull up a stool at the table, open a pack, and talk cards with people who love it as much as you do.</p>
+  <p>Kids ride their bikes over for packs. Collectors come in for the case.</p>
+  <ul class="ticks"><li>Buy, sell and trade</li><li>Help with PSA grading</li><li>Fair prices, friendly people</li></ul>
+ </div>
+</div></section>
+
+<section class="s" style="padding-top:0"><div class="w">
+ <div class="head rv"><div><div class="k">Inside Rabbit's</div><h2 class="cap">Take a look around.</h2></div><p>Tap any photo to see it bigger.</p></div>
+ <div class="gal">
+  <a class="t" href="img/corner-1200.webp"><img src="img/corner-600.webp" alt="Corner shelves of cards" loading="lazy"></a>
+  <a href="img/register-1200.webp"><img src="img/register-600.webp" alt="Register counter" loading="lazy"></a>
+  <a href="img/supplies-1200.webp"><img src="img/supplies-600.webp" alt="Supplies wall" loading="lazy"></a>
+  <a class="t" href="img/boxes-1200.webp"><img src="img/boxes-600.webp" alt="Sealed boxes" loading="lazy"></a>
+  <a href="img/counter-1200.webp"><img src="img/counter-600.webp" alt="Graded card case" loading="lazy"></a>
+  <a href="img/table-1200.webp"><img src="img/table-600.webp" alt="Card table" loading="lazy"></a>
+ </div>
+</div></section>
+
+<section class="s visit" id="visit"><div class="w">
+ <div class="vg rv">
+  <div class="vi">
+   <div class="k">Visit</div>
+   <h2 class="cap">Stop by the shop.</h2>
+   <dl>
+    <dt>Mon – Wed</dt><dd>2 – 6 PM</dd>
+    <dt>Thursday</dt><dd>Closed</dd>
+    <dt>Friday</dt><dd>2 – 6 PM</dd>
+    <dt>Saturday</dt><dd>10 AM – 5 PM</dd>
+    <dt>Sunday</dt><dd>Closed</dd>
+   </dl>
+   <p class="note">Hours from the shop's Google listing. Call ahead on holidays.</p>
+   <p class="addr"><b>142 S Main St</b><br>Morton, IL 61550</p>
+   <div class="cta" style="justify-content:flex-start;margin-top:0">
+    <a class="btn r" href="tel:+13092025673">(309) 202-5673</a>
+    <a class="btn o" href="https://www.google.com/maps/dir/?api=1&amp;destination=142+S+Main+St+Morton+IL+61550" target="_blank" rel="noopener">Directions</a>
+   </div>
+  </div>
+  <div class="map"><iframe title="Map to Rabbit's" loading="lazy" src="https://maps.google.com/maps?q=142%20S%20Main%20St%2C%20Morton%2C%20IL%2061550&amp;z=16&amp;output=embed"></iframe></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="w ft">
+ <img src="img/decal-476.webp" alt="Rabbit's Sports Cards and Collectibles" width="476" height="290">
+ <div>Rabbit's Sports Cards and Collectibles · 142 S Main St, Morton, IL · <a href="tel:+13092025673">(309) 202-5673</a></div>
+ <div>Sample site by Nolan Day Studio</div>
+</div></footer>
+
+<div class="mbar" id="mbar"><a href="tel:+13092025673">Call</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=142+S+Main+St+Morton+IL+61550" target="_blank" rel="noopener">Directions</a></div>
+
+<dialog id="lb" aria-label="Photo"><button type="button" aria-label="Close">×</button><img alt=""></dialog>
+
+<script>
+(()=>{const hd=document.getElementById('hd'),bar=document.getElementById('mbar');
+const sb=document.querySelector('.sb').offsetHeight;
+const on=()=>{hd.classList.toggle('fix',scrollY>sb+40)};addEventListener('scroll',on,{passive:true});on();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const v=document.getElementById('visit');new IntersectionObserver(([e])=>bar.classList.toggle('hide',e.isIntersecting)).observe(v);
+const lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.querySelectorAll('.gal a').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();li.src=a.href;li.alt=a.querySelector('img').alt;lb.showModal()}));
+lb.addEventListener('click',()=>lb.close());})();
+</script>
+</body>
+</html>
