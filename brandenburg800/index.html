@@ -233,6 +233,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .ct .big:hover{color:var(--accent)}
 .ct .em{font:500 clamp(15px,1.8vw,20px)/1 var(--mono);color:var(--mu)}
 footer{border-top:1px solid var(--line);padding:28px 0;font:500 12px/1.6 var(--mono);color:var(--mu)}
+.wm{display:block;width:100%;height:auto;margin:clamp(8px,2vw,24px) 0 clamp(18px,3vw,36px);color:var(--tx);overflow:visible}.wm text{font-family:var(--sans);font-weight:800;fill:currentColor}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 /* reveal */
@@ -407,7 +408,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </section>
 </main>
 
-<footer><div class="wrap"><span>Precision Drafting Solutions · Architectural drafting and design</span><span>Sample site by Nolan Day Studio. Drawings are real PDS sheets.</span></div></footer>
+<footer><div class="wrap" style="display:block"><svg class="wm" viewBox="0 0 1000 150" aria-hidden="true" focusable="false"><text x="0" y="128" font-size="135" textLength="1000" lengthAdjust="spacingAndGlyphs">PRECISION</text></svg></div><div class="wrap"><span>Precision Drafting Solutions · Architectural drafting and design</span><span>Sample site by Nolan Day Studio. Drawings are real PDS sheets.</span></div></footer>
 
 <dialog class="vw" id="vw" aria-labelledby="vwt">
   <div class="vw-bar"><p class="tt" id="vwt">Sheet</p><button class="ib" type="button" id="zo" aria-label="Zoom out">−</button><button class="ib" type="button" id="zi" aria-label="Zoom in">+</button><button class="ib" type="button" id="zf" aria-label="Fit to screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="ib" type="button" id="zx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -560,7 +561,7 @@ $('#ics').onclick=()=>{if(!need())return;const [h,m]=SLOTS[pick.t];const [y,mo,d
 $('#caltext').onclick=()=>{if(!need())return;location.href=`sms:${TEL}?&body=${encodeURIComponent(`Hi, could we talk about drawings ${sumTxt()}?`)}`};
 
 /* contact card */
-const vc=['BEGIN:VCARD','VERSION:3.0','N:;Precision Drafting Solutions;;;','FN:Precision Drafting Solutions','ORG:Precision Drafting Solutions','TITLE:Certified drafting technician','TEL;TYPE=CELL:+1-309-840-5614','EMAIL:'+MAIL,'URL:'+location.origin+'../brandenburg800/','END:VCARD'].join('\r\n');
+const vc=['BEGIN:VCARD','VERSION:3.0','N:;Precision Drafting Solutions;;;','FN:Precision Drafting Solutions','ORG:Precision Drafting Solutions','TITLE:Certified drafting technician','TEL;TYPE=CELL:+1-309-840-5614','EMAIL:'+MAIL,'URL:'+location.href.split('#')[0],'END:VCARD'].join('\r\n');
 $('#vcard').href='data:text/vcard;charset=utf-8,'+encodeURIComponent(vc);
 
 /* reveals, and hide the call bar while forms are on screen */
