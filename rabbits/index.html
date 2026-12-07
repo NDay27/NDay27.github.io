@@ -153,6 +153,9 @@ section{padding:clamp(64px,10vw,130px) 0}
 @keyframes deal{to{opacity:1;transform:none}}
 .pull .ph{position:relative;aspect-ratio:3/4;border-radius:7px;overflow:hidden;background:#222}
 .pull .ph img{width:100%;height:100%;object-fit:cover}
+.pull .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pull .ph .pos,.pull .ph .no{z-index:1}
+.packsec .ai{margin:14px 0 0;font:600 11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .pull .no{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.75);color:#fff;padding:4px 7px;border-radius:4px;font:700 10px var(--mono)}
 .pull .ph .pos{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;padding:4px 7px;border-radius:4px;font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .pull h3{font:900 30px/1 var(--disp);text-transform:uppercase;margin:12px 4px 4px}
@@ -168,7 +171,7 @@ section{padding:clamp(64px,10vw,130px) 0}
 /* what's inside board */
 .board{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
 .tile{position:relative;border-radius:10px;overflow:hidden;background:#222;color:#fff;min-height:220px;text-decoration:none}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.tile img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .tile:hover img{transform:scale(1.04)}
 .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.78))}
 .tile div{position:absolute;left:16px;right:16px;bottom:14px;z-index:1}
@@ -354,15 +357,16 @@ footer b{font:400 28px/1 var(--script);color:#ff4a52}
         </button>
         <div class="pulls" id="pulls" aria-live="polite">
           <div class="track" id="track" tabindex="0" aria-label="Your pulls, swipe through">
-            <article class="pull hit" style="--i:0;--r:-6deg"><div class="ph"><img src="img/boxes-600.webp" width="600" height="800" alt="Shelves of sealed hobby boxes and blasters with yellow price tags" loading="lazy"><span class="pos">Hit</span><span class="no">01/06</span></div><h3>The Wall of Wax</h3><p>Hobby boxes and blasters, priced and on the shelf. Rip one at the table.</p></article>
-            <article class="pull" style="--i:1;--r:4deg"><div class="ph"><img src="img/binders-600.webp" width="600" height="800" alt="Binders and boxes of singles on dark wood shelves" loading="lazy"><span class="pos">Base</span><span class="no">02/06</span></div><h3>The Binders</h3><p>Binders and boxes of singles to dig through. Bring your want list.</p></article>
+            <article class="pull hit" style="--i:0;--r:-6deg"><div class="ph"><img src="img/boxes-600.webp" width="600" height="800" alt="Shelves of sealed hobby boxes and blasters with yellow price tags" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/p-boxes.webp" aria-hidden="true"><source src="m/p-boxes.mp4" type="video/mp4"></video><span class="pos">Hit</span><span class="no">01/06</span></div><h3>The Wall of Wax</h3><p>Hobby boxes and blasters, priced and on the shelf. Rip one at the table.</p></article>
+            <article class="pull" style="--i:1;--r:4deg"><div class="ph"><img src="img/binders-600.webp" width="600" height="800" alt="Binders and boxes of singles on dark wood shelves" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/p-binders.webp" aria-hidden="true"><source src="m/p-binders.mp4" type="video/mp4"></video><span class="pos">Base</span><span class="no">02/06</span></div><h3>The Binders</h3><p>Binders and boxes of singles to dig through. Bring your want list.</p></article>
             <article class="pull" style="--i:2;--r:-3deg"><div class="ph"><img src="img/table-600.webp" width="600" height="800" alt="Card-collage table with stools in the corner of the shop" loading="lazy"><span class="pos">Insert</span><span class="no">03/06</span></div><h3>The Table</h3><p>Pull up a stool, open your packs, trade with whoever's there.</p></article>
-            <article class="pull" style="--i:3;--r:5deg"><div class="ph"><img src="img/pegboard-600.webp" width="600" height="800" alt="Pegboard of hanging packs and supplies" loading="lazy"><span class="pos">Base</span><span class="no">04/06</span></div><h3>The Pegboard</h3><p>Hanging packs and grab-and-go supplies for the ride home.</p></article>
-            <article class="pull" style="--i:4;--r:-4deg"><div class="ph"><img src="img/supplies-600.webp" width="600" height="800" alt="Shelves of card storage boxes and supplies" loading="lazy"><span class="pos">Base</span><span class="no">05/06</span></div><h3>Supplies</h3><p>Storage boxes and the gear to keep your cards safe.</p></article>
-            <article class="pull hit" style="--i:5;--r:3deg"><div class="ph"><img src="img/register-600.webp" width="600" height="800" alt="The front counter and register with a Life Is Better With Football sign" loading="lazy"><span class="pos">Hit</span><span class="no">06/06</span></div><h3>The Counter</h3><p>Buy, sell or trade right here. Life is better with football.</p></article>
+            <article class="pull" style="--i:3;--r:5deg"><div class="ph"><img src="img/pegboard-600.webp" width="600" height="800" alt="Pegboard of hanging packs and supplies" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/p-pegboard.webp" aria-hidden="true"><source src="m/p-pegboard.mp4" type="video/mp4"></video><span class="pos">Base</span><span class="no">04/06</span></div><h3>The Pegboard</h3><p>Hanging packs and grab-and-go supplies for the ride home.</p></article>
+            <article class="pull" style="--i:4;--r:-4deg"><div class="ph"><img src="img/supplies-600.webp" width="600" height="800" alt="Shelves of card storage boxes and supplies" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/p-supplies.webp" aria-hidden="true"><source src="m/p-supplies.mp4" type="video/mp4"></video><span class="pos">Base</span><span class="no">05/06</span></div><h3>Supplies</h3><p>Storage boxes and the gear to keep your cards safe.</p></article>
+            <article class="pull hit" style="--i:5;--r:3deg"><div class="ph"><img src="img/register-600.webp" width="600" height="800" alt="The front counter and register with a Life Is Better With Football sign" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/p-register.webp" aria-hidden="true"><source src="m/p-register.mp4" type="video/mp4"></video><span class="pos">Hit</span><span class="no">06/06</span></div><h3>The Counter</h3><p>Buy, sell or trade right here. Life is better with football.</p></article>
           </div>
           <div class="pullnav"><button type="button" data-dir="-1" aria-label="Previous card">←</button><span class="count mono" id="count">1 / 6</span><button type="button" data-dir="1" aria-label="Next card">→</button></div>
           <button class="again" type="button" id="again">Rip it again</button>
+          <p class="ai">Motion made with AI from the shop's own photos</p>
         </div>
       </div>
     </div>
@@ -393,7 +397,7 @@ footer b{font:400 28px/1 var(--script);color:#ff4a52}
       <div class="board rv">
         <a class="tile t1" href="#visit"><img src="img/boxes-1200.webp" srcset="img/boxes-600.webp 600w,img/boxes-1200.webp 1200w" sizes="(max-width:860px) 100vw,60vw" width="1200" height="1600" alt="Wall of sealed boxes" loading="lazy"><div><b>Sealed wax</b><span>Football, basketball, baseball, Pokémon</span></div></a>
         <div class="bsub">
-          <a class="tile t2" href="#visit"><img src="img/corner-600.webp" width="600" height="800" alt="Corner shelves of boxes and collectibles" loading="lazy"><div><b>Collectibles</b><span>On the top shelves</span></div></a>
+          <a class="tile t2" href="#visit"><img src="img/corner-600.webp" width="600" height="800" alt="Corner shelves of boxes and collectibles" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/p-corner.webp" aria-hidden="true"><source src="m/p-corner.mp4" type="video/mp4"></video><div><b>Collectibles</b><span>On the top shelves</span></div></a>
           <a class="tile t3" href="#grading"><img src="img/counter-600.webp" width="600" height="800" alt="Glass case of graded cards" loading="lazy"><div><b>Slabs</b><span>In the glass case</span></div></a>
         </div>
         <a class="tile t4" href="#pack"><img src="img/table-600.webp" width="600" height="800" alt="Table and stools" loading="lazy"><div><b>Rip here</b><span>The card table</span></div></a>
