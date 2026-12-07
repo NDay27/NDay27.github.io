@@ -340,7 +340,7 @@ footer b{font:400 28px/1 var(--script);color:#ff4a52}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <style>
-.aisle{position:relative;height:520vh;background:#0e0b0a;color:#f1ebe0}
+.aisle{position:relative;height:340vh;background:#0e0b0a;color:#f1ebe0}
 .aisle .ast{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .aisle canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .aisle .afb{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:90px var(--g) 30px;opacity:.55}
@@ -351,11 +351,11 @@ footer b{font:400 28px/1 var(--script);color:#ff4a52}
 .aisle .ahd h2 em{font-family:var(--script);font-style:normal;text-transform:none;color:#ff4b52;font-weight:400}
 .aisle .ahd p{margin:0;color:#cfc6ba;font-size:15px}
 .aisle .acap{position:absolute;left:50%;bottom:clamp(18px,4vh,40px);transform:translateX(-50%);z-index:2;background:#fff;color:var(--ink);border:2px solid var(--red);border-radius:8px;padding:8px 14px;white-space:nowrap}
-.aisle .acap b{font-family:var(--disp);font-size:22px;letter-spacing:.02em;text-transform:uppercase}
+.aisle .acap span{display:block;font-size:11px;color:#5a514a;margin-top:2px;text-align:center}.aisle .acap{text-align:center}.aisle .acap b{font-family:var(--disp);font-size:22px;letter-spacing:.02em;text-transform:uppercase}
 .aisle .aai{position:absolute;right:var(--g);top:clamp(74px,11vh,114px);z-index:2;color:#a99f93;font-size:10px}
 .aisle:before{content:"";position:absolute;inset:0 0 auto;height:120px;background:linear-gradient(var(--stock),transparent);z-index:3;pointer-events:none;opacity:0}
 .slab3d{touch-action:pan-y;cursor:grab}.slab3d .s3gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}.slab3d.gl .s3gl{opacity:1}.slab3d.gl img{opacity:0}
-@media(max-width:700px){.aisle .aai{top:auto;bottom:150px;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}.aisle .acap{bottom:96px}.aisle{height:460vh}.aisle .afb{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.aisle .aai{top:auto;bottom:178px;left:50%;right:auto;transform:translateX(-50%);white-space:normal;width:88vw;text-align:center}.aisle .acap{bottom:96px}.aisle{height:320vh}.aisle .afb{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -364,7 +364,7 @@ footer b{font:400 28px/1 var(--script);color:#ff4a52}
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Rabbit's Sports Cards home"><b>Rabbit's</b><small>Sports cards<br>&amp; collectibles</small></a>
-    <nav aria-label="Sections"><a href="#walkin">Walk in</a><a href="#pack">Inside</a><a href="#sell">Sell &amp; trade</a><a href="#grading">Grading</a><a href="#visit">Visit</a></nav>
+    <nav aria-label="Sections"><a href="#walkin">Walk in</a><a href="#aisle">Showroom</a><a href="#sell">Sell &amp; trade</a><a href="#grading">Grading</a><a href="#visit">Visit</a></nav>
     <span class="status" data-status><i></i><span>Checking hours</span></span>
     <a class="callbtn" href="tel:+13092025673" aria-label="Call Rabbit's at (309) 202-5673"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call</span></a>
   </div>
@@ -407,16 +407,16 @@ footer b{font:400 28px/1 var(--script);color:#ff4a52}
     <span>Sealed wax</span><span>Singles</span><span>Graded slabs</span><span>Pokémon</span><span>Supplies</span><span>PSA help</span><span>Buy · Sell · Trade</span>
   </div></div></div>
 
-  <section class="aisle" id="aisle" aria-label="3D aisle of the shop's own photos and clips">
+  <section class="aisle" id="aisle" aria-label="3D showroom built from Rabbit's own photos">
     <div class="ast">
       <div class="afb" aria-hidden="true"><img src="../img/counter-600.webp" alt="" loading="lazy"><img src="../img/boxes-600.webp" alt="" loading="lazy"><img src="../img/binders-600.webp" alt="" loading="lazy"><img src="../img/pegboard-600.webp" alt="" loading="lazy"><img src="../img/supplies-600.webp" alt="" loading="lazy"><img src="../img/table-600.webp" alt="" loading="lazy"></div>
       <canvas id="acv" aria-hidden="true"></canvas>
-      <div class="ahd"><span class="mono" style="color:#ff4b52">The aisle · in 3D</span><h2>Every stop, <em>slabbed</em></h2><p>Keep scrolling. The shop's own photos and clips, graded and hung down the aisle.</p></div>
-      <span class="aai mono">Real shop photos · motion made with AI</span>
-      <div class="acap mono" id="acap"><b>01 · Main Street</b></div>
+      <div class="ahd"><span class="mono" style="color:#ff4b52">The showroom · in 3D</span><h2>Pulled off the <em>wall</em></h2><p>You saw the rooms. Now the stuff. Pieces from the shop's own photos, turned into 3D. Keep scrolling to spin them.</p></div>
+      <span class="aai mono">Built with AI from Rabbit's own photos · back sides are AI-guessed</span>
+      <div class="acap mono" id="acap"><b>01 · Off the wall</b><span>Buy · sell · trade</span></div>
     </div>
   </section>
-  <section class="packsec" id="pack">
+  <section class="packsec" id="pack" style="display:none" aria-hidden="true">
     <div class="wrap">
       <div class="sh">
         <h2>Open the <em>shop pack</em></h2>
@@ -460,7 +460,7 @@ footer b{font:400 28px/1 var(--script);color:#ff4a52}
           <a class="tile t2" href="#visit"><img src="../img/corner-600.webp" width="600" height="800" alt="Corner shelves of boxes and collectibles" loading="lazy"><video data-film muted loop playsinline preload="none" poster="../m/p-corner.webp" aria-hidden="true"><source src="../m/p-corner.mp4" type="video/mp4"></video><div><b>Collectibles</b><span>On the top shelves</span></div></a>
           <a class="tile t3" href="#grading"><img src="../img/counter-600.webp" width="600" height="800" alt="Glass case of graded cards" loading="lazy"><div><b>Slabs</b><span>In the glass case</span></div></a>
         </div>
-        <a class="tile t4" href="#pack"><img src="../img/table-600.webp" width="600" height="800" alt="Table and stools" loading="lazy"><div><b>Rip here</b><span>The card table</span></div></a>
+        <a class="tile t4" href="#visit"><img src="../img/table-600.webp" width="600" height="800" alt="Table and stools" loading="lazy"><div><b>Rip here</b><span>The card table</span></div></a>
         <a class="tile t5" href="#visit"><img src="../img/supplies-600.webp" width="600" height="800" alt="Supplies wall" loading="lazy"><div><b>Supplies</b><span>Boxes and storage</span></div></a>
         <a class="tile t6" href="#visit"><img src="../img/binders-600.webp" width="600" height="800" alt="Binders" loading="lazy"><div><b>Singles</b><span>Binders to dig through</span></div></a>
       </div>
