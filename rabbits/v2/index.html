@@ -205,7 +205,7 @@ section{padding:clamp(64px,10vw,130px) 0}
 
 /* grading */
 .grade-sec .gwrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,64px);align-items:center}
-.minislab{position:relative;max-width:330px;margin:0 auto;border-radius:16px;padding:10px;background:linear-gradient(160deg,#fff,#dfe3e8);box-shadow:0 0 0 1px rgba(0,0,0,.15),0 30px 50px -25px rgba(40,25,15,.6);transform:rotate(-3deg)}
+.grade-sec .raw{width:34%;right:-34px;bottom:-40px}.slab3d{position:relative;max-width:360px;margin:0 auto;aspect-ratio:2/3;border-radius:18px;overflow:hidden;background:radial-gradient(120% 70% at 50% 18%,#3a302b 0%,#1a1614 55%,#110e0d 100%);box-shadow:0 30px 60px -28px rgba(40,25,15,.75),inset 0 0 0 1px rgba(255,255,255,.06)}.slab3d img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 26px 22px rgba(0,0,0,.55))}.slab3d:after{content:"";position:absolute;left:12%;right:12%;bottom:5%;height:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}.s3tag{position:absolute;left:14px;top:12px;z-index:1;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#cfc6ba;opacity:.8}.minislab{position:relative;max-width:330px;margin:0 auto;border-radius:16px;padding:10px;background:linear-gradient(160deg,#fff,#dfe3e8);box-shadow:0 0 0 1px rgba(0,0,0,.15),0 30px 50px -25px rgba(40,25,15,.6);transform:rotate(-3deg)}
 .minislab .label{margin-bottom:8px}
 .minislab .card{aspect-ratio:3/4}
 .raw{position:absolute;right:-26px;bottom:-24px;width:46%;aspect-ratio:3/4;border-radius:6px;overflow:hidden;transform:rotate(9deg);box-shadow:0 18px 30px -12px rgba(0,0,0,.55);border:5px solid #fff}
@@ -483,10 +483,7 @@ footer b{font:400 28px/1 var(--script);color:#ff4a52}
   <section class="grade-sec" id="grading">
     <div class="wrap gwrap">
       <div class="rv" style="position:relative;padding:10px 30px 30px 0">
-        <div class="minislab">
-          <div class="label"><span class="l1">Your card here</span><span class="l2">Sent in with help from Rabbit's</span><span class="grade"><b>?</b><span>PSA</span></span></div>
-          <div class="card"><img src="../img/counter-600.webp" width="600" height="800" alt="Graded cards in the glass case" loading="lazy" style="object-position:50% 78%"></div>
-        </div>
+        <div class="slab3d" id="slab3d"><span class="s3tag mono">3D slab · turns as you scroll</span><img id="s3img" src="s/024.webp" width="420" height="630" alt="A 3D graded slab holding a Rabbit's card, label reads Your card here" loading="lazy" decoding="async"></div>
         <div class="raw"><img src="../img/table-600.webp" width="600" height="800" alt="Raw cards on the collage table" loading="lazy" style="object-position:40% 85%"></div>
       </div>
       <div class="rv">
@@ -694,6 +691,19 @@ if(RM){document.documentElement.classList.add('rm');stopAt(0);return}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{size();onScroll()});
 size();onScroll();p=tp;loop();
 })();
+</script>
+<script>
+(()=>{const box=document.getElementById('slab3d'),im=document.getElementById('s3img');if(!box)return;
+const N=48,src=i=>'s/'+String(i).padStart(3,'0')+'.webp';let fr=[],cur=24,hx=0,tgt=24,raf=0;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const load=()=>{if(fr.length)return;for(let i=0;i<N;i++){const x=new Image();x.decoding='async';x.src=src(i);fr.push(x)}};
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){load();o.disconnect()}},{rootMargin:'400px'}).observe(box);
+const calc=()=>{const r=box.getBoundingClientRect(),vh=innerHeight;let p=(vh-r.top)/(vh+r.height);p=Math.min(1,Math.max(0,p));tgt=Math.min(N-1,Math.max(0,Math.round(p*(N-1)+hx)));};
+const tick=()=>{raf=0;if(cur!==tgt){cur+=Math.sign(tgt-cur);const f=fr[cur];if(f&&f.complete)im.src=f.src;raf=requestAnimationFrame(tick)}};
+const go=()=>{calc();if(!raf)raf=requestAnimationFrame(tick)};
+addEventListener('scroll',go,{passive:true});addEventListener('resize',go);
+box.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=box.getBoundingClientRect();hx=((e.clientX-r.left)/r.width-.5)*16;go()});
+box.addEventListener('pointerleave',()=>{hx=0;go()});go();})();
 </script>
 </body>
 </html>
