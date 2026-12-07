@@ -77,7 +77,7 @@ h2.h{font-size:clamp(44px,7vw,96px);margin:18px 0 20px}
 .stories{display:none;grid-template-columns:repeat(4,1fr);gap:18px}
 .stories figure{border-radius:16px;overflow:hidden;aspect-ratio:9/16;background:#111;box-shadow:0 24px 50px -24px rgba(0,0,0,.7)}
 .stories img{width:100%;height:100%;object-fit:cover}
-.videos{display:none;grid-template-columns:repeat(2,minmax(0,340px));gap:28px;justify-content:center}
+.videos{display:none;grid-template-columns:repeat(3,minmax(0,300px));gap:28px;justify-content:center}
 .videos figure{border-radius:18px;overflow:hidden;background:#111;aspect-ratio:9/16}
 .videos video{width:100%;height:100%;object-fit:cover}
 .videos figcaption{font-size:15px;color:#d7d1c6;margin-top:12px}
@@ -219,12 +219,13 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--mute)}
   <div class="toggle" role="tablist">
     <button class="on" data-v="feed" role="tab" aria-selected="true">Feed (8)</button>
     <button data-v="story" role="tab" aria-selected="false">Stories (8)</button>
-    <button data-v="video" role="tab" aria-selected="false">Videos (2)</button>
+    <button data-v="video" role="tab" aria-selected="false">Videos (3)</button>
   </div>
   <div class="ads" id="v-feed"></div>
   <div class="stories" id="v-story"></div>
   <div class="videos" id="v-video">
-    <figure><video src="ads/hook-reel.mp4" poster="ads/hook-reel.jpg" controls playsinline preload="none"></video><figcaption><b>15-second reel.</b> Your photos, quick cuts, ends on "What's your grail card? Comment it."</figcaption></figure>
+    <figure><video src="ads/walkin-reel.mp4" poster="ads/walkin-reel.jpg" controls playsinline preload="none"></video><figcaption><b>Walk-in reel, 18 seconds.</b> Your real shop photos, brought to life with slow camera moves only. Labeled on screen: "AI-animated from real shop photos."</figcaption></figure>
+    <figure><video src="ads/hook-reel.mp4" poster="ads/hook-reel.jpg" controls playsinline preload="none"></video><figcaption><b>17-second reel.</b> Your photos, quick cuts, ends on "What's your grail card? Comment it."</figcaption></figure>
     <figure><video src="ads/actor.mp4" poster="ads/actor.jpg" controls playsinline preload="none"></video><figcaption><b>Presenter ad, 21 seconds.</b> An AI presenter, labeled on screen. Never shown as you, your staff or a customer.</figcaption></figure>
   </div>
   <div class="note"><b>Playing by Meta's rules.</b> Comment games and giveaways are allowed on a business Page. We never ask people to tag friends or share to enter (Meta doesn't allow that), and every giveaway says it isn't run by Meta. You pick the prize and the rules before anything goes up.</div>
