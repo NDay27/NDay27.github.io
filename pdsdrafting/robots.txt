@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pdsdrafting.com/sitemap.xml
