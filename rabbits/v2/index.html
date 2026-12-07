@@ -338,6 +338,25 @@ footer b{font:400 28px/1 var(--script);color:#ff4a52}
 }
 .rm .film{height:auto}.rm .fstage{position:relative;height:auto}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+.aisle{position:relative;height:520vh;background:#0e0b0a;color:#f1ebe0}
+.aisle .ast{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.aisle canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.aisle .afb{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:90px var(--g) 30px;opacity:.55}
+.aisle .afb img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.aisle.live .afb{display:none}
+.aisle .ahd{position:absolute;left:var(--g);top:clamp(70px,11vh,110px);z-index:2;max-width:30ch;pointer-events:none}
+.aisle .ahd h2{font-family:var(--disp);font-weight:800;font-size:clamp(40px,7vw,86px);line-height:.88;margin:6px 0 8px;text-transform:uppercase;letter-spacing:.01em}
+.aisle .ahd h2 em{font-family:var(--script);font-style:normal;text-transform:none;color:#ff4b52;font-weight:400}
+.aisle .ahd p{margin:0;color:#cfc6ba;font-size:15px}
+.aisle .acap{position:absolute;left:50%;bottom:clamp(18px,4vh,40px);transform:translateX(-50%);z-index:2;background:#fff;color:var(--ink);border:2px solid var(--red);border-radius:8px;padding:8px 14px;white-space:nowrap}
+.aisle .acap b{font-family:var(--disp);font-size:22px;letter-spacing:.02em;text-transform:uppercase}
+.aisle .aai{position:absolute;right:var(--g);top:clamp(74px,11vh,114px);z-index:2;color:#a99f93;font-size:10px}
+.aisle:before{content:"";position:absolute;inset:0 0 auto;height:120px;background:linear-gradient(var(--stock),transparent);z-index:3;pointer-events:none;opacity:0}
+.slab3d{touch-action:pan-y;cursor:grab}.slab3d .s3gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}.slab3d.gl .s3gl{opacity:1}.slab3d.gl img{opacity:0}
+@media(max-width:700px){.aisle .aai{top:auto;bottom:150px;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}.aisle .acap{bottom:96px}.aisle{height:460vh}.aisle .afb{grid-template-columns:repeat(2,1fr)}}
+</style>
 </head>
 <body>
 <div class="sample" id="sample">Sample website by <a href="https://nday27.github.io/">Nolan Day Studio</a> for Rabbit's. Real shop photos, real hours. <button aria-label="Hide sample note" onclick="this.parentNode.remove()">×</button></div>
@@ -388,6 +407,15 @@ footer b{font:400 28px/1 var(--script);color:#ff4a52}
     <span>Sealed wax</span><span>Singles</span><span>Graded slabs</span><span>Pokémon</span><span>Supplies</span><span>PSA help</span><span>Buy · Sell · Trade</span>
   </div></div></div>
 
+  <section class="aisle" id="aisle" aria-label="3D aisle of the shop's own photos and clips">
+    <div class="ast">
+      <div class="afb" aria-hidden="true"><img src="../img/counter-600.webp" alt="" loading="lazy"><img src="../img/boxes-600.webp" alt="" loading="lazy"><img src="../img/binders-600.webp" alt="" loading="lazy"><img src="../img/pegboard-600.webp" alt="" loading="lazy"><img src="../img/supplies-600.webp" alt="" loading="lazy"><img src="../img/table-600.webp" alt="" loading="lazy"></div>
+      <canvas id="acv" aria-hidden="true"></canvas>
+      <div class="ahd"><span class="mono" style="color:#ff4b52">The aisle · in 3D</span><h2>Every stop, <em>slabbed</em></h2><p>Keep scrolling. The shop's own photos and clips, graded and hung down the aisle.</p></div>
+      <span class="aai mono">Real shop photos · motion made with AI</span>
+      <div class="acap mono" id="acap"><b>01 · Main Street</b></div>
+    </div>
+  </section>
   <section class="packsec" id="pack">
     <div class="wrap">
       <div class="sh">
@@ -483,7 +511,7 @@ footer b{font:400 28px/1 var(--script);color:#ff4a52}
   <section class="grade-sec" id="grading">
     <div class="wrap gwrap">
       <div class="rv" style="position:relative;padding:10px 30px 30px 0">
-        <div class="slab3d" id="slab3d"><span class="s3tag mono">3D slab · turns as you scroll</span><img id="s3img" src="s/024.webp" width="420" height="630" alt="A 3D graded slab holding a Rabbit's card, label reads Your card here" loading="lazy" decoding="async"></div>
+        <div class="slab3d" id="slab3d"><span class="s3tag mono">3D slab · drag to spin</span><img id="s3img" src="s/024.webp" width="420" height="630" alt="A 3D graded slab holding a Rabbit's card, label reads Your card here" loading="lazy" decoding="async"></div>
         <div class="raw"><img src="../img/table-600.webp" width="600" height="800" alt="Raw cards on the collage table" loading="lazy" style="object-position:40% 85%"></div>
       </div>
       <div class="rv">
@@ -677,8 +705,9 @@ function stopAt(i){
 function draw(){
   const N=S.stops.length,x=p*N,i=Math.min(N-1,Math.floor(x)),f=x-i; // f = progress within stop
   stopAt(i);
-  const s=S.stops[i],fi=starts[i]+Math.min(s.n-1,Math.round(f*(s.n-1)*1.0));
+  const s=S.stops[i],fx=Math.min(s.n-1,f*(s.n-1)),a0=Math.floor(fx),fb=fx-a0,fi=starts[i]+a0;
   ctx.clearRect(0,0,cv.width,cv.height);cover(nearest(fi),1);
+  if(fb>.02&&a0<s.n-1){const nb=imgs[fi+1];if(nb&&nb.ok)cover(nb,fb)}
   const X=.82; // crossfade into the next stop over the last 18%
   if(i<N-1&&f>X)cover(nearest(starts[i+1]),(f-X)/(1-X));
   const o=Math.max(0,1-p*N*2.2);fopen.style.opacity=o;fopen.style.visibility=o<.02?'hidden':'visible';
@@ -686,7 +715,7 @@ function draw(){
   bar.style.transform='scaleX('+p+')';
 }
 function onScroll(){const r=sec.getBoundingClientRect(),run=sec.offsetHeight-innerHeight;tp=Math.min(1,Math.max(0,-r.top/run));need=1}
-function loop(){const d=tp-p;if(Math.abs(d)>.00005){p+=d*.14;need=1}else if(p!==tp){p=tp;need=1}if(need){need=0;draw()}requestAnimationFrame(loop)}
+function loop(){const d=tp-p;if(Math.abs(d)>.00002){p+=d*.09;need=1}else if(p!==tp){p=tp;need=1}if(need){need=0;draw()}requestAnimationFrame(loop)}
 if(RM){document.documentElement.classList.add('rm');stopAt(0);return}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{size();onScroll()});
 size();onScroll();p=tp;loop();
@@ -698,12 +727,21 @@ const N=48,src=i=>'s/'+String(i).padStart(3,'0')+'.webp';let fr=[],cur=24,hx=0,t
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const load=()=>{if(fr.length)return;for(let i=0;i<N;i++){const x=new Image();x.decoding='async';x.src=src(i);fr.push(x)}};
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){load();o.disconnect()}},{rootMargin:'400px'}).observe(box);
-const calc=()=>{const r=box.getBoundingClientRect(),vh=innerHeight;let p=(vh-r.top)/(vh+r.height);p=Math.min(1,Math.max(0,p));tgt=Math.min(N-1,Math.max(0,Math.round(p*(N-1)+hx)));};
-const tick=()=>{raf=0;if(cur!==tgt){cur+=Math.sign(tgt-cur);const f=fr[cur];if(f&&f.complete)im.src=f.src;raf=requestAnimationFrame(tick)}};
+const calc=()=>{const r=box.getBoundingClientRect(),vh=innerHeight;let p=(vh-r.top)/(vh+r.height);p=Math.min(1,Math.max(0,p));tgt=Math.min(N-1,Math.max(0,p*(N-1)+hx));};
+let fc=24;const tick=()=>{raf=0;const d=tgt-fc;if(Math.abs(d)>.02){fc+=d*.12;const k=Math.round(fc);if(k!==cur){cur=k;const f=fr[cur];if(f&&f.complete)im.src=f.src}raf=requestAnimationFrame(tick)}};
 const go=()=>{calc();if(!raf)raf=requestAnimationFrame(tick)};
 addEventListener('scroll',go,{passive:true});addEventListener('resize',go);
 box.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=box.getBoundingClientRect();hx=((e.clientX-r.left)/r.width-.5)*16;go()});
 box.addEventListener('pointerleave',()=>{hx=0;go()});go();})();
+</script>
+<script>
+(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let gl=false;try{const c=document.createElement('canvas');gl=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){}
+if(RM||!gl||/[?&]nogl=1/.test(location.search))return;
+const lazy=(el,src)=>{if(!el)return;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();import(src).catch(()=>{})}},{rootMargin:'900px 0px'}).observe(el)};
+lazy(document.getElementById('aisle'),'./aisle.js');lazy(document.getElementById('slab3d'),'./slabgl.js');
+if(matchMedia('(pointer:fine)').matches){const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js';s.onload=()=>{const l=new Lenis({lerp:.1,smoothWheel:true});(function r(t){l.raf(t);requestAnimationFrame(r)})(0);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();l.scrollTo(t,{offset:-10})}}))};document.head.appendChild(s)}
+})();
 </script>
 </body>
 </html>
