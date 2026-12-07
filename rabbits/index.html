@@ -266,6 +266,24 @@ footer b{font:400 28px/1 var(--script);color:#ff4a52}
   .slab{transition:none}
   .stage.opened .pull{animation:none;opacity:1;transform:none}
 }
+
+/* walk-in film: real shop photos, AI-animated (camera moves only) */
+.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--ease)}
+.card video.on{opacity:1}
+.walk{background:#0d0b0a;color:#f4efe8;overflow:hidden}
+.walk .sh h2{color:#fff}.walk .sh p{color:#cbbfb2}
+.reel{list-style:none;margin:0;padding:6px 0 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.reel li{background:linear-gradient(160deg,#f3f1ec,#d9d6cf);border-radius:14px;padding:9px;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotate(var(--r,0deg));transition:transform .5s var(--ease)}
+.reel li:hover{transform:rotate(0) translateY(-6px)}
+.reel .lb{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:2px solid var(--red);border-radius:6px;padding:6px 9px;margin-bottom:8px;color:#111}
+.reel .lb b{font:900 15px/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.reel .lb span{font:700 11px/1 ui-monospace,Menlo,monospace;color:var(--red)}
+.reel .fr{position:relative;aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:#111}
+.reel .fr img,.reel .fr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel p{margin:9px 2px 2px;color:#333;font-size:14px;line-height:1.35}
+.walk .ai{margin:22px 0 0;font:600 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:#a89a8c}
+@media(max-width:860px){.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:6px 6vw 14px;margin:0 -6vw}.reel li{flex:0 0 64vw;scroll-snap-align:center}}
+@media(prefers-reduced-motion:reduce){.card video{display:none}.reel li{transform:none}}
 </style>
 </head>
 <body>
@@ -306,6 +324,7 @@ footer b{font:400 28px/1 var(--script);color:#ff4a52}
           </div>
           <div class="card">
             <img src="img/counter-1200.webp" srcset="img/counter-600.webp 600w,img/counter-1200.webp 1200w" sizes="(max-width:860px) 84vw,410px" width="1200" height="1600" alt="Rabbit's glass display case of graded cards under a signed Butkus 51 jersey" fetchpriority="high">
+            <video id="heroclip" muted loop playsinline preload="none" aria-hidden="true" data-src="m/case.mp4"></video>
             <div class="plate"><b>The Case</b><span>Slabs &amp; singles<br>Ask to see any card</span></div>
           </div>
           <div class="glare"></div>
@@ -346,6 +365,22 @@ footer b{font:400 28px/1 var(--script);color:#ff4a52}
           <button class="again" type="button" id="again">Rip it again</button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="walk" id="walk" aria-labelledby="h-walk">
+    <div class="wrap">
+      <div class="sh rv">
+        <h2 id="h-walk">Walk in <em>with us</em></h2>
+        <p>Four spots you'll see the second you step through the door on Main Street.</p>
+      </div>
+      <ul class="reel" aria-label="The shop in motion">
+          <li style="--r:-2deg"><div class="lb"><b>Main Street</b><span>01/04</span></div><div class="fr"><img src="m/front.webp" width="720" height="1280" alt="The storefront and bunny sign on Main Street" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/front.webp" aria-hidden="true"><source src="m/front.mp4" type="video/mp4"></video></div><p>Find the bunny in the window.</p></li>
+          <li style="--r:1.5deg"><div class="lb"><b>The Wall</b><span>02/04</span></div><div class="fr"><img src="m/wall.webp" width="720" height="1280" alt="The wall of sealed boxes under Chicago sports gear" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/wall.webp" aria-hidden="true"><source src="m/wall.mp4" type="video/mp4"></video></div><p>Bears and Cubs up high, wax down low.</p></li>
+          <li style="--r:-1deg"><div class="lb"><b>The Case</b><span>03/04</span></div><div class="fr"><img src="m/case.webp" width="720" height="1280" alt="The glass case of graded cards" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/case.webp" aria-hidden="true"><source src="m/case.mp4" type="video/mp4"></video></div><p>Slabs and singles. Ask to see any card.</p></li>
+          <li style="--r:2deg"><div class="lb"><b>The Table</b><span>04/04</span></div><div class="fr"><img src="m/tables.webp" width="720" height="1280" alt="The card table and stools inside the shop" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/tables.webp" aria-hidden="true"><source src="m/tables.mp4" type="video/mp4"></video></div><p>Pull up a stool and rip one.</p></li>
+      </ul>
+      <p class="ai">Motion made with AI from Rabbit's own shop photos. Nothing added that isn't there.</p>
     </div>
   </section>
 
@@ -571,5 +606,8 @@ const pbar=$('#pbar');
 new IntersectionObserver(es=>pbar.classList.toggle('hide',es[0].isIntersecting),{threshold:.15}).observe($('#visit'));
 })();
 </script>
+<script>(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;
+var h=document.getElementById("heroclip");if(h){var go=function(){h.src=h.dataset.src;h.preload="auto";h.addEventListener("playing",function(){h.classList.add("on")},{once:true});var p=h.play();if(p&&p.catch)p.catch(function(){})};if(document.readyState==="complete")setTimeout(go,600);else addEventListener("load",function(){setTimeout(go,600)})}
+var v=document.querySelectorAll("video[data-film]");var io=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){if(x.preload!=="auto"){x.preload="auto";x.load()}var p=x.play();if(p&&p.catch)p.catch(function(){})}else x.pause()})},{rootMargin:"200px 0px"});v.forEach(function(x){io.observe(x)})})();</script>
 </body>
 </html>
