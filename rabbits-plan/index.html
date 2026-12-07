@@ -74,7 +74,7 @@ h2.h{font-size:clamp(44px,7vw,96px);margin:18px 0 20px}
 .post .bot i{font-style:normal;background:#e4e6eb;padding:7px 12px;border-radius:6px;font-weight:700}
 .why{padding:14px 2px 0;font-size:15px;color:#d7d1c6}
 .why b{display:inline-block;background:var(--tag);color:#111;font:400 13px/1 Anton;letter-spacing:.06em;text-transform:uppercase;padding:6px 8px 5px;margin-bottom:8px}
-.stories{display:none;grid-template-columns:repeat(6,1fr);gap:18px}
+.stories{display:none;grid-template-columns:repeat(4,1fr);gap:18px}
 .stories figure{border-radius:16px;overflow:hidden;aspect-ratio:9/16;background:#111;box-shadow:0 24px 50px -24px rgba(0,0,0,.7)}
 .stories img{width:100%;height:100%;object-fit:cover}
 .videos{display:none;grid-template-columns:repeat(2,minmax(0,340px));gap:28px;justify-content:center}
@@ -218,7 +218,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--mute)}
   <p class="lead">Every ad starts with a question collectors can't help answering. Real photos of your shop, no stock pictures. These are samples: nothing has been posted or paid for.</p>
   <div class="toggle" role="tablist">
     <button class="on" data-v="feed" role="tab" aria-selected="true">Feed (8)</button>
-    <button data-v="story" role="tab" aria-selected="false">Stories (6)</button>
+    <button data-v="story" role="tab" aria-selected="false">Stories (8)</button>
     <button data-v="video" role="tab" aria-selected="false">Videos (2)</button>
   </div>
   <div class="ads" id="v-feed"></div>
@@ -351,7 +351,7 @@ const ADS=[
 ];
 const feed=document.getElementById('v-feed');
 feed.innerHTML=ADS.map(([id,k,t,w])=>`<div><article class="post"><div class="top"><img src="img/decal.webp" alt=""><div><b>Rabbit's Sports Cards</b><small>Sponsored · 🌐</small></div></div><p class="txt">${t}</p><div class="pic"><img src="ads/${id}-feed.webp" alt="Sample ad: ${k}" width="720" height="900" loading="lazy"></div><div class="bot"><span>Morton, IL</span><i>Send message</i></div></article><p class="why"><b>${k}</b><br>${w}</p></div>`).join('');
-document.getElementById('v-story').innerHTML=['guess','giveaway','rip','attic','psa','bears'].map(id=>`<figure><img src="ads/${id}-story.webp" alt="Sample story ad" width="540" height="960" loading="lazy"></figure>`).join('');
+document.getElementById('v-story').innerHTML=['guess','giveaway','rip','bears','twenty','attic','psa','rate'].map(id=>`<figure><img src="ads/${id}-story.webp" alt="Sample story ad" width="540" height="960" loading="lazy"></figure>`).join('');
 const views={feed:'v-feed',story:'v-story',video:'v-video'};
 document.querySelectorAll('.toggle button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.toggle button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
