@@ -445,6 +445,19 @@ body.pv-on{overflow:hidden}
 @keyframes pvBarT{to{transform:translateY(-100%)}}
 @keyframes pvBarB{to{transform:translateY(100%)}}
 @keyframes pvSlit{0%{width:0;opacity:1}60%{width:100vw;opacity:1}100%{width:100vw;opacity:0}}
+
+/* present mode: touch + shared budget */
+#pv button.ib{min-height:48px;min-width:48px;padding:12px 22px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#pv .ctl button{min-height:48px;min-width:56px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#pv button.ib:active,#pv .ctl button:active{transform:scale(.94)}
+#pv .pr div[data-pick]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#pv .pr div[data-pick]:active{transform:scale(.97)}
+#pv .prdays{justify-content:center;margin-top:2.4vh}
+#pv .tot .fee,#pv .tot .adm{display:block}
+#pv .tot .adm{margin-top:.8vh;font-size:clamp(13px,2vh,18px)}
+#pv .tot .adm b{color:#f4f1ea;font-size:clamp(18px,3vh,30px)}
+@media(max-width:760px){#pv .prdays{margin-top:1.2vh}#pv .prdays small{display:none}#pv button.ib{padding:10px 16px}#pv .tot .adm{font-size:13px}#pv .tot .adm b{font-size:18px}}
+@media(max-width:520px){#pv .ctl{gap:6px;padding:0 8px}#pv .ctl .cnt{display:none}#pv .dots{gap:4px}#pv .dots i{width:6px;height:6px}#pv .dots i.on{width:16px}}
 @media(prefers-reduced-motion:reduce){#pv *,#pv *::before,#pv *::after{animation:none!important;transition:none!important}#pv .st3 div{background-size:100% 3px}}
 </style>
 </head>
@@ -735,6 +748,7 @@ body.pv-on{overflow:hidden}
    <div class="best" data-pick="499" role="button" tabindex="0"><h3>Ads Growth</h3><strong>$499</strong><span>a month. Up to 8 new ads with video, giveaways run for you, comments answered.</span></div>
    <div data-pick="site" role="button" tabindex="0"><h3>Website add-on</h3><strong>$800</strong><span>once. The custom Rabbit's site, on your own address, linked to Google.</span></div>
   </div>
+  <div class="pvdays prdays" role="group" aria-label="Daily ad money"><small>Ad budget</small><button type="button" class="ib" data-pd="10">$10/day</button><button type="button" class="ib" data-pd="15">$15/day</button><button type="button" class="ib" data-pd="25">$25/day</button></div>
   <p class="tot" id="pvTot"></p>
  </div>
  <div class="sl hasbg">
@@ -844,7 +858,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.
  // plan picker
  const picks=[...pv.querySelectorAll('[data-pick]')];
  const syncTot=()=>{const pl=document.querySelector('.plan[data-plan].on'),site=$('siteBox').classList.contains('on');picks.forEach(c=>c.classList.toggle('sel',c.dataset.pick==='site'?site:c.dataset.pick===pl?.dataset.price));
-  $('pvTot').innerHTML='First month <b>'+$('t-first').textContent+'</b> then <b>'+$('t-after').textContent+'</b> a month<span>Includes $'+$('day').value+'/day of ad money, which you pay straight to Meta on your own card. Tap a card to change your pick.</span>'};
+  const n=t=>+t.replace(/[^0-9]/g,''),pf=n($('t-plan').textContent),d=+$('day').value,ad=n($('t-ads').textContent);
+  $('pvTot').innerHTML='<span class="fee">Our fee: <b>'+fmt(pf+(site?800:0))+'</b> first month, then <b>'+fmt(pf)+'</b> a month</span><span class="adm">+ ad money <b>'+fmt(ad)+'</b> a month ($'+d+'/day), paid straight to Meta on your own card</span><span>All in: '+$('t-first').textContent+' first month, then '+$('t-after').textContent+' a month. Tap a card or a budget to change it.</span>'};
  picks.forEach(c=>{const act=()=>{if(c.dataset.pick==='site')$('siteBox').click();else document.querySelector('.plan[data-price="'+c.dataset.pick+'"]').click();syncTot()};c.onclick=act;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();act()}}});
  // cursor spotlight
  pv.addEventListener('pointermove',e=>{pv.style.setProperty('--mx',e.clientX+'px');pv.style.setProperty('--my',e.clientY+'px')});
