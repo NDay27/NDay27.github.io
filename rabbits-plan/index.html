@@ -183,6 +183,31 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--mute)}
 .pick ul{list-style:none;margin-top:12px}.pick li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #2e2e33}.pick li i{font-style:normal}
 .pick li.t{border:0;font-size:20px;font-weight:800}.pick li.t b{color:#ffd84a}
 @media(max-width:820px){.proof{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+
+/* customer jump */
+.jump .ba{display:grid;grid-template-columns:1fr 70px 1.35fr;gap:18px;align-items:stretch;margin-top:44px}
+.jump .col{border-radius:22px;padding:28px}
+.jump .before{background:#1b1b1d;border:1px solid #2c2c2f;color:#bdb7ad}
+.jump .after{background:#f4f1ea;color:var(--ink);box-shadow:0 30px 80px -30px rgba(200,32,42,.55);border:2px solid var(--red)}
+.jump .col h3{font:600 13px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px}
+.jump .after h3{color:var(--red)}
+.jump .before li{list-style:none;padding:14px 0;border-top:1px solid #2c2c2f;display:flex;gap:12px}
+.jump .before li i{font-style:normal;color:#6d6860}
+.jump .arrow{display:flex;align-items:center;justify-content:center;font:400 64px/1 Anton,Impact,sans-serif;color:var(--red)}
+.jump .nums{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.jump .nums div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.jump .nums small{display:block;font-size:13px;color:var(--mute);line-height:1.3}
+.jump .nums strong{display:block;font:400 clamp(30px,3.6vw,46px)/1.05 Anton,Impact,sans-serif;margin-top:6px}
+.jump .nums .hot{background:var(--red);border-color:var(--red);color:#fff}
+.jump .nums .hot small{color:#ffe3e3}
+.jump .nums .wide{grid-column:1/-1}
+.jump .days{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.jump .days button{font:700 15px Inter,sans-serif;border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:8px 14px;cursor:pointer;color:var(--ink)}
+.jump .days button.on{background:var(--ink);color:#fff}
+.jump .src{margin-top:22px;font-size:14px;color:#a9a39a;max-width:900px}
+.jump .src b{color:#f4f1ea}
+@media(max-width:520px){.jump .nums{grid-template-columns:1fr}.jump .col{padding:20px}}
+@media(max-width:860px){.jump .ba{grid-template-columns:1fr}.jump .arrow{transform:rotate(90deg);font-size:48px;height:40px}}
 </style>
 </head>
 <body>
@@ -190,7 +215,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--mute)}
 <div class="bar"><div class="wrap">
   <a class="logo" href="#top">Rabbit's</a>
   <nav id="nav">
-    <a href="#proof">See it</a><a href="#ads">The ads</a><a href="#how">How it works</a><a href="#reach">What it does</a><a href="#site">Website</a><a href="#price">Price</a><a href="#faq">Questions</a><a href="#start">Start</a>
+    <a href="#jump">The jump</a><a href="#site">Website</a><a href="#proof">Ads</a><a href="#how">How it works</a><a href="#reach">Numbers</a><a href="#price">Price</a><a href="#faq">Questions</a><a href="#start">Start</a>
   </nav>
 </div></div>
 
@@ -204,7 +229,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--mute)}
       <span class="chip">⭐ 4.8 on Google (22 reviews)</span>
       <span class="chip">By Nolan Day Studio</span>
     </div>
-    <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#start">How to start</a><a class="btn ghost" href="https://nday27.github.io/rabbits/v2/" target="_blank" rel="noopener">See your website ↗</a></p>
+    <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#jump">See the customer jump</a><a class="btn ghost" href="#start">How to start</a><a class="btn ghost" href="https://nday27.github.io/rabbits/v2/" target="_blank" rel="noopener">See your website ↗</a></p>
   </div>
   <div class="stack" aria-hidden="true">
     <img src="ads/rip-feed.webp" alt="" width="720" height="900">
@@ -212,6 +237,56 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--mute)}
     <img class="decal" src="img/decal.webp" alt="" width="476" height="290">
   </div>
 </div></header>
+
+<section class="dark jump" id="jump"><div class="wrap">
+  <p class="eyebrow"><b>The customer jump</b>Estimates, not promises</p>
+  <h2 class="h">Today vs. with<br><span style="color:#ffd84a">ads + a website.</span></h2>
+  <p class="lead" style="color:#c9c3b8">What a small daily ad budget could add each month, on top of the customers you already get. Tap a budget to see it change.</p>
+  <div class="ba">
+    <div class="col before">
+      <h3>Rabbit's today</h3>
+      <ul>
+        <li><i>01</i>Google shows "Add website" on your listing</li>
+        <li><i>02</i>No ads running on Facebook or Instagram</li>
+        <li><i>03</i>New faces mostly from walk-by and word of mouth</li>
+        <li><i>04</i>No easy way to see what brings people in</li>
+      </ul>
+    </div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="col after">
+      <h3>With ads + your website, extra each month</h3>
+      <div class="days" role="group" aria-label="Daily ad money">
+        <button type="button" data-d="10">$10/day</button><button type="button" data-d="15" class="on">$15/day</button><button type="button" data-d="25">$25/day</button>
+      </div>
+      <div class="nums">
+        <div><small>Times people nearby see Rabbit's</small><strong id="j-views">32K&ndash;38K</strong></div>
+        <div><small>Taps to your website or messages</small><strong id="j-clicks">640&ndash;1,320</strong></div>
+        <div class="hot"><small>New people in the door</small><strong id="j-walk">13&ndash;66</strong></div>
+        <div class="hot"><small id="j-salelab">Example first-visit sales ($30 each)</small><strong id="j-sales">$390&ndash;$1,980</strong></div>
+        <div class="wide"><small>Over 12 months, new people in the door</small><strong id="j-year">156&ndash;792</strong></div>
+      </div>
+    </div>
+  </div>
+  <p class="src"><b>How we got these.</b> Facebook traffic ads average about 34&cent; to 70&cent; a click, and 1.7% to 4.1% of people who see an ad click it (WordStream 2025 averages). We assume only 2 to 5 of every 100 people who tap actually come in, and a $30 first sale. Ad money is paid by you to Meta. Real numbers replace these in your weekly text after week one, and your shop could do better or worse.</p>
+  <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#site">See the website</a><a class="btn ghost" href="#proof">See the ads</a></p>
+</div></section>
+
+<section id="site"><div class="wrap">
+  <p class="eyebrow"><b>Your website</b>Live preview, built for Rabbit's</p>
+  <h2 class="h">Walk into Rabbit's<br>from the couch.</h2>
+  <p class="lead">As people scroll, the site walks them through your real shop: Main Street, the case, the binders, the table. Hours, directions, one-tap call, and a page that says you buy collections and help with grading. Every ad points here. The motion is made with AI from your own photos and labeled on the site.</p>
+  <div class="site">
+    <div class="desk"><div class="chrome"><i></i><i></i><i></i></div><img src="img/site-v2-desk.webp" alt="The Rabbit's Sports Cards website on a computer, first stop: Main Street" width="1400" height="875"></div>
+    <div class="phone"><img src="img/site-v2-phone.webp" alt="The Rabbit's Sports Cards website on a phone" width="520" height="1067"></div>
+  </div>
+  <div class="feat">
+    <div><b>Shows up on Google</b>Linked from your Google listing, so searches land on your page, not "Add website".</div>
+    <div><b>Made for phones</b>Most people will open it from an ad on their phone. Call and directions are one tap.</div>
+    <div><b>Yours to keep</b>The address is in your name. We set it up, you own it.</div>
+  </div>
+  <p style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="https://nday27.github.io/rabbits/v2/" target="_blank" rel="noopener">Open the full website ↗</a><a class="btn ghost" href="https://nday27.github.io/rabbits/" target="_blank" rel="noopener">Or see the simpler version ↗</a></p>
+</div></section>
+
 
 <section class="dark" id="proof"><div class="wrap">
   <p class="eyebrow"><b>Proof</b>Made for Rabbit's, from your own shop</p>
@@ -296,22 +371,6 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--mute)}
       <p class="fine" style="color:#a9a39a">Collectors come back. One new regular is worth a lot more than their first visit.</p>
     </div>
   </div>
-</div></section>
-
-<section id="site"><div class="wrap">
-  <p class="eyebrow"><b>05</b>Your website</p>
-  <h2 class="h">Built for Rabbit's.<br>Not a template.</h2>
-  <p class="lead">Your real shop, your colors, your rabbit. Hours, directions, one-tap call, and a page that says you buy collections and help with grading. Every ad can point here.</p>
-  <div class="site">
-    <div class="desk"><div class="chrome"><i></i><i></i><i></i></div><img src="img/site-desk.webp" alt="The Rabbit's Sports Cards website on a computer" width="1200" height="750"></div>
-    <div class="phone"><img src="img/site-phone.webp" alt="The Rabbit's Sports Cards website on a phone" width="390" height="844"></div>
-  </div>
-  <div class="feat">
-    <div><b>Shows up on Google</b>Linked from your Google listing, so searches land on your page, not "Add website".</div>
-    <div><b>Made for phones</b>Most people will open it from an ad on their phone. Call and directions are one tap.</div>
-    <div><b>Yours to keep</b>The address is in your name. We set it up, you own it.</div>
-  </div>
-  <p style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="https://nday27.github.io/rabbits/v2/" target="_blank" rel="noopener">Open the full website ↗</a><a class="btn ghost" href="https://nday27.github.io/rabbits/" target="_blank" rel="noopener">Or see the simpler version ↗</a></p>
 </div></section>
 
 <section id="price"><div class="wrap">
@@ -407,19 +466,22 @@ function calc(){
  $('r-clicks').textContent=num(cLo)+'–'+num(cHi);
  $('r-walk').textContent=num(wLo)+'–'+num(wHi);
  $('r-sales').textContent=fmt(wLo*s)+'–'+fmt(wHi*s);
+ $('j-views').textContent=$('r-views').textContent; $('j-clicks').textContent=$('r-clicks').textContent; $('j-walk').textContent=$('r-walk').textContent;
+ $('j-sales').textContent=$('r-sales').textContent; $('j-year').textContent=num(wLo*12)+'–'+num(wHi*12); $('j-salelab').textContent='Example first-visit sales ($'+s+' each)';
+ document.querySelectorAll('#jump .days button').forEach(x=>x.classList.toggle('on',+x.dataset.d===d));
  $('t-plan').textContent=fmt(plan); $('t-dayl').textContent='$'+d; $('t-ads').textContent=fmt(m);
  $('row-site').style.display=site?'':'none';
  $('t-first').textContent=fmt(plan+m+(site?800:0)); $('t-after').textContent=fmt(plan+m);
  $('p-plan').textContent=plan===499?'Ads Growth':'Ads Starter'; $('p-planp').textContent=fmt(plan)+'/mo'; $('p-siterow').style.display=site?'':'none'; $('p-day').textContent='$'+d; $('p-ads').textContent=fmt(m)+'/mo'; $('p-first').textContent=$('t-first').textContent;
 }
-$('day').oninput=calc; $('sale').oninput=calc;
+$('day').oninput=calc; document.querySelectorAll('#jump .days button').forEach(b=>b.onclick=()=>{$('day').value=b.dataset.d;calc()}); $('sale').oninput=calc;
 document.querySelectorAll('.plan[data-plan]').forEach(p=>{const pick=()=>{document.querySelectorAll('.plan[data-plan]').forEach(x=>{x.classList.toggle('on',x===p);x.setAttribute('aria-checked',x===p)});plan=+p.dataset.price;calc()};p.onclick=pick;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}}});
 const sb=$('siteBox'); sb.classList.add('on'); const tog=()=>{site=!site;sb.classList.toggle('on',site);sb.setAttribute('aria-checked',site);calc()}; sb.onclick=tog; sb.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}};
 calc();
 // nav highlight
 const links=[...document.querySelectorAll('#nav a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
-['proof','ads','how','reach','site','price','faq','start'].forEach(id=>io.observe($(id)));
+['jump','site','proof','ads','how','reach','price','faq','start'].forEach(id=>io.observe($(id)));
 </script>
 </body>
 </html>
