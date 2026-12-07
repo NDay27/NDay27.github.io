@@ -270,7 +270,7 @@ footer b{font:400 28px/1 var(--script);color:#ff4a52}
   .stage.opened .pull{animation:none;opacity:1;transform:none}
 }
 
-/* walk-in film: real shop photos, AI-animated (camera moves only) */
+/* walk-in film: real shop photos with camera moves */
 .card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--ease)}
 .card video.on{opacity:1}
 .walk{background:#0d0b0a;color:#f4efe8;overflow:hidden}
@@ -366,7 +366,6 @@ footer b{font:400 28px/1 var(--script);color:#ff4a52}
           </div>
           <div class="pullnav"><button type="button" data-dir="-1" aria-label="Previous card">←</button><span class="count mono" id="count">1 / 6</span><button type="button" data-dir="1" aria-label="Next card">→</button></div>
           <button class="again" type="button" id="again">Rip it again</button>
-          <p class="ai">Motion made with AI from the shop's own photos</p>
         </div>
       </div>
     </div>
@@ -384,7 +383,6 @@ footer b{font:400 28px/1 var(--script);color:#ff4a52}
           <li style="--r:-1deg"><div class="lb"><b>The Case</b><span>03/04</span></div><div class="fr"><img src="m/case.webp" width="720" height="1280" alt="The glass case of graded cards" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/case.webp" aria-hidden="true"><source src="m/case.mp4" type="video/mp4"></video></div><p>Slabs and singles. Ask to see any card.</p></li>
           <li style="--r:2deg"><div class="lb"><b>The Table</b><span>04/04</span></div><div class="fr"><img src="m/tables.webp" width="720" height="1280" alt="The card table and stools inside the shop" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/tables.webp" aria-hidden="true"><source src="m/tables.mp4" type="video/mp4"></video></div><p>Pull up a stool and rip one.</p></li>
       </ul>
-      <p class="ai">Motion made with AI from Rabbit's own shop photos. Nothing added that isn't there.</p>
     </div>
   </section>
 
