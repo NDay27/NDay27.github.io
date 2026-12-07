@@ -173,6 +173,16 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--mute)}
  .bar .logo{font-size:24px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.proof{display:grid;grid-template-columns:1fr .78fr .78fr;gap:22px;margin-top:40px;align-items:end}
+.proof figure{margin:0}.proof img,.proof video{width:100%;border-radius:16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.proof figcaption{font-size:15px;color:#c9c3b8;margin-top:12px}.proof figcaption b{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.stats div{border:1px solid #2e2e33;border-radius:16px;padding:20px}.stats strong{display:block;font-family:Anton,Impact,sans-serif;font-size:40px;font-weight:400;color:#ffd84a;line-height:1}.stats span{color:#c9c3b8;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.pick{margin:40px auto 0;max-width:560px;text-align:left;background:#1c1c1f;border-radius:18px;padding:24px}
+.pick ul{list-style:none;margin-top:12px}.pick li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #2e2e33}.pick li i{font-style:normal}
+.pick li.t{border:0;font-size:20px;font-weight:800}.pick li.t b{color:#ffd84a}
+@media(max-width:820px){.proof{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -180,7 +190,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--mute)}
 <div class="bar"><div class="wrap">
   <a class="logo" href="#top">Rabbit's</a>
   <nav id="nav">
-    <a href="#ads">The ads</a><a href="#how">How it works</a><a href="#reach">What it does</a><a href="#site">Website</a><a href="#price">Price</a><a href="#faq">Questions</a>
+    <a href="#proof">See it</a><a href="#ads">The ads</a><a href="#how">How it works</a><a href="#reach">What it does</a><a href="#site">Website</a><a href="#price">Price</a><a href="#faq">Questions</a><a href="#start">Start</a>
   </nav>
 </div></div>
 
@@ -194,13 +204,30 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--mute)}
       <span class="chip">⭐ 4.8 on Google (22 reviews)</span>
       <span class="chip">By Nolan Day Studio</span>
     </div>
+    <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#start">How to start</a><a class="btn ghost" href="https://nday27.github.io/rabbits/" target="_blank" rel="noopener">See your website ↗</a></p>
   </div>
   <div class="stack" aria-hidden="true">
-    <img src="ads/guess-feed.webp" alt="" width="720" height="900">
-    <img src="ads/giveaway-feed.webp" alt="" width="720" height="900">
+    <img src="ads/rip-feed.webp" alt="" width="720" height="900">
+    <img src="ads/twenty-feed.webp" alt="" width="720" height="900">
     <img class="decal" src="img/decal.webp" alt="" width="476" height="290">
   </div>
 </div></header>
+
+<section class="dark" id="proof"><div class="wrap">
+  <p class="eyebrow"><b>Proof</b>Made for Rabbit's, from your own shop</p>
+  <h2 class="h">This is what<br>Morton would see.</h2>
+  <p class="lead">Three of the samples, built from your Google listing photos. Light and color were retouched with Higgsfield AI, and every ad says so. Nothing has been posted or paid for.</p>
+  <div class="proof">
+    <figure><img src="ads/guess-feed.webp" alt="Sample feed ad: which box would you rip first" width="864" height="1080"><figcaption><b>Feed ad.</b> A guessing game. Comments push the ad to more people for the same money.</figcaption></figure>
+    <figure><video src="ads/walkin-reel.mp4" poster="ads/walkin-reel.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>Reel, 18 seconds.</b> Your photos with slow camera moves, labeled "AI-animated from real shop photos."</figcaption></figure>
+    <figure><img src="ads/giveaway-story.webp" alt="Sample story ad: win something off this shelf" width="720" height="1280"><figcaption><b>Story ad.</b> A giveaway. You pick the prize and the rules.</figcaption></figure>
+  </div>
+  <div class="stats">
+    <div><strong>8 + 8 + 3</strong><span>feed ads, story ads and videos ready to OK</span></div>
+    <div><strong>3 days</strong><span>from partner access to the first ads at Meta</span></div>
+    <div><strong>Every week</strong><span>a short text with what you spent and what it did</span></div>
+  </div>
+</div></section>
 
 <section id="plan"><div class="wrap">
   <p class="eyebrow"><b>01</b>The plan in 10 seconds</p>
@@ -215,7 +242,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--mute)}
 <section class="dark" id="ads"><div class="wrap">
   <p class="eyebrow"><b>02</b>The ads</p>
   <h2 class="h">Made to stop<br>the scroll.</h2>
-  <p class="lead">Every ad starts with a question collectors can't help answering. Real photos of your shop, no stock pictures. These are samples: nothing has been posted or paid for.</p>
+  <p class="lead">Every ad starts with a question collectors can't help answering. Real photos of your shop, no stock pictures, light and color retouched with Higgsfield AI and labeled on the ad. These are samples: nothing has been posted or paid for.</p>
   <div class="toggle" role="tablist">
     <button class="on" data-v="feed" role="tab" aria-selected="true">Feed (8)</button>
     <button data-v="story" role="tab" aria-selected="false">Stories (8)</button>
@@ -326,28 +353,34 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--mute)}
   <details><summary>How fast does this start?</summary><p>First ads ready within 3 working days of getting partner access. Meta reviews new ads, usually within a day.</p></details>
 </div></section>
 
-<section class="dark close"><div class="wrap">
+<section class="dark close" id="start"><div class="wrap">
   <p class="eyebrow"><b>08</b>Next step</p>
   <h2 class="h">Let's make<br>the first ad.</h2>
   <div class="yes">
-    <div><b>Today</b><p>Pick a plan and a daily budget. Pick a giveaway prize if you want one.</p></div>
+    <div><b>Today</b><p>Tell Nolan which plan and a daily budget. Pick a giveaway prize if you want one.</p></div>
     <div><b>This week</b><p>Add us as a partner on Facebook. You OK the first ads. They go to Meta.</p></div>
     <div><b>Week 1</b><p>First text with real numbers. Website goes live once you OK it.</p></div>
   </div>
-  <p style="margin-top:40px;font-size:18px">Nolan Day · Nolan Day Studio · Morton, IL</p>
+  <div class="pick">
+    <p class="eyebrow" style="color:#a9a39a">Your pick so far</p>
+    <ul><li><span id="p-plan">Ads Growth</span><b id="p-planp">$499/mo</b></li><li id="p-siterow"><span>Website add-on</span><b>$800 once</b></li><li><span>Ad money to Meta, <i id="p-day">$15</i> a day</span><b id="p-ads">$450/mo</b></li><li class="t"><span>First month</span><b id="p-first">$1,749</b></li></ul>
+    <p class="fine" style="color:#a9a39a">Change it in the price section above. No contract: stop any month.</p>
+  </div>
+  <p style="margin-top:32px;font-size:22px;font-weight:700">Say "let's do it" and the first ads are made this week.</p>
+  <p style="margin-top:10px;font-size:18px">Nolan Day · Nolan Day Studio · Morton, IL</p>
 </div></section>
 
-<footer><div class="wrap">Sample plan prepared for Rabbit's Sports Cards and Collectibles. Ad samples use the shop's own Google listing photos. Estimates use WordStream's 2025 Facebook ad averages (<a href="https://www.wordstream.com/blog/facebook-ads-benchmarks-2025" rel="noopener">source</a>) and are not a guarantee.</div></footer>
+<footer><div class="wrap">Sample plan prepared for Rabbit's Sports Cards and Collectibles. Ad samples use the shop's own Google listing photos, retouched for light and color with Higgsfield AI; videos are labeled as AI-animated. Estimates use WordStream's 2025 Facebook ad averages (<a href="https://www.wordstream.com/blog/facebook-ads-benchmarks-2025" rel="noopener">source</a>) and are not a guarantee.</div></footer>
 
 <script>
 const ADS=[
- ['guess','Guessing game','Pop quiz, Morton 🃏 One card in this case is the priciest in the shop. Row 1, 2 or 3? Drop your guess. We reveal it Saturday at 142 S Main St.','Everyone has a guess. Guessing games pull hundreds of comments, and comments make Meta show the ad to more people.'],
- ['giveaway','Giveaway','We\'re giving away a box off this wall 🎁 Comment the box you\'d rip. Winner drawn Saturday in the shop. Rules in the comments. Not sponsored by Meta.','The strongest comment pull there is. Winner has to come in to pick it up.'],
+ ['guess','Guessing game','Pop quiz, Morton 🃏 Three boxes on our wall. Which one would you rip first: 1, 2 or 3? Most votes gets opened live in the shop. 142 S Main St.','Everyone has a guess. Guessing games pull hundreds of comments, and comments make Meta show the ad to more people.'],
+ ['giveaway','Giveaway','Giveaway 🎁 Win something off this shelf. Comment the item you want. Winner drawn in the shop. Rules in the comments. Not sponsored by or associated with Meta.','The strongest comment pull there is. Winner has to come in to pick it up.'],
  ['rip','Debate','You pull a hobby box off our wall. Be honest: rip it on the spot or keep it sealed? Tell us in the comments.','Collectors argue about this for fun. Arguments are free reach.'],
  ['attic','We buy collections','That shoebox in the closet? We buy football, basketball, baseball and Pokémon collections. Bring it by Rabbit\'s for an offer.','Reaches people who aren\'t collectors yet, and brings in inventory.'],
  ['psa','Grading help','Before you sell that card raw, find out if it could grade. We help with PSA submissions at Rabbit\'s on Main St.','Gives people a reason to walk in with a card in hand.'],
- ['rate','Rate it','Morton has a real card shop now. Wax wall, singles case, binders and a table to open packs. Rate the setup 1–10.','People love to score things. Easy comment, shows off the shop.'],
- ['bears','Local pride','Bears fans only. Butkus is hanging on our wall. Name a better 51. We\'ll wait.','Bears country. Everyone has an answer, and half of them are wrong.'],
+ ['rate','Rate it','Morton has a real card shop. Wax wall, singles, binders and a table to open packs. Rate our card table 1–10.','People love to score things. Easy comment, shows off the shop.'],
+ ['bears','Local pride','Bears fans only. Name a better 51. We\'ll wait. Then come argue about it at the counter.','Bears country. Everyone has an answer, and half of them are wrong.'],
  ['twenty','Budget question','$20 and 10 minutes in a card shop. Packs, singles or supplies? What are you grabbing?','Tells new people they don\'t need big money to come in.']
 ];
 const feed=document.getElementById('v-feed');
@@ -377,6 +410,7 @@ function calc(){
  $('t-plan').textContent=fmt(plan); $('t-dayl').textContent='$'+d; $('t-ads').textContent=fmt(m);
  $('row-site').style.display=site?'':'none';
  $('t-first').textContent=fmt(plan+m+(site?800:0)); $('t-after').textContent=fmt(plan+m);
+ $('p-plan').textContent=plan===499?'Ads Growth':'Ads Starter'; $('p-planp').textContent=fmt(plan)+'/mo'; $('p-siterow').style.display=site?'':'none'; $('p-day').textContent='$'+d; $('p-ads').textContent=fmt(m)+'/mo'; $('p-first').textContent=$('t-first').textContent;
 }
 $('day').oninput=calc; $('sale').oninput=calc;
 document.querySelectorAll('.plan[data-plan]').forEach(p=>{const pick=()=>{document.querySelectorAll('.plan[data-plan]').forEach(x=>{x.classList.toggle('on',x===p);x.setAttribute('aria-checked',x===p)});plan=+p.dataset.price;calc()};p.onclick=pick;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}}});
@@ -385,7 +419,7 @@ calc();
 // nav highlight
 const links=[...document.querySelectorAll('#nav a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
-['ads','how','reach','site','price','faq'].forEach(id=>io.observe($(id)));
+['proof','ads','how','reach','site','price','faq','start'].forEach(id=>io.observe($(id)));
 </script>
 </body>
 </html>
