@@ -208,6 +208,72 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--mute)}
 .jump .src b{color:#f4f1ea}
 @media(max-width:520px){.jump .nums{grid-template-columns:1fr}.jump .col{padding:20px}}
 @media(max-width:860px){.jump .ba{grid-template-columns:1fr}.jump .arrow{transform:rotate(90deg);font-size:48px;height:40px}}
+
+/* present mode */
+.pbtn{margin-left:8px;flex:none;background:var(--red);color:#fff;border:0;border-radius:999px;font:700 14px Inter,sans-serif;padding:9px 16px;cursor:pointer;white-space:nowrap}
+#pv{position:fixed;inset:0;z-index:100;background:#0b0b0d;color:#f4f1ea;display:none;overflow:hidden}
+#pv.on{display:block}
+body.pv-on{overflow:hidden}
+#pv .sl{position:absolute;inset:0;padding:6vh 6vw 11vh;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transform:translateX(30px);transition:opacity .45s,transform .45s,visibility .45s}
+#pv .sl.cur{opacity:1;visibility:visible;transform:none}
+#pv .k{font:600 clamp(11px,1.4vh,15px)/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#a9a39a;display:flex;gap:10px;align-items:center}
+#pv .k b{background:var(--red);color:#fff;padding:6px 9px;font-weight:600}
+#pv h2{font:400 clamp(34px,8vh,96px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;margin:2vh 0 1.5vh}
+#pv h2 em{font-style:normal;color:#ffd84a}
+#pv p.l{font-size:clamp(15px,2.3vh,22px);color:#c9c3b8;max-width:820px}
+#pv .row{display:flex;gap:2vw;align-items:center;justify-content:center;min-height:0;flex:1;margin-top:3vh}
+#pv .row img,#pv .row video{max-height:100%;width:auto;min-width:0;border-radius:14px;box-shadow:0 30px 70px -25px rgba(0,0,0,.8)}
+#pv .row.ads img{max-width:23%;object-fit:contain}
+#pv .row.st img{max-width:20%}
+#pv .desk{flex:3;min-width:0;max-height:100%;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid #2c2c2f;background:#e6e1d8}
+#pv .desk i{display:block;height:3vh;min-height:16px;background:#e6e1d8}
+#pv .desk img{border-radius:0;box-shadow:none;width:100%;height:auto;max-height:none;min-height:0;object-fit:cover;object-position:top}
+#pv .ph{flex:1;max-width:22%;border:8px solid #111;border-radius:28px;overflow:hidden;align-self:center}
+#pv .ph img{border-radius:0;box-shadow:none;width:100%;max-height:none}
+#pv .title{align-items:flex-start}
+#pv .title .y{font:400 clamp(60px,16vh,180px)/1 Yellowtail,cursive;color:var(--red)}
+#pv .title h2{font-size:clamp(44px,11vh,140px)}
+#pv .jn{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vw;margin-top:4vh}
+#pv .jn div{background:#1b1b1d;border:1px solid #2c2c2f;border-radius:18px;padding:3vh 1.6vw}
+#pv .jn .hot{background:var(--red);border-color:var(--red)}
+#pv .jn small{display:block;font-size:clamp(12px,1.8vh,17px);color:#d8d2c7}
+#pv .jn strong{display:block;font:400 clamp(30px,7vh,84px)/1 Anton,Impact,sans-serif;margin-top:1.2vh}
+#pv .fine{font-size:clamp(11px,1.6vh,14px);color:#8f897f;margin-top:3vh;max-width:900px}
+#pv .pr{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;margin-top:4vh}
+#pv .pr div{background:#f4f1ea;color:#141414;border-radius:18px;padding:3.5vh 1.8vw}
+#pv .pr .best{outline:3px solid var(--red)}
+#pv .pr h3{font-size:clamp(15px,2.4vh,22px)}
+#pv .pr strong{display:block;font:400 clamp(36px,8vh,90px)/1 Anton,Impact,sans-serif;margin:1vh 0}
+#pv .pr span{color:#5b564e;font-size:clamp(12px,1.8vh,16px)}
+#pv .st3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;margin-top:4vh}
+#pv .st3 div{border-top:3px solid var(--red);padding-top:2vh;font-size:clamp(14px,2.2vh,20px);color:#d8d2c7}
+#pv .st3 b{display:block;font:400 clamp(26px,5vh,54px)/1 Anton,Impact,sans-serif;color:#fff;text-transform:uppercase;margin-bottom:1vh}
+#pv .ctl{position:absolute;left:0;right:0;bottom:0;height:8vh;min-height:52px;display:flex;align-items:center;gap:14px;padding:0 3vw;z-index:2}
+#pv .ctl button{background:#1f1f22;color:#fff;border:1px solid #333;border-radius:999px;font:700 14px Inter,sans-serif;padding:9px 14px;cursor:pointer}
+#pv .dots{display:flex;gap:6px;flex:1;justify-content:center}
+#pv .dots i{width:8px;height:8px;border-radius:50%;background:#3a3a3d}
+#pv .dots i.on{background:var(--red);width:22px;border-radius:6px}
+#pv .cnt{font:600 13px ui-monospace,Menlo,monospace;color:#8f897f;min-width:52px;text-align:right}
+@media(max-width:760px){
+ #pv .sl{padding:5vh 5vw 10vh}
+ #pv .row{flex-wrap:wrap;align-content:center;gap:3vw}
+ #pv .row.ads img{max-width:46%;max-height:30vh}
+ #pv .row.st img{max-width:46%;max-height:34vh}
+ #pv .desk{flex:none;width:100%}
+ #pv .ph{max-width:42%}
+ #pv .jn,#pv .pr,#pv .st3{grid-template-columns:1fr 1fr}
+ #pv .st3{grid-template-columns:1fr}
+ #pv .pr div{padding:2vh 4vw}
+ #pv .ctl .x{display:none}
+ #pv h2{font-size:clamp(28px,5.2vh,42px)}
+ #pv .title .y{font-size:64px}#pv .title h2{font-size:44px}
+ #pv .fine{display:none}
+ #pv .jn strong{font-size:30px}
+ #pv .row.ads img{max-height:27vh}
+ #pv .row.st img{max-height:50vh}#pv .row.st img:nth-child(n+3){display:none}
+ #pv .pr{grid-template-columns:1fr;gap:1.2vh;margin-top:2vh}#pv .pr strong{font-size:34px;margin:.4vh 0}#pv .pr span{font-size:13px}
+ #pv .row video{max-height:58vh}
+}
 </style>
 </head>
 <body>
@@ -217,6 +283,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--mute)}
   <nav id="nav">
     <a href="#jump">The jump</a><a href="#site">Website</a><a href="#proof">Ads</a><a href="#how">How it works</a><a href="#reach">Numbers</a><a href="#price">Price</a><a href="#faq">Questions</a><a href="#start">Start</a>
   </nav>
+  <button class="pbtn" id="pvOpen" type="button" title="Full-screen preview (P)">&#9654; Present</button>
 </div></div>
 
 <header class="hero" id="top"><div class="wrap grid">
@@ -430,6 +497,67 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--mute)}
   <p style="margin-top:10px;font-size:18px">Nolan Day · Nolan Day Studio · Morton, IL</p>
 </div></section>
 
+
+<div id="pv" role="dialog" aria-modal="true" aria-label="Full-screen preview">
+ <div class="sl title">
+  <p class="k"><b>For Rabbit's Sports Cards</b>142 S Main St, Morton</p>
+  <div class="y">Rabbit's</div>
+  <h2>Get Morton talking<br>about <em>your shop.</em></h2>
+  <p class="l">Ads people answer, a website that walks them in, and a simple monthly price. Prepared by Nolan Day Studio.</p>
+ </div>
+ <div class="sl">
+  <p class="k"><b>The customer jump</b>Estimates, not promises</p>
+  <h2>What <em>$<span data-j="day">15</span> a day</em> could add each month</h2>
+  <div class="jn">
+   <div><small>Times people nearby see Rabbit's</small><strong data-j="views"></strong></div>
+   <div><small>Taps to your website or messages</small><strong data-j="clicks"></strong></div>
+   <div class="hot"><small>New people in the door</small><strong data-j="walk"></strong></div>
+   <div class="hot"><small>Over 12 months</small><strong data-j="year"></strong></div>
+  </div>
+  <p class="fine">Based on WordStream 2025 Facebook ad averages (34&cent; to 70&cent; a click, 1.7% to 4.1% click rate), assuming 2 to 5 of every 100 people who tap come in. Real numbers arrive in your weekly text.</p>
+ </div>
+ <div class="sl">
+  <p class="k"><b>Your website</b>Built for Rabbit's</p>
+  <h2>Walk in from <em>the couch.</em></h2>
+  <div class="row"><div class="desk"><i></i><img src="img/site-v2-desk.webp" alt="Rabbit's website on a computer"></div><div class="ph"><img src="img/site-v2-phone.webp" alt="Rabbit's website on a phone"></div></div>
+ </div>
+ <div class="sl">
+  <p class="k"><b>The ads</b>Feed posts</p>
+  <h2>Made to stop <em>the scroll.</em></h2>
+  <div class="row ads"><img src="ads/guess-feed.webp" alt="Which box would you rip first"><img src="ads/rip-feed.webp" alt="Rip it or keep it sealed"><img src="ads/twenty-feed.webp" alt="The $20 challenge"><img src="ads/attic-feed.webp" alt="We buy collections"></div>
+ </div>
+ <div class="sl">
+  <p class="k"><b>The ads</b>Stories</p>
+  <h2>Full screen on <em>every phone.</em></h2>
+  <div class="row ads st"><img src="ads/giveaway-story.webp" alt="Giveaway story"><img src="ads/bears-story.webp" alt="Bears fans story"><img src="ads/psa-story.webp" alt="PSA grading story"><img src="ads/rate-story.webp" alt="Rate our card table story"></div>
+ </div>
+ <div class="sl">
+  <p class="k"><b>The ads</b>Reel, 18 seconds</p>
+  <h2>Your shop, <em>in motion.</em></h2>
+  <div class="row"><video data-pv src="ads/walkin-reel.mp4" poster="ads/walkin-reel.jpg" muted loop playsinline preload="none"></video></div>
+ </div>
+ <div class="sl">
+  <p class="k"><b>The price</b>No contract, stop any month</p>
+  <h2>Simple. <em>No surprises.</em></h2>
+  <div class="pr">
+   <div><h3>Ads Starter</h3><strong>$299</strong><span>a month. Up to 4 new ads a month, set up and tuned, weekly text.</span></div>
+   <div class="best"><h3>Ads Growth</h3><strong>$499</strong><span>a month. Up to 8 new ads with video, giveaways run for you, comments answered.</span></div>
+   <div><h3>Website add-on</h3><strong>$800</strong><span>once. The custom Rabbit's site, on your own address, linked to Google.</span></div>
+  </div>
+  <p class="fine">Ad money is separate and goes straight to Meta on your own card.</p>
+ </div>
+ <div class="sl">
+  <p class="k"><b>Start</b>Three steps</p>
+  <h2>Say <em>"let's do it."</em></h2>
+  <div class="st3">
+   <div><b>Today</b>Pick a plan and a daily budget.</div>
+   <div><b>This week</b>Add us as a partner on Facebook. You OK the first ads.</div>
+   <div><b>Week 1</b>First text with real numbers. Website goes live once you OK it.</div>
+  </div>
+ </div>
+ <div class="ctl"><button type="button" id="pvX" aria-label="Exit preview">&#10005; Exit</button><button type="button" id="pvP" aria-label="Previous slide">&#8592;</button><div class="dots" id="pvD"></div><button type="button" id="pvN" aria-label="Next slide">&#8594;</button><span class="cnt" id="pvC"></span></div>
+</div>
+
 <footer><div class="wrap">Sample plan prepared for Rabbit's Sports Cards and Collectibles by Nolan Day Studio. Ad samples use the shop's own photos. Estimates use WordStream's 2025 Facebook ad averages (<a href="https://www.wordstream.com/blog/facebook-ads-benchmarks-2025" rel="noopener">source</a>) and are not a promise.</div></footer>
 
 <script>
@@ -483,6 +611,23 @@ calc();
 const links=[...document.querySelectorAll('#nav a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
 ['jump','site','proof','ads','how','reach','price','faq','start'].forEach(id=>io.observe($(id)));
+
+// present mode
+(()=>{const pv=$('pv'),sl=[...pv.querySelectorAll('.sl')];let i=0;
+ $('pvD').innerHTML=sl.map(()=>'<i></i>').join('');const dots=[...$('pvD').children];
+ const fill=()=>{const g=id=>$(id).textContent;pv.querySelectorAll('[data-j]').forEach(e=>{const k=e.dataset.j;e.textContent=k==='day'?$('day').value:g('j-'+k)})};
+ const show=n=>{i=Math.max(0,Math.min(sl.length-1,n));sl.forEach((x,j)=>x.classList.toggle('cur',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i));$('pvC').textContent=(i+1)+' / '+sl.length;
+  pv.querySelectorAll('video[data-pv]').forEach(v=>{if(sl[i].contains(v)){v.play().catch(()=>{})}else v.pause()})};
+ const open=()=>{fill();pv.classList.add('on');document.body.classList.add('pv-on');show(0);pv.requestFullscreen?.().catch(()=>{})};
+ const close=()=>{pv.classList.remove('on');document.body.classList.remove('pv-on');pv.querySelectorAll('video').forEach(v=>v.pause());if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
+ $('pvOpen').onclick=open;$('pvX').onclick=close;$('pvP').onclick=()=>show(i-1);$('pvN').onclick=()=>show(i+1);
+ document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;const on=pv.classList.contains('on');
+  if(!on){if(e.key==='p'||e.key==='P')open();return}
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}else if(e.key==='Escape')close();else if(e.key==='Home')show(0);else if(e.key==='End')show(sl.length-1)});
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&pv.classList.contains('on'))close()});
+ let x0=null;pv.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});pv.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null});
+ if(location.hash==='#present')open();
+})();
 </script>
 </body>
 </html>
