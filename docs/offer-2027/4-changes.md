@@ -19,6 +19,7 @@ Nothing in this list is live. Each item waits on Nolan's yes. Shops that were al
 - `meet/index.html`: the plan switcher data (Starter $300, Signature $750, Immersive $1,250) becomes Launch $450, Pro $1,100, Partner $249/mo. Remove the Immersive row and its "real-time 3D" copy. Rewrite the "$300 option is one payment and done" and "$99 plan is month to month" answers.
 - Room generators: `_build/flagship/room.py`, `meetdata.py`, `tiers2.py`, `t1250.py`, `_build/tiers/build.py`, `_build/studio/gen.py`, `_build/gen_pages.py`, `_build/extra_pages.py`. Change the tier data once, then regenerate every room so all 1,575 match.
 - Tier preview folders (`/750`, `/1250` under each slug): stop generating new ones. Existing folders stay up for shops already sent a link; new leads get a Launch preview and a Pro preview built to the new build standard.
+- Added on main after Dec 3 (check again at switch time): the daily lead run adds `/750` and `/1250` previews for about 40 leads a day (Dec 4 and Dec 5 runs), and two hand-built sets use the old $300 / $750 / $1,250 tiers: The Confectionery (`_build/handbuilt/confectionery`, `p/2e8e4a/the-confectionery-morton`) and Rabbit's Sports Cards (`_build/handbuilt/rabbits`, `p/2e8e4a/rabbits-sports-cards-morton`). The daily run's tier data changes with the generators above; the two hand-built rooms need their price rows edited by hand.
 
 ## 4. Business HQ (artifact "Business HQ")
 - Proposals screen: plan picker and price math to Launch / Pro / Partner with the 12-payment payoff.
@@ -36,7 +37,7 @@ Nothing in this list is live. Each item waits on Nolan's yes. Shops that were al
 - `delivery/6-care-plan-monthly.md` and `delivery/4-scope-and-agreement.md`: new scope per plan, 12-payment payoff terms, Partner minimum, revision rounds (Launch 1, Pro 2).
 
 ## Honor old quotes
-Anyone already sent a price keeps it: Brecklin's ($0 down, $99/mo), R.W. Stoneworks (Starter / Signature / Immersive as offered in his kit), and every shop that got a pitch room link before the switch date. The new plans apply to new conversations from the switch date on.
+Anyone already sent a price keeps it: Don Brandenburg (drafting; paid $500 by Venmo on Dec 6, the first paid build; deliver what was agreed with him), Brecklin's ($0 down, $99/mo), R.W. Stoneworks (Starter / Signature / Immersive as offered in his kit), and every shop that got a pitch room link before the switch date. The new plans apply to new conversations from the switch date on.
 
 ## Order to do it in (after the yes)
 1. Tier data in the generators, then regenerate rooms, then QA a sample of rooms.
