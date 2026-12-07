@@ -44,6 +44,33 @@ p{margin:0}
 .top nav a:hover{color:var(--ink);background:#ffffff0d}
 .top .go{min-height:40px;padding:0 16px;font-size:14px}
 @media (max-width:760px){.top .who span{display:none}.top nav a{padding:9px 9px}.top .go{display:none}}
+.top .pb{min-height:40px;padding:0 14px;font:500 13px/1 var(--mono);letter-spacing:.04em;gap:8px}
+.top .pb svg{width:14px;height:14px}
+@media (max-width:520px){.top .pb span{display:none}.top .pb{padding:0 12px}}
+
+/* present mode: the set takes the whole screen, one sheet at a time */
+html.pres .top{transform:translateY(-100%);pointer-events:none}
+.top{transition:transform .35s}
+html.pres .sheet{min-height:100vh;min-height:100dvh;padding-top:40px}
+html.pres{scroll-snap-type:y mandatory}
+html.pres body{cursor:default}
+html.pres.idle body,html.pres.idle a,html.pres.idle button{cursor:none}
+.hud{position:fixed;left:50%;bottom:22px;transform:translate(-50%,24px);z-index:60;display:flex;align-items:center;gap:4px;padding:6px;border:1px solid var(--line2);border-radius:999px;background:#0b111dee;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--mu);white-space:nowrap}
+html.pres .hud{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+html.pres.idle .hud{opacity:0;pointer-events:none}
+.hud button{width:38px;height:38px;border-radius:999px;border:0;background:transparent;color:var(--ink);font:500 18px/1 var(--sans);cursor:pointer;display:grid;place-items:center}
+.hud button:hover{background:#ffffff14}
+.hud button:disabled{opacity:.3;cursor:default;background:none}
+.hud .t{padding:0 10px;min-width:220px;text-align:center}
+.hud .t b{color:var(--ac);font-weight:500}
+.hud .t span{color:var(--ink)}
+.hud .x{font-size:13px;width:auto;padding:0 14px;border-left:1px solid var(--line);border-radius:0 999px 999px 0}
+.hud .bar{position:absolute;left:18px;right:18px;bottom:-1px;height:2px;border-radius:2px;background:var(--line)}
+.hud .bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s}
+@media (max-width:600px){.hud .t{min-width:0}.hud .t span{display:none}}
+.pstart{position:fixed;inset:0;z-index:70;display:none;place-items:center;background:#0b111df2;text-align:center;padding:24px}
+.pstart.on{display:grid}
+.pstart p{color:var(--mu);margin-top:14px;font:500 13px/1.6 var(--mono);letter-spacing:.05em}
 
 /* sheet index rail */
 .rail{position:fixed;left:var(--g);top:50%;transform:translateY(-50%);z-index:40;display:none;flex-direction:column;gap:2px}
@@ -240,8 +267,17 @@ footer{position:relative;z-index:1;padding:28px var(--g) 40px;font:500 12px/1.6 
 <header class="top">
   <div class="who"><b>Proposal set</b><span> · Precision Drafting Solutions · by Nolan Day Studio</span></div>
   <nav aria-label="Open a plan"><a href="../../brandenburg500/">$500</a><a href="../../brandenburg800/">$800</a><a href="../../brandenburg1250/">$1,250</a></nav>
+  <button class="btn pb" type="button" id="presB" aria-pressed="false" title="Present full screen (P)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/></svg><span>Present</span></button>
   <a class="btn p go" href="#g105">Approve a plan</a>
 </header>
+<div class="hud" id="hud" role="toolbar" aria-label="Presenter controls">
+  <button type="button" id="hP" aria-label="Previous sheet">&#8249;</button>
+  <div class="t" aria-live="polite"><b id="hNo">G-000</b> <span id="hNm">Cover</span> · <span id="hC" style="color:var(--mu)">1 / 7</span></div>
+  <button type="button" id="hN" aria-label="Next sheet">&#8250;</button>
+  <button type="button" class="x" id="hX">Exit</button>
+  <div class="bar"><i id="hB"></i></div>
+</div>
+<div class="pstart" id="pstart"><div><h2>Proposal set</h2><p>Precision Drafting Solutions</p><button class="btn p" type="button" id="pgo" style="margin-top:28px">Start presenting</button><p>Arrows or space to move · Esc to leave</p></div></div>
 
 <nav class="rail" aria-label="Sheet index">
   <a href="#g000"><i></i>G-000<span>Cover</span></a>
@@ -442,6 +478,37 @@ $$('.rv').forEach((el,i)=>{el.style.transitionDelay=((i%5)*.07)+'s';io.observe(e
 /* sheet index rail follows the scroll */
 const links=$$('.rail a');const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
 $$('.sheet').forEach(s=>so.observe(s));
+
+/* present mode: full screen, one sheet at a time, keys and a small presenter bar */
+const sheets=$$('.sheet'),names=links.map(a=>a.querySelector('span').textContent),R=document.documentElement,presB=$('#presB');
+let pi=0,idleT=0;
+const at=()=>{let b=0;sheets.forEach((s,i)=>{if(s.getBoundingClientRect().top<=innerHeight*.4)b=i});return b};
+const hud=()=>{pi=at();$('#hNo').textContent=sheets[pi].dataset.no;$('#hNm').textContent=names[pi]||'';$('#hC').textContent=`${pi+1} / ${sheets.length}`;
+  $('#hP').disabled=pi===0;$('#hN').disabled=pi===sheets.length-1;$('#hB').style.width=(pi/(sheets.length-1)*100)+'%'};
+const goTo=i=>{i=Math.max(0,Math.min(sheets.length-1,i));sheets[i].scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};
+const wake=()=>{R.classList.remove('idle');clearTimeout(idleT);if(R.classList.contains('pres'))idleT=setTimeout(()=>R.classList.add('idle'),2600)};
+const enter=()=>{const i=at();R.classList.add('pres');presB.setAttribute('aria-pressed','true');$('#pstart').classList.remove('on');
+  const fs=R.requestFullscreen||R.webkitRequestFullscreen;if(fs&&!document.fullscreenElement)try{const r=fs.call(R);r&&r.catch&&r.catch(()=>{})}catch(e){}
+  setTimeout(()=>{goTo(i);hud()},120);wake()};
+const leave=()=>{R.classList.remove('pres','idle');presB.setAttribute('aria-pressed','false');clearTimeout(idleT);
+  const fe=document.exitFullscreen||document.webkitExitFullscreen;if((document.fullscreenElement||document.webkitFullscreenElement)&&fe)try{const r=fe.call(document);r&&r.catch&&r.catch(()=>{})}catch(e){}};
+presB.addEventListener('click',()=>R.classList.contains('pres')?leave():enter());
+$('#hX').addEventListener('click',leave);$('#hP').addEventListener('click',()=>goTo(at()-1));$('#hN').addEventListener('click',()=>goTo(at()+1));
+$('#pgo').addEventListener('click',enter);
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&R.classList.contains('pres'))leave()}));
+addEventListener('scroll',()=>{if(R.classList.contains('pres'))hud()},{passive:true});
+addEventListener('mousemove',wake,{passive:true});addEventListener('touchstart',wake,{passive:true});
+addEventListener('keydown',e=>{const tg=e.target,typing=tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable);
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if((e.key==='p'||e.key==='P')&&!typing){e.preventDefault();R.classList.contains('pres')?leave():enter();return}
+  if(!R.classList.contains('pres'))return;
+  if(e.key==='Escape'){leave();return}
+  if(typing)return;
+  const nx=['ArrowRight','ArrowDown','PageDown',' ','Enter'],pv=['ArrowLeft','ArrowUp','PageUp','Backspace'];
+  if(e.key==='Enter'&&tg&&/^(BUTTON|A)$/.test(tg.tagName))return;
+  if(nx.includes(e.key)){e.preventDefault();goTo(at()+1);wake()}else if(pv.includes(e.key)){e.preventDefault();goTo(at()-1);wake()}
+  else if(e.key==='Home'){e.preventDefault();goTo(0)}else if(e.key==='End'){e.preventDefault();goTo(sheets.length-1)}});
+if(new URLSearchParams(location.search).get('present')==='1')$('#pstart').classList.add('on');
 
 /* G-000: your floor plan plots itself, thin lines first, heavy walls last */
 const dw=$('#dw'),ct=$('#ct');
