@@ -394,6 +394,35 @@ body.pv-on{overflow:hidden}
  #pv .pr .best::before{top:-10px}
  #pv .cta{margin-top:3vh;font-size:18px;padding:14px 18px}
 }
+
+/* present mode: interaction layer */
+#pv .spot{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(520px circle at var(--mx,50%) var(--my,40%),rgba(255,216,74,.10),transparent 60%)}
+#pv button.ib{font:700 clamp(13px,1.8vh,16px) Inter,sans-serif;border:1.5px solid #f4f1ea;background:transparent;color:#f4f1ea;border-radius:999px;padding:1.1vh 1.4vw;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+#pv button.ib:hover{transform:translateY(-2px)}
+#pv button.ib.on{background:#ffd84a;border-color:#ffd84a;color:#141414}
+#pv .pvdays{display:flex;gap:10px;align-items:center;margin-top:1vh;flex-wrap:wrap}
+#pv .pvdays small{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#a9a39a;margin-right:6px}
+#pv .vc{display:flex;gap:10px;align-items:center;margin-top:1.6vh;justify-content:center}
+#pv .vc input[type=range]{width:min(160px,30vw);accent-color:#ffd84a}
+#pv .vc button.ib{padding:8px 14px}
+#pv .reel .stack{display:flex;flex-direction:column;align-items:center;height:100%;min-height:0}
+#pv .row.ads img{cursor:zoom-in}
+#pv .lb{position:absolute;inset:0;z-index:6;background:rgba(8,8,10,.92);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;gap:2vw}
+#pv .lb.on{display:flex;animation:pvFade .3s both}
+#pv .lb img{max-height:84vh;max-width:78vw;border-radius:16px;box-shadow:0 40px 100px -20px #000;animation:pvZoom .45s cubic-bezier(.2,.9,.25,1) both}
+#pv .lb button{background:#1f1f22;color:#fff;border:1px solid #333;border-radius:50%;width:52px;height:52px;font-size:20px;cursor:pointer;flex:none}
+#pv .lb .lx{position:absolute;top:3vh;right:3vw;width:auto;border-radius:999px;padding:0 18px;font:700 14px Inter,sans-serif}
+#pv .lb p{position:absolute;bottom:4vh;left:0;right:0;text-align:center;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#a9a39a}
+#pv .pr div[data-pick]{cursor:pointer;transition:transform .25s,box-shadow .25s}
+#pv .pr div[data-pick]:hover{transform:translateY(-6px)}
+#pv .pr div.sel{box-shadow:0 0 0 4px #ffd84a,0 30px 80px -20px rgba(255,216,74,.45)}
+#pv .pr div.sel::after{content:"\2713  Picked";position:absolute;top:2vh;right:1.4vw;background:#ffd84a;color:#141414;font:700 12px Inter,sans-serif;padding:6px 10px;border-radius:999px}
+#pv .tot{margin-top:3vh;font-size:clamp(15px,2.4vh,22px);color:#d8d2c7}
+#pv .tot b{font:400 clamp(24px,4.2vh,42px)/1 Anton,Impact,sans-serif;color:#ffd84a;margin:0 4px}
+#pv .tot span{display:block;font-size:clamp(11px,1.6vh,14px);color:#8f897f;margin-top:.6vh}
+@keyframes pvFade{from{opacity:0}to{opacity:1}}
+@keyframes pvZoom{from{opacity:0;transform:scale(.85) translateY(30px)}to{opacity:1;transform:none}}
+@media(max-width:760px){#pv .lb img{max-width:74vw;max-height:70vh}#pv .lb button{width:40px;height:40px}#pv .pr div.sel::after{top:10px;right:10px}#pv .vc{flex-wrap:wrap}#pv .pr{gap:10px;margin-top:2vh}#pv .pr div{padding:12px 16px}#pv .pr strong{font-size:28px;margin:2px 0}#pv .pr span{font-size:11px}#pv .tot{margin-top:1.4vh;font-size:14px}#pv .tot b{font-size:22px}#pv .tot span{display:none}}
 @media(prefers-reduced-motion:reduce){#pv *,#pv *::before,#pv *::after{animation:none!important;transition:none!important}#pv .st3 div{background-size:100% 3px}}
 </style>
 </head>
@@ -620,7 +649,7 @@ body.pv-on{overflow:hidden}
 
 
 <div id="pv" role="dialog" aria-modal="true" aria-label="Full-screen preview">
- <i class="glow a"></i><i class="glow b"></i><i class="grain"></i><i class="bar" id="pvBar"></i><i class="wipe" id="pvW"></i>
+ <i class="glow a"></i><i class="glow b"></i><i class="grain"></i><i class="bar" id="pvBar"></i><i class="wipe" id="pvW"></i><i class="spot"></i>
  <p class="brand"><b>Rabbit's</b> &times; Nolan Day Studio</p>
  <div class="sl title">
   <video class="bgv" data-pv src="ads/walkin-reel.mp4" poster="ads/walkin-reel.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
@@ -639,6 +668,7 @@ body.pv-on{overflow:hidden}
    <div class="hot"><small>New people in the door</small><strong data-j="walk"></strong></div>
    <div class="hot"><small>Over 12 months</small><strong data-j="year"></strong></div>
   </div>
+  <div class="pvdays" role="group" aria-label="Daily ad money"><small>Try a budget</small><button type="button" class="ib" data-pd="10">$10/day</button><button type="button" class="ib" data-pd="15">$15/day</button><button type="button" class="ib" data-pd="25">$25/day</button></div>
   <p class="fine">Based on WordStream 2025 Facebook ad averages (34&cent; to 70&cent; a click, 1.7% to 4.1% click rate), assuming 2 to 5 of every 100 people who tap come in. Real numbers arrive in your weekly text.</p>
  </div>
  <div class="sl">
@@ -659,7 +689,8 @@ body.pv-on{overflow:hidden}
  <div class="sl">
   <p class="k"><b>The ads</b>Reel, 18 seconds</p>
   <h2>Your shop, <em>in motion.</em></h2>
-  <div class="reel"><div class="pv-ph"><video data-pv src="ads/walkin-reel.mp4" poster="ads/walkin-reel.jpg" muted loop playsinline preload="none"></video></div>
+  <div class="reel"><div class="stack"><div class="pv-ph"><video id="pvReel" data-pv src="ads/walkin-reel.mp4" poster="ads/walkin-reel.jpg" muted loop playsinline preload="none"></video></div>
+   <div class="vc"><button type="button" class="ib" id="pvPlay" aria-label="Pause reel">&#10074;&#10074; Pause</button><button type="button" class="ib" id="pvSnd" aria-label="Turn sound on">&#128263; Sound off</button><input type="range" id="pvVol" min="0" max="1" step="0.05" value="0.8" aria-label="Reel volume"><button type="button" class="ib" id="pvRe" aria-label="Restart reel">&#8635;</button></div></div>
    <div class="chips"><span><b>18 seconds</b>Short enough to watch to the end.</span><span><b>Your real shop</b>Main Street, the case, the binders, the table.</span><span><b>Ends on a question</b>So people stop, comment and tag a friend who collects.</span></div></div>
  </div>
  <div class="sl">
@@ -676,11 +707,11 @@ body.pv-on{overflow:hidden}
   <p class="k"><b>The price</b>No contract, stop any month</p>
   <h2>Simple. <em>No surprises.</em></h2>
   <div class="pr">
-   <div><h3>Ads Starter</h3><strong>$299</strong><span>a month. Up to 4 new ads a month, set up and tuned, weekly text.</span></div>
-   <div class="best"><h3>Ads Growth</h3><strong>$499</strong><span>a month. Up to 8 new ads with video, giveaways run for you, comments answered.</span></div>
-   <div><h3>Website add-on</h3><strong>$800</strong><span>once. The custom Rabbit's site, on your own address, linked to Google.</span></div>
+   <div data-pick="299" role="button" tabindex="0"><h3>Ads Starter</h3><strong>$299</strong><span>a month. Up to 4 new ads a month, set up and tuned, weekly text.</span></div>
+   <div class="best" data-pick="499" role="button" tabindex="0"><h3>Ads Growth</h3><strong>$499</strong><span>a month. Up to 8 new ads with video, giveaways run for you, comments answered.</span></div>
+   <div data-pick="site" role="button" tabindex="0"><h3>Website add-on</h3><strong>$800</strong><span>once. The custom Rabbit's site, on your own address, linked to Google.</span></div>
   </div>
-  <p class="fine">Ad money is separate and goes straight to Meta on your own card.</p>
+  <p class="tot" id="pvTot"></p>
  </div>
  <div class="sl">
   <p class="k"><b>Start</b>Three steps</p>
@@ -692,6 +723,7 @@ body.pv-on{overflow:hidden}
   </div>
   <div class="cta">Let's get Morton talking &rarr;</div>
  </div>
+ <div class="lb" id="pvLb" role="dialog" aria-label="Ad close-up"><button type="button" class="lx" id="pvLbX">&#10005; Close</button><button type="button" id="pvLbP" aria-label="Previous ad">&#8592;</button><img id="pvLbI" alt=""><button type="button" id="pvLbN" aria-label="Next ad">&#8594;</button><p id="pvLbC"></p></div>
  <div class="ctl"><button type="button" id="pvX" aria-label="Exit preview">&#10005; Exit</button><button type="button" id="pvP" aria-label="Previous slide">&#8592;</button><div class="dots" id="pvD"></div><button type="button" id="pvN" aria-label="Next slide">&#8594;</button><span class="cnt" id="pvC"></span></div>
 </div>
 
@@ -764,14 +796,39 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.
   if(i!==prev||!sl[i].classList.contains('cur')){sl.forEach(x=>x.classList.remove('cur'));void pv.offsetWidth}
   sl.forEach((x,j)=>x.classList.toggle('cur',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i));$('pvC').textContent=(i+1)+' / '+sl.length;
   pv.querySelectorAll('video[data-pv]').forEach(v=>{if(sl[i].contains(v)){v.play().catch(()=>{})}else v.pause()});count(sl[i])};
- const open=()=>{fill();pv.classList.add('on');document.body.classList.add('pv-on');show(0);pv.requestFullscreen?.().catch(()=>{})};
+ const open=()=>{fill();syncDays();syncTot();pv.classList.add('on');document.body.classList.add('pv-on');show(0);pv.requestFullscreen?.().catch(()=>{})};
  const close=()=>{pv.classList.remove('on');document.body.classList.remove('pv-on');pv.querySelectorAll('video').forEach(v=>v.pause());if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
+ 
+ // budget buttons
+ const days=[...pv.querySelectorAll('[data-pd]')];const syncDays=()=>days.forEach(b=>b.classList.toggle('on',b.dataset.pd===$('day').value));
+ days.forEach(b=>b.onclick=()=>{$('day').value=b.dataset.pd;calc();fill();syncDays();count(sl[i]);syncTot()});
+ // reel controls
+ const rv=$('pvReel'),vol=$('pvVol');let paused=false;
+ const sndUI=()=>{const on=!rv.muted&&rv.volume>0;$('pvSnd').innerHTML=on?'&#128266; Sound on':'&#128263; Sound off';$('pvSnd').classList.toggle('on',on);$('pvSnd').setAttribute('aria-label',on?'Turn sound off':'Turn sound on')};
+ $('pvSnd').onclick=()=>{rv.muted=!rv.muted;if(!rv.muted&&+vol.value===0)vol.value=.8;rv.volume=+vol.value;if(!rv.muted&&!paused)rv.play().catch(()=>{});sndUI()};
+ vol.oninput=()=>{rv.volume=+vol.value;rv.muted=+vol.value===0;sndUI()};
+ $('pvPlay').onclick=()=>{paused=!rv.paused;if(paused){rv.pause()}else{rv.play().catch(()=>{})}$('pvPlay').innerHTML=paused?'&#9654; Play':'&#10074;&#10074; Pause'};
+ $('pvRe').onclick=()=>{rv.currentTime=0;paused=false;rv.play().catch(()=>{});$('pvPlay').innerHTML='&#10074;&#10074; Pause'};
+ // ad close-ups
+ const lb=$('pvLb'),ads=[...pv.querySelectorAll('.row.ads img')];let li=0;
+ const lbShow=n=>{li=(n+ads.length)%ads.length;const im=$('pvLbI');im.src=ads[li].src;im.alt=ads[li].alt;im.style.animation='none';void im.offsetWidth;im.style.animation='';$('pvLbC').textContent=(li+1)+' / '+ads.length+'  ·  '+ads[li].alt};
+ ads.forEach((a,k)=>a.onclick=()=>{lb.classList.add('on');lbShow(k)});
+ const lbClose=()=>lb.classList.remove('on');$('pvLbX').onclick=lbClose;$('pvLbP').onclick=()=>lbShow(li-1);$('pvLbN').onclick=()=>lbShow(li+1);lb.onclick=e=>{if(e.target===lb)lbClose()};
+ // plan picker
+ const picks=[...pv.querySelectorAll('[data-pick]')];
+ const syncTot=()=>{const pl=document.querySelector('.plan[data-plan].on'),site=$('siteBox').classList.contains('on');picks.forEach(c=>c.classList.toggle('sel',c.dataset.pick==='site'?site:c.dataset.pick===pl?.dataset.price));
+  $('pvTot').innerHTML='First month <b>'+$('t-first').textContent+'</b> then <b>'+$('t-after').textContent+'</b> a month<span>Includes $'+$('day').value+'/day of ad money, which you pay straight to Meta on your own card. Tap a card to change your pick.</span>'};
+ picks.forEach(c=>{const act=()=>{if(c.dataset.pick==='site')$('siteBox').click();else document.querySelector('.plan[data-price="'+c.dataset.pick+'"]').click();syncTot()};c.onclick=act;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();act()}}});
+ // cursor spotlight
+ pv.addEventListener('pointermove',e=>{pv.style.setProperty('--mx',e.clientX+'px');pv.style.setProperty('--my',e.clientY+'px')});
  $('pvOpen').onclick=open;$('pvX').onclick=close;$('pvP').onclick=()=>show(i-1);$('pvN').onclick=()=>show(i+1);
  document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;const on=pv.classList.contains('on');
   if(!on){if(e.key==='p'||e.key==='P')open();return}
+  if(lb.classList.contains('on')){if(e.key==='Escape')lbClose();else if(e.key==='ArrowRight')lbShow(li+1);else if(e.key==='ArrowLeft')lbShow(li-1);e.preventDefault();return}
+  if((e.key===' '||e.key==='Enter')&&e.target.closest&&e.target.closest('#pv button,#pv [role=button]'))return;
   if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}else if(e.key==='Escape')close();else if(e.key==='Home')show(0);else if(e.key==='End')show(sl.length-1)});
- document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&pv.classList.contains('on'))close()});
- let x0=null;pv.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});pv.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null});
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&pv.classList.contains('on')){if(lb.classList.contains('on'))lbClose();else close()}});
+ let x0=null;pv.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});pv.addEventListener('touchend',e=>{if(x0===null)return;if(lb.classList.contains('on')){const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)lbShow(li+(dx<0?1:-1));x0=null;return}const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null});
  if(location.hash==='#present')open();
 })();
 </script>
