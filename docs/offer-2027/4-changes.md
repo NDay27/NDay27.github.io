@@ -8,6 +8,7 @@ Nothing in this list is live. Each item waits on Nolan's yes. Shops that were al
 - Add the line "Nothing down. After 12 payments the site is yours." under the plan cards.
 - FAQ: rewrite the price, ownership and "what if I stop paying" answers to match the 12-payment payoff and Partner's 6-month minimum.
 - Sample links: point the Pro card at the R.W. Stoneworks Pro sample (`p/2e8e4a/r-w-stoneworks-washington/pro/`) once Ryan's facts are confirmed, or at a non-client demo until then.
+- Monthly ladder section (Launch $297, Growth $697, Autopilot $1,497) and its Offer entries in the page's schema data: apply the two picks in `2-plans.md` ("How this fits"): rename the new one-time plan, and Partner takes monthly Launch's place under Growth and Autopilot. Also remove the "Starter Site $99/month" card and the "$300 one-time" box above it.
 - 42 price mentions in index.html to update; run the storefront QA (`storefront-update-qa` skill) after.
 
 ## 2. Care plans page (/care/)

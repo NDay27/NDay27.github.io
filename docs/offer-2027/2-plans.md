@@ -91,3 +91,11 @@ The old "Get Found $99" and "Grow $149" care plans fold into Partner.
 
 ## Shops already quoted
 Anyone already sent $300 / $750 / $1,250 or "$0 down and $99 a month" keeps that offer if they say yes (Brecklin's, R.W. Stoneworks, the Dec 3 call sheet and the cold-email batches). The new plans apply to new conversations from the day Nolan approves them.
+
+## How this fits the live monthly plans and an ads add-on (added Dec 8)
+The storefront has also sold a monthly ladder since Dec 3, next to the one-time sites: Launch $297/mo ($497 setup), Growth $697/mo ($1,497 setup, adds the Phone Desk AI receptionist, chat and booking) and Autopilot $1,497/mo ($2,997 setup). Two things to settle before going live:
+
+1. **Name clash.** The new one-time "Launch $450" shares its name with monthly Launch $297. Recommendation: call the new one-time plan **Starter** ($450, or $0 down and $49/mo). The old "Starter Site $99/mo" goes away when the new plans go live, so the name is free.
+2. **Overlap.** Partner ($249/mo: Pro site, monthly updates, Google profile work) covers most of monthly Launch ($297/mo: 5 pages, Google posts, review requests). Recommendation: Partner replaces monthly Launch, and Growth and Autopilot stay above it as "everything in Partner, plus the receptionist and booking." That leaves one clear path: Starter, Pro, Partner, then Growth and Autopilot for shops that want calls answered.
+
+**Ads add-on.** Cooper's Dec 7 email proposes Meta ads management as a monthly package (client pays Meta directly on their own card; studio fee about $200, $350 or $450 on top of about $300, $450 or $750 in ad spend) and asks whether it belongs inside a plan or stands alone. Recommendation: a separate add-on, available with any site plan, priced on its own and never folded into a website price, because ad spend changes month to month and the client pays Meta directly. It pairs most naturally with Partner and Growth, where the site and Google listing are already being looked after. No promises of calls or customers, as Cooper's email already says. Whether to offer it now, and at what fee, is Nolan's call.
