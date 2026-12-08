@@ -10741,5 +10741,246 @@
   "trade": "Muffler shop",
   "src": "Google listing category",
   "on": "2026-12-05"
+ },
+ "big-boy-s-country-kitchen-newport-tn": {
+  "v": "restaurant",
+  "trade": "American restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "slingers-house-springs-mo": {
+  "v": "restaurant",
+  "trade": "Restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "taquer-a-pacheco-soledad-ca": {
+  "v": "restaurant",
+  "trade": "Mexican restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "l-l-massage-spa-west-orange-nj": {
+  "v": "massage",
+  "trade": "Massage spa",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "resort-nail-spa-of-midlothian-midlothian-tx": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "old-glory-cafe-kimberly-wi": {
+  "v": "coffee",
+  "trade": "Cafe",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "coffee-break-cafe-eastpointe-mi": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "by-felecia-eastpointe-mi": {
+  "v": "restaurant",
+  "trade": "Restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "x-nails-newport-ky": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "sweet-bliss-polson-mt": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "villa-nail-spa-midlothian-midlothian-tx": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "hamner-towing-inc-corona-ca": {
+  "v": "towing",
+  "trade": "Towing service",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "alinas-lomaland-bakery-el-paso-tx": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "u-i-nails-tehachapi-ca": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "diamond-nailspa-midlothian-tx": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "xochitl-bakery-el-paso-tx": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "golden-bear-towing-chino-ca": {
+  "v": "towing",
+  "trade": "Towing service",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "jo-s-automotive-body-repair-llc-baton-rouge-la": {
+  "v": "autobody",
+  "trade": "Auto body shop",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "360-tattoo-longview-longview-wa": {
+  "v": "tattoo",
+  "trade": "Tattoo shop",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "sam-s-halal-deli-food-horizon-city-tx": {
+  "v": "restaurant",
+  "trade": "Halal restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "freedom-treasures-resale-store-waterford-township-mi": {
+  "v": "thrift",
+  "trade": "Thrift store",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "pro-towing-services-chino-ca": {
+  "v": "towing",
+  "trade": "Towing service",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "shelton-gray-wheel-service-muskogee-ok": {
+  "v": "auto",
+  "trade": "Car repair and maintenance service",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "mariscos-puerto-angel-soledad-ca": {
+  "v": "restaurant",
+  "trade": "Mexican restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "headz-up-barbershop-miami-lakes-fl": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "the-golden-bone-pet-grooming-salon-nutley-nj": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "bar-beatle-s-auto-repair-mt-vernon-oh": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "griff-s-diner-emporia-ks": {
+  "v": "restaurant",
+  "trade": "American restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "queen-s-bakery-el-paso-tx": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "wet-nose-pet-grooming-east-rutherford-nj": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "luv-4-pups-pet-grooming-belleville-nj": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "paris-fitness-aquatics-paris-tx": {
+  "v": "gym",
+  "trade": "Fitness center",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "huckabella-boutique-ozark-mo": {
+  "v": "boutique",
+  "trade": "Boutique",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "juan-s-auto-upholstery-garden-grove-ca": {
+  "v": "upholstery",
+  "trade": "Auto upholsterer",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "california-coach-towing-walnut-ca": {
+  "v": "towing",
+  "trade": "Towing service",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "romero-s-werkz-towing-transport-san-bernardino-ca": {
+  "v": "towing",
+  "trade": "Towing service",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "dog-cat-bubu-pet-grooming-union-city-nj": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "faithful-peddler-antique-mall-lamar-mo": {
+  "v": "thrift",
+  "trade": "Antique store",
+  "src": "Google listing category",
+  "on": "2026-12-08"
+ },
+ "stone-mill-grooming-lebanon-pa": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-08",
+  "name_ok": true
+ },
+ "hair-we-are-hoschton-ga": {
+  "v": "salon",
+  "trade": "Hair salon",
+  "src": "Google listing category",
+  "on": "2026-12-08"
  }
 }
