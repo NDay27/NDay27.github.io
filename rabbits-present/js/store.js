@@ -12,11 +12,11 @@ const plan = (p) => Object.freeze({ ...p, fit: `Good with about $${p.fitDay} a d
 export const PLANS = Object.freeze({
   starter: plan({
     id: 'starter', name: 'Ads Starter', monthly: PRICES.starter, fitDay: 10,
-    features: ['Up to 4 new ads a month', 'One campaign, set up and tuned', 'Weekly text with the numbers'],
+    features: ['8 to 10 new photo ads a month', 'One campaign, set up and tuned', 'Weekly text with the numbers'],
   }),
   growth: plan({
     id: 'growth', name: 'Ads Growth', monthly: PRICES.growth, fitDay: 20,
-    features: ['Up to 8 new ads a month, video included', 'Giveaway and comment-game posts run for you',
+    features: ['New photo and video ads every month', 'Giveaway and comment-game posts run for you',
       'We answer comments and messages', 'Weekly text plus a monthly check-in'],
   }),
 });
