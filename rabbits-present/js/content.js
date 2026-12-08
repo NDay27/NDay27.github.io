@@ -1,4 +1,5 @@
 // Words and media for the scenes. Prices never live here: see store.js.
+import { PLANS } from './store.js';
 // Ad copy and answers are the ones in the Dec 7 deck, which Nolan approved.
 
 export const ADS = [
@@ -13,7 +14,7 @@ export const ADS = [
 ];
 
 export const VIDEOS = [
-  { id: 'walkin', src: 'a/v/walkin-reel.mp4', poster: 'a/v/walkin-reel.jpg', name: 'Walk-in reel', len: '18 seconds', line: 'Slow camera moves through your shop, ending on a comment question.' },
+  { id: 'walkin', src: 'a/v/walkin-reel.mp4', poster: 'a/v/walkin-reel.jpg', name: 'Walk-in reel', len: '17 seconds', line: 'Slow camera moves through your shop, ending on a comment question.' },
   { id: 'hook', src: 'a/v/hook-reel.mp4', poster: 'a/v/hook-reel.jpg', name: 'Grail card reel', len: '17 seconds', line: 'Your photos, quick cuts, ends on "What\'s your grail card? Comment it."' },
 ];
 
@@ -34,24 +35,19 @@ export const FILM = {
   ],
 };
 
-export const SITE_SHOTS = [
-  { src: 'a/site/site-v2-desk.webp', alt: 'The Rabbit\'s website on a laptop: the walk-in film' },
-  { src: 'a/site/site-v2-desk2.webp', alt: 'The Rabbit\'s website on a laptop: another section' },
-];
+// Said in the FAQ and again in the checkout, so both read this one line.
+export const GIVEAWAY_LINE = 'Only if you want one. You pick the prize (like one box off the wall), the date and the rules. We write the post and the official rules. No tagging or sharing to enter.';
 
 export const FAQ = [
   { q: 'Do you promise more customers?', a: 'No one honest can. We promise the work, fresh ads, and real numbers every week. If it isn\'t working by day 30, we change it or you stop.' },
-  { q: 'How much ad money do I need?', a: 'About $10 to $20 a day is enough to learn what works around Morton. You set it and can lower it any day.' },
+  { q: 'How much ad money do I need?', a: `About $${PLANS.starter.fitDay} to $${PLANS.growth.fitDay} a day is enough to learn what works around Morton. You set it and can lower it any day.` },
   { q: 'I boosted a post once and nothing happened.', a: 'A boost shows one post to whoever. This picks who sees it, tests several ads, keeps the winners and gives people a reason to comment and come in.' },
   { q: 'Who owns the Facebook Page, ad account and website?', a: 'You do. We\'re added as a partner and you can remove us any time. The website address is in your name.' },
-  { q: 'What about the giveaway?', a: 'Only if you want one. You pick the prize (like one box off the wall), the date and the rules. We write the post and the official rules. No tagging or sharing to enter.' },
+  { q: 'What about the giveaway?', a: GIVEAWAY_LINE },
   { q: 'How fast does this start?', a: 'First ads ready within 3 working days of getting partner access. Meta reviews new ads, usually within a day.' },
 ];
 
-// Real shop photos for the 3D gallery (the owner's Google listing photos).
-export const PHOTOS = ['counter', 'table', 'binders', 'boxes', 'pegboard', 'supplies', 'register'].map((n) => `a/p/${n}-600.webp`);
-
-// The same photos as labeled cards for the 3D layer.
+// The owner's Google listing photos as labeled cards for the 3D layer.
 export const CARDS = [
   { n: 'counter', label: 'The Counter' }, { n: 'table', label: 'The Table' }, { n: 'binders', label: 'The Binders' },
   { n: 'boxes', label: 'Wall of Wax' }, { n: 'pegboard', label: 'The Pegboard' }, { n: 'supplies', label: 'Supplies' },
@@ -62,7 +58,7 @@ export const CARDS = [
 export const FLIPS = [
   { today: 'Google shows "Add website" on your listing.', with: 'Your Google listing links to your own website, so searches land on your page.' },
   { today: 'No ads running on Facebook or Instagram.', with: 'New ads every month, shown to people within about 25 miles of Morton who like sports cards, Pokémon and local teams.' },
-  { today: 'New faces mostly from walk-by and word of mouth.', with: 'Every ad asks collectors a question they can\'t help answering, so people nearby comment and come in.' },
+  { today: 'New faces mostly from walk-by and word of mouth.', with: 'Ads that give people nearby a reason to comment or come in: a quick vote, a giveaway, a Bears argument.' },
   { today: 'No easy way to see what brings people in.', with: 'A short text every week: spent, clicks, messages, best ad.' },
 ];
 

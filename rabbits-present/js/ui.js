@@ -8,7 +8,8 @@ export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-const visible = (el) => el.getClientRects().length > 0;
+// visibility:hidden keeps an element's boxes but makes it unfocusable, so it counts as not shown.
+const visible = (el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
 const swapIcon = (btn, id) => btn.querySelector('use')?.setAttribute('href', id);
 
 /* ---------- Formats ---------- */
@@ -123,7 +124,7 @@ export function createLayers({ scrim, inertEls = [], onChange, onClose } = {}) {
       scrim.classList.add('is-on');
     } else {
       scrim.classList.remove('is-on');
-      scrimT = setTimeout(() => { if (!stack.length) scrim.hidden = true; }, 350);
+      scrimT = setTimeout(() => { if (!stack.length) { scrim.hidden = true; scrim.classList.remove('is-deep'); } }, 350);
     }
     onChange?.(top());
   }
@@ -198,8 +199,16 @@ export function createLayers({ scrim, inertEls = [], onChange, onClose } = {}) {
     const f = focusables(t);
     e.preventDefault();
     if (!f.length) return true;
-    const i = f.indexOf(document.activeElement);
-    const n = i < 0 ? (e.shiftKey ? f.length - 1 : 0) : (i + (e.shiftKey ? -1 : 1) + f.length) % f.length;
+    const a = document.activeElement;
+    const i = f.indexOf(a);
+    let n;
+    if (i >= 0) n = (i + (e.shiftKey ? -1 : 1) + f.length) % f.length;
+    else if (a && t.contains(a)) {
+      // Focus is on something outside the tab order, such as a step heading: Tab moves to its neighbour.
+      const after = f.findIndex((x) => a.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING);
+      n = e.shiftKey ? (after < 0 ? f.length : after) - 1 : Math.max(after, 0);
+      if (n < 0) n = f.length - 1;
+    } else n = e.shiftKey ? f.length - 1 : 0;
     f[n].focus();
     return true;
   }
@@ -374,7 +383,8 @@ export function createFlow(root, { onChange, onOpen } = {}) {
     if (performance.now() - dragged < 350 && e.detail !== 0) return;
     const i = items.indexOf(b);
     if (i < 0) return;
-    if (Math.abs(i - pos) < 0.5) onOpen?.(i);
+    // A key press on the item already chosen opens it even while the cards are still sliding.
+    if ((i === cur && e.detail === 0) || Math.abs(i - pos) < 0.5) onOpen?.(i);
     else go(i);
   });
 
@@ -434,7 +444,7 @@ export function createFlow(root, { onChange, onOpen } = {}) {
     go(cur);
   }
 
-  return { set, go, step, measure, enter, index: () => cur, count: () => items.length };
+  return { set, go, step, measure, enter, focus: () => items[cur]?.focus({ preventScroll: true }), index: () => cur, count: () => items.length };
 }
 
 /* ---------- Video player (sound starts off) ---------- */
@@ -475,6 +485,10 @@ export function createPlayer(root) {
     const l = on ? 'Pause' : 'Play';
     pp.setAttribute('aria-label', l);
     big.setAttribute('aria-label', l);
+    // The big button hides while the video plays. It leaves the Tab order at once, not when its .3s fade ends,
+    // and focus on it moves to the Pause control.
+    big.tabIndex = on ? -1 : 0;
+    if (on && document.activeElement === big) pp.focus({ preventScroll: true });
     cancelAnimationFrame(raf);
     raf = 0;
     if (on) raf = requestAnimationFrame(loop);
@@ -508,10 +522,20 @@ export function createPlayer(root) {
   v.addEventListener('volumechange', soundUI);
 
   const hasSrc = () => !!v.getAttribute('src');
+  // play() and pause() change v.paused at once, but their events arrive a moment later. The controls
+  // follow the press itself, so a quick Tab cannot reach the big button as a video starts.
+  // A refused or interrupted play is caught, and the controls are drawn again from the video's own state.
+  function start() {
+    v.play().catch(state);
+    state();
+  }
   function toggle() {
     if (!hasSrc()) return;
-    if (v.paused || v.ended) v.play().catch(() => {});
-    else v.pause();
+    if (v.paused || v.ended) start();
+    else {
+      v.pause();
+      state();
+    }
   }
   function mute() {
     if (v.muted || v.volume === 0) {
@@ -522,7 +546,7 @@ export function createPlayer(root) {
   function replay() {
     if (!hasSrc()) return;
     v.currentTime = 0;
-    v.play().catch(() => {});
+    start();
   }
   function setFull(on) {
     root.classList.toggle('is-full', on);
@@ -545,7 +569,7 @@ export function createPlayer(root) {
     seek.value = '0';
     fill(seek);
     tick();
-    v.play().catch(() => {});
+    start();
   }
   function stop() {
     v.pause();

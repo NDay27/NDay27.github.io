@@ -2,7 +2,7 @@
 // Every price and total comes from store.js through view() and quote(); this file
 // never adds money up itself.
 import { PLANS, WEBSITE, BUDGET, BENCH, SALE, get, set, reset as resetPicks, subscribe, view, defaults, quote, estimate } from './store.js';
-import { ADS, VIDEOS, FILM, FAQ, CARDS, FLIPS, STEPS, YOU_DO, WE_DO, VISUALS_LINE, META_RULES, NEXT_STEPS, SITE_FACTS } from './content.js';
+import { ADS, VIDEOS, FILM, FAQ, CARDS, FLIPS, STEPS, YOU_DO, WE_DO, VISUALS_LINE, META_RULES, NEXT_STEPS, SITE_FACTS, GIVEAWAY_LINE } from './content.js';
 import { reduced, $, $$, FMT, COUNTS, setBound, fill, ripple, toast, createLayers, confetti, createFlow, createPlayer, createFilm } from './ui.js';
 
 const ORDER = ['open', 'hello', 'today', 'how', 'ads', 'site', 'budget', 'plan', 'proposal'];
@@ -13,10 +13,12 @@ const POP = '.flips > .flip, .steps > .step, .presets > .preset, .plans .pn';
 const COUNT_IN = { proposal: 'always', budget: 'first', plan: 'first' };
 const DEEP = new Set(['sh-ad', 'sh-video', 'sh-checkout']);
 const NAV_GAP = 320; // ms: a double tap on Continue moves one scene, not two
+const CO_GAP = 600; // ms: a double tap in the recap counts once, so it can't skip a step or close it
+const WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 let EASE = 'expo.out'; let scene = 'open'; let tab = 'feed'; let lbAt = 0; let presenting = false;
 let wake = null; let wakeAsk = false; let layers; let flow; let player; let film; let world = null;
 let tl = null; let deep = false; let swipeAt = 0; let receiptKey = ''; let flipTimers = [];
-let coAt = 1; let navAt = 0; let bumpT = 0; let liveT = 0; let rzT = 0;
+let coAt = 1; let coT = 0; let resetTo = null; let navAt = 0; let bumpT = 0; let liveT = 0; let rzT = 0;
 const visited = new Set(); const bgTimers = new Map();
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
@@ -38,6 +40,12 @@ function setupGsap() {
 
 function renderAll() {
   const R = (k, html) => { const el = $(`[data-render="${k}"]`); if (el) el.innerHTML = html; };
+  // Counts and the stepper amount come from content.js and store.js, so the markup can't drift from them.
+  const tabN = { feed: ADS.length, story: ADS.length, video: VIDEOS.length };
+  $$('[data-tab]').forEach((b) => { const n = $('.seg-n', b); if (n) n.textContent = String(tabN[b.dataset.tab] ?? ''); });
+  $$('[data-act="dayStep"]').forEach((b) => b.setAttribute('aria-label', `${FMT.money(BUDGET.step)} a day ${+b.dataset.arg < 0 ? 'less' : 'more'}`));
+  const flipOf = $('.flip-of');
+  if (flipOf) flipOf.textContent = String(FLIPS.length);
   R('agenda', ORDER.slice(2).map((n) => `<button type="button" class="chip" data-act="go" data-arg="${n}"><small>${ORDER.indexOf(n)}</small>${esc(NAMES[n])}</button>`).join(''));
   R('flips', FLIPS.map((f, i) => {
     const n = String(i + 1).padStart(2, '0');
@@ -70,7 +78,8 @@ function texts() {
     bench: `Based on ${BENCH.source} (${cents(BENCH.cpcLow)} to ${cents(BENCH.cpcHigh)} a click, ${pct(BENCH.ctrLow)} to ${pct(BENCH.ctrHigh)} click rate), assuming ${per100(BENCH.inLow)} to ${per100(BENCH.inHigh)} of every 100 people who tap come in.`,
     visuals: VISUALS_LINE,
     rules: META_RULES,
-    defaults: view(defaults()).pill,
+    defaults: `${view(defaults()).pill}, a ${FMT.money(defaults().sale)} example sale and no giveaway for now`,
+    giveaway: GIVEAWAY_LINE,
   };
   $$('[data-text]').forEach((el) => { el.textContent = T[el.dataset.text] ?? ''; });
 }
@@ -100,6 +109,7 @@ function paint(animate) {
   if (r) {
     r.min = String(BUDGET.min);
     r.max = String(BUDGET.max);
+    r.step = String(BUDGET.step);
     if (+r.value !== v.s.day) r.value = String(v.s.day);
     r.setAttribute('aria-valuetext', FMT.day(v.s.day));
     fill(r);
@@ -210,7 +220,9 @@ function go(name, { force = false, instant = false } = {}) {
   const done = () => {
     after(name);
     const a = document.activeElement;
-    if (scene === name && (focusIn || !a || a === document.body || !shown(a))) {
+    // On the title scene the bars are hidden, so focus left on one of them moves to the scene.
+    const lost = !a || a === document.body || !shown(a) || (name === 'open' && !!a.closest('.hud-top,.hud-bot'));
+    if (scene === name && (focusIn || lost)) {
       to.tabIndex = -1;
       to.focus({ preventScroll: true });
     }
@@ -404,7 +416,7 @@ function flipCount() {
   const all = $$('.flip');
   const n = all.filter((b) => b.classList.contains('is-on')).length;
   $('.flip-n').textContent = String(n);
-  $('.flip-all-l').textContent = n === all.length ? 'Flip them back' : 'Flip all four';
+  $('.flip-all-l').textContent = n === all.length ? 'Flip them back' : `Flip all ${WORD[all.length] ?? all.length}`;
 }
 function flipAll() {
   flipTimers.forEach(clearTimeout);
@@ -486,6 +498,7 @@ function adStep(d) {
 }
 
 function coStep(n) {
+  coT = performance.now();
   coAt = n === 'done' ? 4 : n;
   const co = $('#sh-checkout');
   $$('.co-step', co).forEach((s) => { s.hidden = s.dataset.co !== String(n); });
@@ -523,20 +536,28 @@ const ACT = {
   fs: () => toggleFs(),
   askExit: () => layers.open($('#sh-exit')),
   leave: () => leaveDeck(),
-  askReset: () => layers.open($('#sh-reset')),
-  reset: () => { layers.close(); resetPicks(); toast(`Back to ${view(defaults()).pill}.`); },
+  askReset: () => { resetTo = null; layers.open($('#sh-reset')); },
+  reset: () => {
+    const to = resetTo;
+    resetTo = null;
+    if (to) layers.closeAll(); else layers.close();
+    resetPicks();
+    toast(`Back to ${view(defaults()).pill}.`);
+    if (to) go(to);
+  },
   flipAll: () => flipAll(),
   flowStep: (a) => flow.step(+a),
   adStep: (a) => adStep(+a),
   lap: (a) => lap(a),
   filmPlay: () => film.toggle(),
-  dayStep: (a) => set({ day: get().day + +a }, 'step'),
+  dayStep: (a) => set({ day: get().day + +a * BUDGET.step }, 'step'),
   saleStep: (a) => set({ sale: get().sale + +a * SALE.step }, 'sale'),
   checkout: () => { coStep(1); layers.open($('#sh-checkout')); },
   coBack: () => (coAt === 1 ? layers.close() : coStep(coAt - 1)),
   coNext: () => coStep(coAt === 3 ? 'done' : coAt + 1),
   coEdit: (a) => { layers.closeAll(); go(a); },
-  startOver: () => { layers.closeAll(); resetPicks(); go('budget'); },
+  // Asks first, over the recap, so one stray tap can't wipe the owner's picks.
+  startOver: () => { resetTo = 'budget'; layers.open($('#sh-reset')); },
   vPlay: () => player.toggle(),
   vMute: () => player.mute(),
   vReplay: () => player.replay(),
@@ -547,6 +568,7 @@ const ACT = {
 function onClick(e) {
   const t = e.target;
   if (!t.closest) return;
+  if (performance.now() - coT < CO_GAP && t.closest('#sh-checkout')) return;
   const act = t.closest('[data-act]');
   if (act) { if (!act.disabled) ACT[act.dataset.act]?.(act.dataset.arg); return; }
   const preset = t.closest('.preset');
@@ -564,7 +586,7 @@ function onClick(e) {
   if (fl) { flipTimers.forEach(clearTimeout); flipTimers = []; flipOne(fl); flipCount(); return; }
   const tb = t.closest('[data-tab]');
   if (tb) { setTab(tb.dataset.tab); return; }
-  if (t.id === 'scrim' || t.id === 'sh-video' || t.id === 'sh-checkout') { layers.close(); return; }
+  if (t.id === 'scrim' || t.id === 'sh-video') { layers.close(); return; }
   if ((t.id === 'sh-ad' || t.classList.contains('lb-fig')) && performance.now() - swipeAt > 300) { layers.close(); return; }
   if (t.closest('.pl-video')) player.toggle();
 }
@@ -600,7 +622,12 @@ function onKey(e) {
   }
   if (t.closest?.('input,textarea,select')) return;
   if (k === 'f' || k === 'F') { toggleFs(); return; }
-  if (t.closest?.('.flow') && (k === 'ArrowLeft' || k === 'ArrowRight')) { e.preventDefault(); flow.step(k === 'ArrowLeft' ? -1 : 1); return; }
+  if (t.closest?.('.flow') && (k === 'ArrowLeft' || k === 'ArrowRight')) {
+    e.preventDefault();
+    flow.step(k === 'ArrowLeft' ? -1 : 1);
+    if (t.classList.contains('fi')) flow.focus();
+    return;
+  }
   if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); nav(1); return; }
   if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); nav(-1); return; }
   if ((k === ' ' || k === 'Enter') && !t.closest?.('button,a,input,[role]')) { e.preventDefault(); nav(1); return; }

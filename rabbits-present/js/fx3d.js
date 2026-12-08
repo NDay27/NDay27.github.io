@@ -326,7 +326,7 @@ export function createWorld(canvas, { cards: CARDS = [], reduced = false, onLost
     fitFont(x, d.first, 400, 120, 'Anton', 250);
     x.fillText(d.first, 845, 270);
     x.font = '600 26px Inter';
-    x.fillText('all in', 845, 340);
+    x.fillText('incl. ad money', 845, 340);
     labelTex.needsUpdate = true;
     lastLabel = { ...d };
     pendingLabel = null;
@@ -409,7 +409,7 @@ export function createWorld(canvas, { cards: CARDS = [], reduced = false, onLost
   addEventListener('pointermove', (e) => {
     ptrT.x = (e.clientX / W) * 2 - 1;
     ptrT.y = (e.clientY / H) * 2 - 1;
-    if (!reduced) start();
+    if (!reduced && !paused) start();
   }, { passive: true });
 
   const tg = { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 1 };

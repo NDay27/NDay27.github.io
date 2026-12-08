@@ -90,8 +90,8 @@
       </header>
       <div class="flips" data-render="flips" data-nodrag></div>
       <div class="row-ctl" data-rv>
-        <button type="button" class="btn btn-ghost" data-act="flipAll"><span class="flip-all-l">Flip all four</span></button>
-        <p class="count" aria-live="polite"><b class="flip-n">0</b> of 4 flipped</p>
+        <button type="button" class="btn btn-ghost" data-act="flipAll"><span class="flip-all-l"></span></button>
+        <p class="count" aria-live="polite"><b class="flip-n">0</b> of <span class="flip-of"></span> flipped</p>
       </div>
     </section>
 
@@ -116,12 +116,12 @@
       <header class="sh sh-row">
         <div>
           <h2 class="h2" data-split>Made to stop the scroll.</h2>
-          <p class="sub" data-rv>Every ad starts with a question collectors can't help answering. Real photos of your shop.</p>
+          <p class="sub" data-rv>Each one gives people nearby a reason to comment or come in. Real photos of your shop.</p>
         </div>
         <div class="seg" role="tablist" aria-label="Ad type" data-nodrag data-rv>
-          <button type="button" role="tab" data-tab="feed" aria-selected="true">Feed <span class="seg-n">8</span></button>
-          <button type="button" role="tab" data-tab="story" aria-selected="false">Stories <span class="seg-n">8</span></button>
-          <button type="button" role="tab" data-tab="video" aria-selected="false">Videos <span class="seg-n">2</span></button>
+          <button type="button" role="tab" data-tab="feed" aria-selected="true">Feed <span class="seg-n"></span></button>
+          <button type="button" role="tab" data-tab="story" aria-selected="false">Stories <span class="seg-n"></span></button>
+          <button type="button" role="tab" data-tab="video" aria-selected="false">Videos <span class="seg-n"></span></button>
         </div>
       </header>
       <div class="flow" data-nodrag aria-roledescription="carousel" aria-label="Sample ads">
@@ -184,9 +184,9 @@
       <div class="presets" role="radiogroup" aria-label="Daily ad budget" data-render="presets" data-nodrag></div>
       <div class="tune" data-nodrag data-rv>
         <span class="tune-l">Fine-tune</span>
-        <button type="button" class="btn-round" data-act="dayStep" data-arg="-1" aria-label="One dollar a day less"><svg class="i"><use href="#i-minus"/></svg></button>
-        <input type="range" class="range" data-model="day" step="1" aria-label="Daily ad money, in dollars">
-        <button type="button" class="btn-round" data-act="dayStep" data-arg="1" aria-label="One dollar a day more"><svg class="i"><use href="#i-plus"/></svg></button>
+        <button type="button" class="btn-round" data-act="dayStep" data-arg="-1"><svg class="i"><use href="#i-minus"/></svg></button>
+        <input type="range" class="range" data-model="day" aria-label="Daily ad money, in dollars">
+        <button type="button" class="btn-round" data-act="dayStep" data-arg="1"><svg class="i"><use href="#i-plus"/></svg></button>
         <output class="tune-v"><b data-bind="s.day|day"></b><span data-bind="budgetName"></span></output>
       </div>
       <ol class="funnel" data-rv>
@@ -352,7 +352,7 @@
             <p class="give-q">Want to run a giveaway?</p>
             <button type="button" class="chip chip-lg" data-pick="giveaway:yes" role="radio">Yes, I'll pick a prize</button>
             <button type="button" class="chip chip-lg" data-pick="giveaway:later" role="radio">Not now</button>
-            <p class="fine">Only if you want one. You pick the prize (like one box off the wall), the date and the rules. No tagging or sharing to enter.</p>
+            <p class="fine" data-text="giveaway"></p>
           </div>
         </section>
         <section class="co-step" data-co="3" hidden>

@@ -1,20 +1,23 @@
 // The one source of truth for every price, budget and estimate on the page.
 // Nothing else in the presentation may hold a dollar amount: markup reads these
-// values through data-bind, and the scenes write only through set().
+// values through data-bind, and the scenes write only through set(). The one exception
+// is the shop's own ad copy (the "$20" ad in content.js): it is also printed in the ad
+// pictures and the walk-in reel, so it can't come from here.
 
 export const PRICES = Object.freeze({ starter: 299, growth: 499, website: 800 });
 
+// The fit line is written from fitDay, so the badge and the sentence can't disagree.
+const plan = (p) => Object.freeze({ ...p, fit: `Good with about $${p.fitDay} a day of ad money.`, features: Object.freeze(p.features) });
+
 export const PLANS = Object.freeze({
-  starter: Object.freeze({
+  starter: plan({
     id: 'starter', name: 'Ads Starter', monthly: PRICES.starter, fitDay: 10,
-    fit: 'Good with about $10 a day of ad money.',
-    features: Object.freeze(['Up to 4 new ads a month', 'One campaign, set up and tuned', 'Weekly text with the numbers']),
+    features: ['Up to 4 new ads a month', 'One campaign, set up and tuned', 'Weekly text with the numbers'],
   }),
-  growth: Object.freeze({
+  growth: plan({
     id: 'growth', name: 'Ads Growth', monthly: PRICES.growth, fitDay: 20,
-    fit: 'Good with about $20 a day of ad money.',
-    features: Object.freeze(['Up to 8 new ads a month, video included', 'Giveaway and comment-game posts run for you',
-      'We answer comments and messages', 'Weekly text plus a monthly check-in']),
+    features: ['Up to 8 new ads a month, video included', 'Giveaway and comment-game posts run for you',
+      'We answer comments and messages', 'Weekly text plus a monthly check-in'],
   }),
 });
 
@@ -27,7 +30,7 @@ export const WEBSITE = Object.freeze({
 // $10 is the default Nolan asked for. Each preset says what it means, and every
 // sentence is true of the linear estimate below (reach scales with money).
 export const BUDGET = Object.freeze({
-  min: 5, max: 50, daysPerMonth: 30, fallback: 10,
+  min: 5, max: 50, step: 1, daysPerMonth: 30, fallback: 10,
   presets: Object.freeze([
     Object.freeze({ day: 10, name: 'Steady start', line: 'Enough to learn what works around Morton.' }),
     Object.freeze({ day: 15, name: 'Stronger push', line: 'Half again the reach of $10 a day.' }),
@@ -49,17 +52,20 @@ export const DOMAIN = Object.freeze({ low: 12, high: 25 });
 const DEFAULTS = Object.freeze({ day: 10, plan: 'growth', website: true, sale: 30, giveaway: 'later' });
 const KEY = 'rabbits-present:v1';
 
+// A missing or blank value falls back to the default instead of becoming 0 and clamping to the minimum.
 const clampInt = (n, lo, hi, fb) => {
+  if (n === null || n === undefined || n === '' || typeof n === 'boolean') return fb;
   const v = Math.round(Number(n));
   return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : fb;
 };
+const toStep = (n, step) => Math.round(n / step) * step;
 
 function clean(s) {
   return {
     day: clampInt(s.day, BUDGET.min, BUDGET.max, BUDGET.fallback),
     plan: Object.hasOwn(PLANS, s.plan) ? s.plan : DEFAULTS.plan,
     website: typeof s.website === 'boolean' ? s.website : DEFAULTS.website,
-    sale: clampInt(s.sale, SALE.min, SALE.max, SALE.fallback),
+    sale: toStep(clampInt(s.sale, SALE.min, SALE.max, SALE.fallback), SALE.step),
     giveaway: s.giveaway === 'yes' ? 'yes' : 'later',
   };
 }
@@ -141,7 +147,8 @@ export function view(s = state) {
     s, q: quote(s), e: estimate(s.day, s.sale), plans: PLANS, web: WEBSITE, domain: DOMAIN,
     budgetName: preset ? preset.name : 'Your own amount',
     planLine,
-    pill: `${planLine}, $${s.day} a day`,
+    // Non-breaking spaces keep "$10 a day" together when the price pill wraps.
+    pill: `${planLine}, $${s.day}\u00a0a\u00a0day`,
     giveawayYes: s.giveaway === 'yes',
   };
 }
