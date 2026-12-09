@@ -11,11 +11,16 @@ import { APPROVED, DRAFT } from '../../assets/prices/ads-prices.js';
 const { starter, growth } = APPROVED.managed;
 export const PRICES = Object.freeze({ starter: starter.monthly, growth: growth.monthly, website: 800 });
 
-// Photo ads a month on Ads Starter, past the 8 to 10 it starts with. At `min` the price is the
-// approved one; each extra ad adds less than the one before. Growth has no ad count, so the
-// slider never touches it.
-export const AD_COUNT = Object.freeze({ ...DRAFT.starterPhotos, minLabel: starter.photoAds, plan: 'starter' });
-const adsExtra = (ads) => curvePrice(AD_COUNT.extra, ads);
+// Ads a month on each plan, past what it starts with. At `min` the price is the approved one.
+// Starter is photo ads only. Growth starts at 12 photo ads and 3 videos; its extra ads are photo ads.
+// `key` is where the owner's pick for that plan is saved.
+export const AD_COUNT = Object.freeze({
+  starter: Object.freeze({ ...DRAFT.starterPhotos, key: 'ads', minLabel: starter.photoAds, unit: 'photo ads a month', short: 'Starter',
+    line: (n) => `${n} new photo ads a month`, tag: (n) => `${n} photo ads` }),
+  growth: Object.freeze({ ...DRAFT.growthAds, key: 'gads', minLabel: String(growth.ads), unit: 'ads a month', short: 'Growth',
+    line: (n) => `${n - growth.videos} photo ads and ${growth.videos} video ads a month`, tag: (n) => `${n} ads` }),
+});
+const adsOf = (s, id) => s[AD_COUNT[id].key];
 
 // The fit line is written from fitDay, so the badge and the sentence can't disagree.
 const plan = (p) => Object.freeze({ ...p, fit: `Good with about $${p.fitDay} a day of ad money.`, features: Object.freeze(p.features) });
@@ -27,7 +32,7 @@ export const PLANS = Object.freeze({
   }),
   growth: plan({
     id: 'growth', name: 'Ads Growth', monthly: PRICES.growth, fitDay: 20,
-    features: ['New photo and video ads every month', 'Giveaway and comment-game posts run for you',
+    features: [AD_COUNT.growth.line(growth.ads), 'Giveaway and comment-game posts run for you',
       'We answer comments and messages', 'Weekly text plus a monthly check-in'],
   }),
 });
@@ -60,7 +65,7 @@ export const SALE = Object.freeze({ fallback: 30, min: 5, max: 200, step: 5 });
 // Yearly domain cost range, paid by the owner to the domain company. Shown, never added to totals.
 export const DOMAIN = Object.freeze({ low: 12, high: 25 });
 
-const DEFAULTS = Object.freeze({ day: 10, plan: 'growth', website: true, sale: 30, giveaway: 'later', ads: AD_COUNT.min });
+const DEFAULTS = Object.freeze({ day: 10, plan: 'growth', website: true, sale: 30, giveaway: 'later', ads: AD_COUNT.starter.min, gads: AD_COUNT.growth.min });
 const KEY = 'rabbits-present:v1';
 
 // A missing or blank value falls back to the default instead of becoming 0 and clamping to the minimum.
@@ -78,7 +83,8 @@ function clean(s) {
     website: typeof s.website === 'boolean' ? s.website : DEFAULTS.website,
     sale: toStep(clampInt(s.sale, SALE.min, SALE.max, SALE.fallback), SALE.step),
     giveaway: s.giveaway === 'yes' ? 'yes' : 'later',
-    ads: clampInt(s.ads, AD_COUNT.min, AD_COUNT.max, AD_COUNT.min),
+    ads: clampInt(s.ads, AD_COUNT.starter.min, AD_COUNT.starter.max, AD_COUNT.starter.min),
+    gads: clampInt(s.gads, AD_COUNT.growth.min, AD_COUNT.growth.max, AD_COUNT.growth.min),
   };
 }
 
@@ -131,27 +137,28 @@ export function estimate(day, sale = SALE.fallback) {
   });
 }
 
-// A plan as it is sold at this many photo ads a month. Only Ads Starter has an ad count; at
-// AD_COUNT.min it is the plan exactly as approved.
-export function planAt(id, ads = AD_COUNT.min) {
+// A plan as it is sold at this many ads a month. At the plan's `min` it is the plan exactly as approved.
+export function planAt(id, ads = AD_COUNT[id].min) {
   const base = PLANS[id];
-  if (id !== AD_COUNT.plan || ads <= AD_COUNT.min) return base;
-  return Object.freeze({ ...base, monthly: base.monthly + adsExtra(ads), features: Object.freeze([`${ads} new photo ads a month`, ...base.features.slice(1)]) });
+  const c = AD_COUNT[id];
+  if (ads <= c.min) return base;
+  return Object.freeze({ ...base, monthly: base.monthly + curvePrice(c.extra, ads), features: Object.freeze([c.line(ads), ...base.features.slice(1)]) });
 }
 
 // Every total on the page is a sum of these lines, so nothing is counted twice:
 // a line is either paid to Nolan Day Studio or to Meta, and either once or monthly.
 export function quote(s = state) {
-  const plan = planAt(s.plan, s.ads);
+  const n = adsOf(s, s.plan);
+  const plan = planAt(s.plan, n);
   const adMonthly = s.day * BUDGET.daysPerMonth;
   const lines = [
-    { id: 'plan', payee: 'studio', label: s.plan === AD_COUNT.plan && s.ads > AD_COUNT.min ? `${plan.name}, ${s.ads} photo ads` : plan.name, when: 'monthly', first: plan.monthly, after: plan.monthly },
+    { id: 'plan', payee: 'studio', label: n > AD_COUNT[s.plan].min ? `${plan.name}, ${AD_COUNT[s.plan].tag(n)}` : plan.name, when: 'monthly', first: plan.monthly, after: plan.monthly },
     ...(s.website ? [{ id: 'site', payee: 'studio', label: 'Website', when: 'once', first: WEBSITE.price, after: 0 }] : []),
     { id: 'ads', payee: 'meta', label: `Ad money, $${s.day} a day`, when: 'monthly', first: adMonthly, after: adMonthly },
   ];
   const sum = (key, payee) => lines.filter((l) => !payee || l.payee === payee).reduce((t, l) => t + l[key], 0);
   return Object.freeze({
-    plan, day: s.day, website: s.website, ads: s.ads, lines, adMonthly,
+    plan, day: s.day, website: s.website, ads: n, lines, adMonthly,
     oneTime: s.website ? WEBSITE.price : 0,
     studioFirst: sum('first', 'studio'), studioAfter: sum('after', 'studio'),
     metaFirst: sum('first', 'meta'), metaAfter: sum('after', 'meta'),
@@ -165,7 +172,8 @@ export function view(s = state) {
   const planLine = `${PLANS[s.plan].name}${s.website ? ' + website' : ''}`;
   return {
     s, q: quote(s), e: estimate(s.day, s.sale), web: WEBSITE, domain: DOMAIN,
-    plans: Object.fromEntries(Object.keys(PLANS).map((id) => [id, planAt(id, s.ads)])),
+    plans: Object.fromEntries(Object.keys(PLANS).map((id) => [id, planAt(id, adsOf(s, id))])),
+    adsAsk: `More ads on ${AD_COUNT[s.plan].short}?`,
     budgetName: preset ? preset.name : 'Your own amount',
     planLine,
     // Non-breaking spaces keep "$10 a day" together when the price pill wraps.

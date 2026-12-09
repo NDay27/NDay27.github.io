@@ -10,8 +10,8 @@ export const APPROVED = Object.freeze({
   // We make the ads and run them. The shop pays Meta for the ad money itself.
   managed: Object.freeze({
     starter: Object.freeze({ name: 'Ads Starter', monthly: 299, photoAds: '8 to 10', photoAdsTop: 10 }),
-    // Growth has no ad count on purpose: Nolan has not settled one.
-    growth: Object.freeze({ name: 'Ads Growth', monthly: 499 }),
+    // Nolan, Dec 8 2026: $499 buys 12 photo ads and 3 videos, 15 ads, so $33.27 an ad.
+    growth: Object.freeze({ name: 'Ads Growth', monthly: 499, photoAds: 12, videos: 3, ads: 15, perAd: 33.27 }),
   }),
   // We make the ads and hand over the files.
   packs: Object.freeze({
@@ -33,6 +33,11 @@ export const DRAFT = Object.freeze({
   starterPhotos: Object.freeze({
     min: APPROVED.managed.starter.photoAdsTop, max: 60,
     extra: Object.freeze({ base: 0, baseCount: APPROVED.managed.starter.photoAdsTop, rate: 18.88, power: 0.9, roundTo: 10 }),
+  }),
+  // Extra ads on Ads Growth, past its 15. Each one costs the plan's own price per ad, to the dollar.
+  growthAds: Object.freeze({
+    min: APPROVED.managed.growth.ads, max: 60,
+    extra: Object.freeze({ base: 0, baseCount: APPROVED.managed.growth.ads, rate: APPROVED.managed.growth.perAd, power: 1, roundTo: 1 }),
   }),
   // Photo ads on the Fresh Ads builder.
   freshPhotos: Object.freeze({
