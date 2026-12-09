@@ -12,6 +12,9 @@ export const APPROVED = Object.freeze({
     starter: Object.freeze({ name: 'Ads Starter', monthly: 299, photoAds: '8 to 10', photoAdsTop: 10 }),
     // Nolan, Dec 8 2026: $499 buys 12 photo ads and 3 videos, 15 ads, so $33.27 an ad.
     growth: Object.freeze({ name: 'Ads Growth', monthly: 499, photoAds: 12, videos: 3, ads: 15, perAd: 33.27 }),
+    // Nolan, Dec 9 2026: the top plan. $750 buys 3 motion videos (3D motion, made with Higgsfield
+    // and MakeUGC) plus photo ads and video ads. How many photo and video ads is in TBD.ultra.
+    ultra: Object.freeze({ name: 'Ultra', monthly: 750, motionVideos: 3 }),
   }),
   // We make the ads and hand over the files.
   packs: Object.freeze({
@@ -22,28 +25,27 @@ export const APPROVED = Object.freeze({
   }),
 });
 
-// The plans a customer is shown, in order. Ultra joins them only once TBD.ultra is priced.
+// The plans a customer is shown, in order.
 export const RUNGS = Object.freeze([
   Object.freeze({ id: 'sample', name: 'Sample', price: 'Free, once' }),
   Object.freeze({ id: 'starter', name: APPROVED.managed.starter.name, monthly: APPROVED.managed.starter.monthly }),
   Object.freeze({ id: 'growth', name: APPROVED.managed.growth.name, monthly: APPROVED.managed.growth.monthly }),
+  Object.freeze({ id: 'ultra', name: APPROVED.managed.ultra.name, monthly: APPROVED.managed.ultra.monthly }),
   Object.freeze({ id: 'custom', name: 'Custom', price: 'Quoted' }),
 ]);
 
-// NOT SET. Ultra is the top plan above Ads Growth, built on motion video ads (3D motion and
-// video ads made with Higgsfield and MakeUGC). Nolan decides the price and the ad count.
-// Every null below is a placeholder: while any of them is null, no page may show Ultra to a
-// customer. Fill them in only with numbers Nolan has given.
+// NOT SET. Nolan decides these. Every null is a placeholder, never a number to show a customer.
+// While any of them is null, pages show Ultra's price and its 3 motion videos only: no photo
+// or video ad count and no slider. Fill them in only with numbers Nolan has given.
 export const TBD = Object.freeze({
   ultra: Object.freeze({
-    name: 'Ultra',
-    monthly: null,     // TBD: dollars a month at the starting ad count
-    ads: null,         // TBD: motion video ads a month the plan starts with
-    perExtraAd: null,  // TBD: dollars for each ad past the start
+    photoAds: null,    // TBD: photo ads a month in Ultra
+    videoAds: null,    // TBD: regular video ads a month in Ultra
+    perExtraAd: null,  // TBD: dollars for each ad past the start, for the slider
     maxAds: null,      // TBD: where the slider stops and the custom quote starts
   }),
 });
-export const ultraIsPriced = () => Object.values(TBD.ultra).every((v) => v !== null);
+export const ultraCountsSet = () => Object.values(TBD.ultra).every((v) => v !== null);
 
 // Curve shape is explained in ../adslider/curve.js.
 export const DRAFT = Object.freeze({
