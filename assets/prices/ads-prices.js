@@ -20,12 +20,30 @@ export const APPROVED = Object.freeze({
     video: Object.freeze({ name: 'Video Ad Pack', price: 397, days: 4 }),
     kit: Object.freeze({ name: 'Campaign Kit', price: 697, days: 5 }),
   }),
-  fresh: Object.freeze({ name: 'Fresh Ads', monthly: 397, photoAds: 8, edits: 2 }),
-  freshVideo: Object.freeze({ name: 'Fresh Ads + Video', monthly: 597, videos: 2 }),
 });
 
-const fresh = APPROVED.fresh;
-const videoStep = (APPROVED.freshVideo.monthly - fresh.monthly) / APPROVED.freshVideo.videos;
+// The plans a customer is shown, in order. Ultra joins them only once TBD.ultra is priced.
+export const RUNGS = Object.freeze([
+  Object.freeze({ id: 'sample', name: 'Sample', price: 'Free, once' }),
+  Object.freeze({ id: 'starter', name: APPROVED.managed.starter.name, monthly: APPROVED.managed.starter.monthly }),
+  Object.freeze({ id: 'growth', name: APPROVED.managed.growth.name, monthly: APPROVED.managed.growth.monthly }),
+  Object.freeze({ id: 'custom', name: 'Custom', price: 'Quoted' }),
+]);
+
+// NOT SET. Ultra is the top plan above Ads Growth, built on motion video ads (3D motion and
+// video ads made with Higgsfield and MakeUGC). Nolan decides the price and the ad count.
+// Every null below is a placeholder: while any of them is null, no page may show Ultra to a
+// customer. Fill them in only with numbers Nolan has given.
+export const TBD = Object.freeze({
+  ultra: Object.freeze({
+    name: 'Ultra',
+    monthly: null,     // TBD: dollars a month at the starting ad count
+    ads: null,         // TBD: motion video ads a month the plan starts with
+    perExtraAd: null,  // TBD: dollars for each ad past the start
+    maxAds: null,      // TBD: where the slider stops and the custom quote starts
+  }),
+});
+export const ultraIsPriced = () => Object.values(TBD.ultra).every((v) => v !== null);
 
 // Curve shape is explained in ../adslider/curve.js.
 export const DRAFT = Object.freeze({
@@ -38,15 +56,5 @@ export const DRAFT = Object.freeze({
   growthAds: Object.freeze({
     min: APPROVED.managed.growth.ads, max: 60,
     extra: Object.freeze({ base: 0, baseCount: APPROVED.managed.growth.ads, rate: APPROVED.managed.growth.perAd, power: 1, roundTo: 1 }),
-  }),
-  // Photo ads on the Fresh Ads builder.
-  freshPhotos: Object.freeze({
-    min: fresh.photoAds, max: 60,
-    curve: Object.freeze({ base: fresh.monthly, baseCount: fresh.photoAds, rate: 18.88, power: 0.9, roundTo: 10 }),
-  }),
-  // AI video ads on the Fresh Ads builder. Each video uses plan credits, so the cap stays low.
-  freshVideos: Object.freeze({
-    min: 0, max: 4,
-    curve: Object.freeze({ base: videoStep * APPROVED.freshVideo.videos, baseCount: APPROVED.freshVideo.videos, rate: 95, power: 0.92, roundTo: 10 }),
   }),
 });
