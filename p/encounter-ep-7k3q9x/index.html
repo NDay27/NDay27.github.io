@@ -599,14 +599,129 @@ html.rm .grain{animation:none}
 html.rm .glow{display:none}
 html.rm .groups div{opacity:1;transform:none}
 html.rm #tick{transform:none}
+
+/* ===== v7: polish pass ===== */
+.grain{opacity:.045}
+.rise{transition-delay:calc(var(--i,0)*70ms)}
+.par{transform:translate3d(0,var(--py,0px),0);will-change:transform}
+.thru p{text-shadow:0 2px 18px rgba(0,0,0,.95),0 0 80px rgba(0,0,0,.9)}
+
+/* people */
+#people{background:var(--cream);color:var(--ink);padding:clamp(90px,11vw,150px) 0 clamp(80px,10vw,130px)}
+#people .kick{color:var(--mute-ink)}
+.pp-head{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.pp-head h2 em{color:#0E7C6E}
+.pp-lede{color:var(--mute-ink);font-size:18px;max-width:380px;justify-self:end;padding-bottom:10px}
+.pp-grid{display:grid;gap:clamp(14px,1.8vw,26px)}
+.pp-grid.staff{grid-template-columns:repeat(4,1fr)}
+.pp-grid.lead{grid-template-columns:repeat(6,1fr)}
+.pc .ph{overflow:hidden;border-radius:14px;background:var(--paper);aspect-ratio:4/5}
+.pc img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pc:hover img{transform:scale(1.05)}
+.pc figcaption{padding:12px 2px 0;display:grid;gap:5px}
+.pc b{font-family:var(--serif);font-weight:400;font-size:clamp(21px,2vw,28px);line-height:1}
+.pc small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0E7C6E}
+.pp-grid.lead .pc b{font-size:clamp(18px,1.5vw,22px)}
+.pp-grid.lead .pc small{display:none}
+.pp-sub{display:flex;align-items:center;gap:18px;margin:clamp(44px,6vw,76px) 0 clamp(20px,2.4vw,30px);font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mute-ink)}
+.pp-sub i{flex:1;height:1px;background:rgba(20,19,26,.16)}
+
+/* core values */
+#beliefs{background:var(--night);padding:clamp(100px,12vw,170px) 0}
+.bl-g{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(36px,7vw,110px);align-items:center}
+.bl-pics{position:relative;padding:0 14% 12% 0}
+.bl-pics figure{overflow:hidden;border-radius:18px}
+.bl-a{aspect-ratio:4/5;box-shadow:0 50px 90px -40px rgba(0,0,0,.9)}
+.bl-b{position:absolute;right:0;bottom:0;width:44%;aspect-ratio:3/4;border:6px solid var(--night);box-shadow:0 30px 60px -24px rgba(0,0,0,.9)}
+.bl-pics img{width:100%;height:100%;object-fit:cover}
+.bl-txt blockquote{font-size:clamp(42px,5.4vw,84px);line-height:.98;margin:16px 0 clamp(28px,3.4vw,46px)}
+.bl-txt blockquote em{color:var(--e)}
+.bl-list{list-style:none;border-top:1px solid var(--line)}
+.bl-list li{display:grid;grid-template-columns:54px 1fr;align-items:baseline;padding:17px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:clamp(22px,2.1vw,29px);line-height:1.12}
+.bl-list span{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--e)}
+.bl-src{display:block;margin-top:18px;color:var(--mute);font-size:13.5px}
+
+/* youth */
+#students{background:#0D1022;padding:clamp(100px,12vw,170px) 0;overflow:hidden}
+.st-g{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,90px);align-items:center}
+.st-txt{display:grid;gap:16px;justify-items:start}
+.st-badge{width:72px;height:72px;border-radius:50%;object-fit:cover}
+.st-txt h2{font-size:clamp(44px,6vw,92px)}
+.st-txt h2 em .w>span{background:linear-gradient(90deg,#FF7FB5,#FFD86B 50%,#65FFE6);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.st-bar{display:block;width:120px;height:4px;border-radius:4px;background:linear-gradient(90deg,#FF5FA2,#FFD23F,#65FFE6,#7C8CFF)}
+.st-txt>p:not(.kick){color:var(--mute);font-size:18px;max-width:440px}
+.st-mos{display:grid;grid-template-columns:.8fr 1fr;grid-template-rows:auto auto;gap:clamp(10px,1.4vw,18px)}
+.st-mos figure{overflow:hidden;border-radius:18px}
+.st-mos img{width:100%;height:100%;object-fit:cover}
+.st-mos .m1{grid-row:1/3}
+.st-mos .m2{aspect-ratio:4/3}
+.st-mos .m3{aspect-ratio:1/1}
+
+/* refuge */
+#refuge{background:var(--cream);color:var(--ink);padding:clamp(90px,11vw,150px) 0}
+#refuge .kick{color:var(--mute-ink)}
+.rf-g{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(36px,7vw,110px);align-items:center}
+.rf-pic{position:relative;overflow:hidden;border-radius:20px;aspect-ratio:4/5}
+.rf-pic img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover}
+.rf-pic figcaption{position:absolute;left:16px;bottom:16px;padding:7px 13px;border-radius:999px;background:rgba(10,12,22,.72);color:var(--cream);font-size:12.5px;font-weight:600;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.rf-txt h2{font-size:clamp(40px,5vw,78px)}
+.rf-txt h2 em{color:#0E7C6E}
+.rf-lede{color:var(--mute-ink);font-size:18px;max-width:460px;margin:18px 0 26px}
+.rf-times{border-top:1px solid rgba(20,19,26,.16)}
+.rf-times div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:15px 0;border-bottom:1px solid rgba(20,19,26,.16)}
+.rf-times dt{font-family:var(--serif);font-size:clamp(24px,2.3vw,32px);line-height:1}
+.rf-times dd{font-weight:700;font-size:15px;letter-spacing:.02em;white-space:nowrap}
+.rf-ask{margin-top:18px;color:var(--mute-ink);font-size:15px}
+
+/* christmas offering */
+#xmas{background:var(--night);padding:clamp(70px,9vw,120px) 0}
+.xm{display:grid;grid-template-columns:1.25fr 1fr;align-items:stretch;border-radius:26px;overflow:hidden;background:linear-gradient(135deg,#0F2B33,#0B1428 60%);border:1px solid var(--line)}
+.xm-pic{align-self:center}
+.xm-pic img{width:100%;height:auto}
+.xm-txt{padding:clamp(28px,4.4vw,64px);display:grid;gap:16px;align-content:center;justify-items:start}
+.xm-txt h2{font-size:clamp(40px,4.8vw,72px)}
+.xm-txt h2 em{color:var(--e)}
+.xm-txt p:not(.kick){color:var(--mute);font-size:18px;max-width:420px}
+.xm-txt strong{color:var(--cream)}
+.xm-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:8px}
+.xm-left{font-family:var(--serif);font-size:22px}
+.xm-left b{font-weight:400;font-style:italic;color:var(--e)}
+
+/* give */
+#giving{background:var(--night);padding:0 0 60px}
+.gv{position:relative;min-height:min(92vh,820px);display:grid;align-items:end;overflow:hidden}
+.gv-bg{position:absolute;inset:0}
+.gv-bg img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
+.gv-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,22,.82) 0%,rgba(10,12,22,.18) 30%,rgba(10,12,22,.5) 62%,var(--night) 100%)}
+.gv-in{position:relative;width:100%;padding-top:140px;padding-bottom:clamp(40px,6vw,80px)}
+.gv-in h2{font-size:clamp(60px,11vw,170px)}
+.gv-in h2 em{color:var(--e)}
+.gv-in .gp{color:rgba(243,238,228,.86);max-width:520px;margin:18px 0 28px;font-size:18px}
+.gv-in .give-row{display:flex;flex-wrap:wrap;gap:12px}
+#giving .wordmark{margin-top:clamp(50px,7vw,100px)}
+.racks.two .item{transform:none}
+
+@media (max-width:900px){
+  .pp-head{grid-template-columns:1fr;gap:14px}
+  .pp-lede{justify-self:start;padding-bottom:0}
+  .pp-grid.staff,.pp-grid.lead{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 6px;scrollbar-width:none}
+  .pp-grid::-webkit-scrollbar{display:none}
+  .pp-grid .pc{flex:0 0 62%;scroll-snap-align:center;opacity:1;transform:none}
+  .pp-grid.lead .pc{flex-basis:42%}
+  .bl-g,.st-g,.rf-g,.xm{grid-template-columns:1fr}
+  .bl-pics{padding:0 16% 14% 0;max-width:520px}
+  .st-mos{order:2}
+  .rf-pic{aspect-ratio:4/4.4}
+  .gv{min-height:78vh}
+  #giving{padding-bottom:130px}
+}
+html.rm .par{transform:none}
 </style>
 </head>
 <body>
 <div class="bar" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 <p class="pv"><b>Preview</b> by Nolan Day Studio. Not The Encounter's official site.</p>
-<canvas id="fx" aria-hidden="true"></canvas>
-<nav class="rail" id="rail" aria-label="Chapters"></nav>
 
 <header class="top" id="top">
   <a href="#door" aria-label="The Encounter. home"><img class="lg-k" src="img/logo-ink.webp" alt="The Encounter." width="650" height="128"><img class="lg-w" src="img/logo.webp" alt="" width="650" height="128"></a>
@@ -614,8 +729,8 @@ html.rm #tick{transform:none}
     <a href="#first">Visit</a>
     <a href="#watch">Watch</a>
     <a href="#week">This week</a>
-    <a href="#faces">People</a>
-    <a href="#give" class="give">Give</a>
+    <a href="#people">People</a>
+    <a href="#giving" class="give">Give</a>
   </nav>
 </header>
 
@@ -651,18 +766,6 @@ html.rm #tick{transform:none}
 
 
 
-<!-- 1b. YOUR SEAT -->
-<section id="seat" class="pin">
-  <div class="stage">
-    <div class="frame"><img src="img/coffee.webp" alt="People smiling from their seats in the sanctuary before a service" loading="lazy"></div>
-    <p class="seat-k" aria-hidden="true">Then you find a seat.</p>
-    <div class="seat-t">
-      <p class="kick"><b>Where you sit</b></p>
-      <h2 class="serif" style="margin-top:12px">Pull up <em>a chair.</em></h2>
-      <p>Real people, in the real room. This is who you'll be sitting next to.</p>
-    </div>
-  </div>
-</section>
 <!-- 2. FIRST SUNDAY -->
 <section id="first" class="pin light" data-ch="First Sunday">
   <div class="stage">
@@ -723,41 +826,53 @@ html.rm #tick{transform:none}
   </div></section>
 
 <!-- 3. PEOPLE -->
-<div id="tickwrap" class="light"><div id="tick" role="img" aria-label="Services: Saturday 6:06 PM, Sunday 9:06 AM and 10:36 AM, at 800 Springfield Rd"><div class="row" aria-hidden="true"><span>Saturday 6:06 PM</span><i>/</i><span>Sunday 9:06 AM</span><i>/</i><span>Sunday 10:36 AM</span><i>/</i><span>800 Springfield Rd</span><i>/</i><span>Saturday 6:06 PM</span><i>/</i><span>Sunday 9:06 AM</span><i>/</i><span>Sunday 10:36 AM</span><i>/</i><span>800 Springfield Rd</span><i>/</i><span>Saturday 6:06 PM</span><i>/</i><span>Sunday 9:06 AM</span><i>/</i><span>Sunday 10:36 AM</span><i>/</i><span>800 Springfield Rd</span><i>/</i></div></div></div>
-<section id="faces" class="pin" data-ch="People">
-  <div class="stage">
-    <div class="faces-bg"></div>
-    <div class="faces-t"><div><p class="kick"><b>Who you'll meet</b></p><h2 class="serif split" style="margin-top:14px">Real people.<br><em>Meet them.</em></h2><p>Keep scrolling. Every face is someone from The Encounter.</p></div></div>
-      <figure class="face"><img src="img/s-tracey.webp" alt="Tracey Pfeiffer, Lead Pastor" loading="lazy"><b>Tracey Pfeiffer</b><small>Lead Pastor</small></figure>
-      <figure class="face"><img src="img/s-mandy.webp" alt="Mandy Pfeiffer, Director of Worship" loading="lazy"><b>Mandy Pfeiffer</b><small>Director of Worship</small></figure>
-      <figure class="face"><img src="img/s-ben.webp" alt="Ben Pulling, Director of Refuge" loading="lazy"><b>Ben Pulling</b><small>Director of Refuge</small></figure>
-      <figure class="face"><img src="img/s-amber.webp" alt="Amber Chappel, Director, Kids Ministry" loading="lazy"><b>Amber Chappel</b><small>Director, Kids Ministry</small></figure>
-      <figure class="face"><img src="img/s-lexi.webp" alt="Lexi Holcomb, Kids Ministry Assistant" loading="lazy"><b>Lexi Holcomb</b><small>Kids Ministry Assistant</small></figure>
-      <figure class="face"><img src="img/s-megan.webp" alt="Megan Pulling, Administrative Assistant" loading="lazy"><b>Megan Pulling</b><small>Administrative Assistant</small></figure>
-      <figure class="face"><img src="img/s-heather.webp" alt="Heather Kinser, Bookkeeper" loading="lazy"><b>Heather Kinser</b><small>Bookkeeper</small></figure>
-      <figure class="face"><img src="img/s-ann.webp" alt="Ann Woodworth, Treasurer" loading="lazy"><b>Ann Woodworth</b><small>Treasurer</small></figure>
-      <figure class="face"><img src="img/l-john.webp" alt="John Wiesehan, Leadership Team" loading="lazy"><b>John Wiesehan</b><small>Leadership Team</small></figure>
-      <figure class="face"><img src="img/l-paula.webp" alt="Paula Schroeder, Leadership Team" loading="lazy"><b>Paula Schroeder</b><small>Leadership Team</small></figure>
-      <figure class="face"><img src="img/l-jill.webp" alt="Jill Krog, Leadership Team" loading="lazy"><b>Jill Krog</b><small>Leadership Team</small></figure>
-      <figure class="face"><img src="img/l-magen.webp" alt="Magen Luna, Leadership Team" loading="lazy"><b>Magen Luna</b><small>Leadership Team</small></figure>
-      <figure class="face"><img src="img/l-chris.webp" alt="Chris Leonard, Leadership Team" loading="lazy"><b>Chris Leonard</b><small>Leadership Team</small></figure>
-      <figure class="face"><img src="img/l-mike.webp" alt="Mike Lane, Leadership Team" loading="lazy"><b>Mike Lane</b><small>Leadership Team</small></figure>
-    <div class="faces-c" aria-hidden="true"><b id="faceN">01</b> / 14</div>
+<section id="people" data-lite="1" data-ch="People">
+  <div class="wrap">
+    <div class="pp-head">
+      <div><p class="kick">Who you'll meet</p><h2 class="serif split" style="margin-top:14px">Real people. <em>Meet them.</em></h2></div>
+      <p class="pp-lede">The staff and leaders of The Encounter. Say hi on Sunday, they are easy to find.</p>
+    </div>
+    <div class="pp-grid staff">
+      <figure class="pc rise" style="--i:0"><div class="ph"><img src="img/s-tracey.webp" alt="Tracey Pfeiffer, Lead Pastor" loading="lazy"></div><figcaption><b>Tracey Pfeiffer</b><small>Lead Pastor</small></figcaption></figure>
+      <figure class="pc rise" style="--i:1"><div class="ph"><img src="img/s-mandy.webp" alt="Mandy Pfeiffer, Director of Worship" loading="lazy"></div><figcaption><b>Mandy Pfeiffer</b><small>Director of Worship</small></figcaption></figure>
+      <figure class="pc rise" style="--i:2"><div class="ph"><img src="img/s-ben.webp" alt="Ben Pulling, Director of Refuge" loading="lazy"></div><figcaption><b>Ben Pulling</b><small>Director of Refuge</small></figcaption></figure>
+      <figure class="pc rise" style="--i:3"><div class="ph"><img src="img/s-amber.webp" alt="Amber Chappel, Director, Kids Ministry" loading="lazy"></div><figcaption><b>Amber Chappel</b><small>Director, Kids Ministry</small></figcaption></figure>
+      <figure class="pc rise" style="--i:4"><div class="ph"><img src="img/s-lexi.webp" alt="Lexi Holcomb, Kids Ministry Assistant" loading="lazy"></div><figcaption><b>Lexi Holcomb</b><small>Kids Ministry Assistant</small></figcaption></figure>
+      <figure class="pc rise" style="--i:5"><div class="ph"><img src="img/s-megan.webp" alt="Megan Pulling, Administrative Assistant" loading="lazy"></div><figcaption><b>Megan Pulling</b><small>Administrative Assistant</small></figcaption></figure>
+      <figure class="pc rise" style="--i:6"><div class="ph"><img src="img/s-heather.webp" alt="Heather Kinser, Bookkeeper" loading="lazy"></div><figcaption><b>Heather Kinser</b><small>Bookkeeper</small></figcaption></figure>
+      <figure class="pc rise" style="--i:7"><div class="ph"><img src="img/s-ann.webp" alt="Ann Woodworth, Treasurer" loading="lazy"></div><figcaption><b>Ann Woodworth</b><small>Treasurer</small></figcaption></figure>
+    </div>
+    <div class="pp-sub"><span>Leadership Team</span><i></i></div>
+    <div class="pp-grid lead">
+      <figure class="pc rise" style="--i:0"><div class="ph"><img src="img/l-john.webp" alt="John Wiesehan, Leadership Team" loading="lazy"></div><figcaption><b>John Wiesehan</b><small>Leadership Team</small></figcaption></figure>
+      <figure class="pc rise" style="--i:1"><div class="ph"><img src="img/l-paula.webp" alt="Paula Schroeder, Leadership Team" loading="lazy"></div><figcaption><b>Paula Schroeder</b><small>Leadership Team</small></figcaption></figure>
+      <figure class="pc rise" style="--i:2"><div class="ph"><img src="img/l-jill.webp" alt="Jill Krog, Leadership Team" loading="lazy"></div><figcaption><b>Jill Krog</b><small>Leadership Team</small></figcaption></figure>
+      <figure class="pc rise" style="--i:3"><div class="ph"><img src="img/l-magen.webp" alt="Magen Luna, Leadership Team" loading="lazy"></div><figcaption><b>Magen Luna</b><small>Leadership Team</small></figcaption></figure>
+      <figure class="pc rise" style="--i:4"><div class="ph"><img src="img/l-chris.webp" alt="Chris Leonard, Leadership Team" loading="lazy"></div><figcaption><b>Chris Leonard</b><small>Leadership Team</small></figcaption></figure>
+      <figure class="pc rise" style="--i:5"><div class="ph"><img src="img/l-mike.webp" alt="Mike Lane, Leadership Team" loading="lazy"></div><figcaption><b>Mike Lane</b><small>Leadership Team</small></figcaption></figure>
+    </div>
   </div>
 </section>
 
 
 <!-- VALUES -->
-<section id="values" class="pin">
-  <div class="stage">
-    <div class="val-bg"><img src="img/teaching.webp" alt="" loading="lazy"></div>
-    <div class="val-row a" aria-hidden="true"><span>Come as you are.</span><span>Authentic relationships strengthen faith.</span><span>Come as you are.</span><span>Authentic relationships strengthen faith.</span></div>
-    <div class="val-c">
-      <p class="kick"><b>In their own words</b></p>
-      <blockquote id="vq"><span>A</span> <span>safe</span> <span>place</span> <span>to</span> <span>ask</span> <em><span>dangerous</span> <span>questions.</span></em></blockquote>
-      <small>From The Encounter's own core values.</small>
+<section id="beliefs" data-lite="0">
+  <div class="wrap bl-g">
+    <div class="bl-pics">
+      <figure class="bl-a par" data-par="-28"><img src="img/teaching.webp" alt="A message being taught from the Encounter stage" loading="lazy"></figure>
+      <figure class="bl-b par" data-par="34"><img src="img/embrace.webp" alt="Two people embracing in the baptistry" loading="lazy"></figure>
     </div>
-    <div class="val-row b" aria-hidden="true"><span>Transformation is the expectation.</span><span>The Bible is relevant to everyone and transforms lives.</span><span>Transformation is the expectation.</span><span>The Bible is relevant to everyone and transforms lives.</span></div>
+    <div class="bl-txt">
+      <p class="kick rise"><b>In their own words</b></p>
+      <blockquote class="serif split">A safe place to ask <em>dangerous questions.</em></blockquote>
+      <ol class="bl-list">
+        <li class="rise" style="--i:0"><span>01</span>Come as you are.</li>
+        <li class="rise" style="--i:1"><span>02</span>Authentic relationships strengthen faith.</li>
+        <li class="rise" style="--i:2"><span>03</span>Transformation is the expectation.</li>
+        <li class="rise" style="--i:3"><span>04</span>The Bible is relevant to everyone and transforms lives.</li>
+      </ol>
+      <small class="bl-src rise">From The Encounter's own core values.</small>
+    </div>
   </div>
 </section>
 <section id="kids" class="pin">
@@ -777,38 +892,41 @@ html.rm #tick{transform:none}
   </div>
 </section>
 
-<section id="youth" class="pin">
-  <div class="stage">
-    <div class="y-pics" id="ypics">
-      <img src="img/colorwar1.webp" alt="Students throwing color powder" loading="lazy">
-      <img src="img/youth-group.webp" alt="The youth group lined up outside after color wars" loading="lazy">
-      <img src="img/colorwar2.webp" alt="Students running through color powder" loading="lazy">
-    </div>
-    <div class="y-txt">
-      <p class="kick"><b>Youth</b> &nbsp;·&nbsp; Jr. High &amp; High School</p>
+<section id="students" data-lite="0">
+  <div class="wrap st-g">
+    <div class="st-txt">
+      <img class="st-badge rise" src="img/youth-logo.webp" alt="Youth ministry logo" loading="lazy">
+      <p class="kick rise"><b>Youth</b> &nbsp;·&nbsp; Jr. High &amp; High School</p>
       <h2 class="serif split" style="margin-top:12px">Sunday nights. <em>Color everywhere.</em></h2>
-      <p>A safe and fun environment to ask questions and develop a foundation of faith. Yes, the color wars are real.</p>
-      <div class="facts"><span>Sundays 6:00–7:30 PM</span><span>Jr. High</span><span>High School</span></div>
+      <i class="st-bar rise" aria-hidden="true"></i>
+      <p class="rise">A safe and fun environment to ask questions and develop a foundation of faith. Yes, the color wars are real.</p>
+      <div class="facts rise"><span>Sundays 6:00–7:30 PM</span><span>Jr. High</span><span>High School</span></div>
+    </div>
+    <div class="st-mos">
+      <figure class="m1 rise" style="--i:0"><img src="img/colorwar1.webp" alt="Students throwing color powder" loading="lazy"></figure>
+      <figure class="m2 rise" style="--i:1"><img src="img/youth-group.webp" alt="The youth group lined up outside after color wars" loading="lazy"></figure>
+      <figure class="m3 rise" style="--i:2"><img src="img/colorwar2.webp" alt="Students running through color powder" loading="lazy"></figure>
     </div>
   </div>
 </section>
 
-<section id="groups">
-  <div class="wrap"><div class="min rise">
-    <div class="min-txt">
-      <p class="kick"><b>Refuge</b> &nbsp;·&nbsp; Small groups</p>
-      <h3>Sunday is the start. <em>Refuge is the rest of the week.</em></h3>
-      <p>Small groups that meet through the week, so church is people who know your name.</p>
-      <div class="groups">
-        <div style="--i:1"><b>Sun</b>12:30 PM</div><div style="--i:2"><b>Mon</b>6:00 &amp; 6:30 PM</div><div style="--i:3"><b>Tue</b>6:00 PM</div>
-        <div style="--i:4"><b>Wed</b>8:30 AM &amp; 6:00 PM</div><div style="--i:5"><b>Thu</b>6:00 PM</div><div style="--i:6"><b>Ask</b>Welcome Desk</div>
-      </div>
+<section id="refuge" data-lite="1">
+  <div class="wrap rf-g">
+    <figure class="rf-pic"><img class="par" data-par="-22" src="img/seats.webp" alt="People talking and praying together between the seats" loading="lazy"><figcaption>Sunday, between the seats.</figcaption></figure>
+    <div class="rf-txt">
+      <p class="kick rise">Refuge &nbsp;·&nbsp; Small groups</p>
+      <h2 class="serif split" style="margin-top:12px">Sunday is the start. <em>Refuge is the rest of the week.</em></h2>
+      <p class="rf-lede rise">Small groups that meet through the week, so church is people who know your name.</p>
+      <dl class="rf-times">
+        <div class="rise" style="--i:0"><dt>Sunday</dt><dd>12:30 PM</dd></div>
+        <div class="rise" style="--i:1"><dt>Monday</dt><dd>6:00 &amp; 6:30 PM</dd></div>
+        <div class="rise" style="--i:2"><dt>Tuesday</dt><dd>6:00 PM</dd></div>
+        <div class="rise" style="--i:3"><dt>Wednesday</dt><dd>8:30 AM &amp; 6:00 PM</dd></div>
+        <div class="rise" style="--i:4"><dt>Thursday</dt><dd>6:00 PM</dd></div>
+      </dl>
+      <p class="rf-ask rise">Not sure which one? Ask at the Welcome Desk.</p>
     </div>
-    <div class="collage" style="aspect-ratio:5/4">
-      <img src="img/bw.webp" alt="The worship team on stage, in black and white" loading="lazy" style="left:0;top:0;width:70%;height:66%">
-      <img src="img/prayer.webp" alt="People praying together" loading="lazy" style="right:0;bottom:0;width:46%;height:62%">
-    </div>
-  </div></div>
+  </div>
 </section>
 
 <section id="water" class="pin">
@@ -909,16 +1027,16 @@ html.rm #tick{transform:none}
     </div>
   </div>
 </section>
-<section id="offer" class="pin">
-  <div class="stage">
-    <div class="off-big" aria-hidden="true"><span>Christmas</span><span>Offering</span></div>
-    <div class="off-card"><img src="img/offering.webp" alt="Christmas Offering: Fresh Start Church. Donations collected for the month of December." loading="lazy"></div>
-    <div class="off-info">
-      <p class="left" id="offLeft"></p>
+<section id="xmas" data-lite="0">
+  <div class="wrap"><div class="xm rise">
+    <div class="xm-pic"><img src="img/offering.webp" alt="Christmas Offering: Fresh Start Church. Donations collected for the month of December." loading="lazy"></div>
+    <div class="xm-txt">
+      <p class="kick"><b>This December</b></p>
+      <h2 class="serif">Christmas <em>Offering.</em></h2>
       <p>This December, The Encounter's Christmas Offering goes to <strong>Fresh Start</strong> in Peoria.</p>
-      <a class="btn btn-e" href="https://epencounter.churchcenter.com/giving" target="_blank" rel="noopener">Give to the Christmas Offering</a>
+      <div class="xm-row"><a class="btn btn-e" href="https://epencounter.churchcenter.com/giving" target="_blank" rel="noopener">Give to the Christmas Offering</a><span class="xm-left" id="offLeft"></span></div>
     </div>
-  </div>
+  </div></div>
 </section>
 <!-- 6. WEAR -->
 <section id="wear" data-ch="Wear">
@@ -939,15 +1057,20 @@ html.rm #tick{transform:none}
 </section>
 
 <!-- 7. GIVE + FOOTER -->
-<section id="give" data-ch="Give">
-  <div class="wrap">
-    <p class="kick rise"><b>Giving</b></p>
-    <h2 class="serif rise" style="margin-top:14px">Give. <em>Make it real.</em></h2>
-    <p class="gp rise">Your giving keeps the doors open, the kids room running, and Christ’s Closet open to East Peoria.</p>
-    <div class="give-row rise">
-      <a class="btn btn-e" href="https://epencounter.churchcenter.com/giving" target="_blank" rel="noopener">Give online</a>
-      <a class="btn btn-ghost" href="https://epencounter.churchcenter.com/" target="_blank" rel="noopener">Church Center app</a>
+<section id="giving" data-lite="0" data-ch="Give">
+  <div class="gv">
+    <div class="gv-bg"><img class="par" data-par="-40" src="img/room.webp" alt="The Encounter sanctuary during worship" loading="lazy"></div>
+    <div class="wrap gv-in">
+      <p class="kick rise"><b>Giving</b></p>
+      <h2 class="serif split" style="margin-top:14px">Give. <em>Make it real.</em></h2>
+      <p class="gp rise">Your giving keeps the doors open, the kids room running, and Christ’s Closet open to East Peoria.</p>
+      <div class="give-row rise">
+        <a class="btn btn-e" href="https://epencounter.churchcenter.com/giving" target="_blank" rel="noopener">Give online</a>
+        <a class="btn btn-ghost" href="https://epencounter.churchcenter.com/" target="_blank" rel="noopener">Church Center app</a>
+      </div>
     </div>
+  </div>
+  <div class="wrap">
     <div class="wordmark" id="wordmark" aria-hidden="true"><div class="the">THE</div><div class="rule"></div><div class="big"><span style="--d:0">E</span><span style="--d:1">N</span><span style="--d:2">C</span><span style="--d:3">O</span><span style="--d:4">U</span><span style="--d:5">N</span><span style="--d:6">T</span><span style="--d:7">E</span><span style="--d:8">R</span><span style="--d:9">.</span></div></div>
     <footer>
       <div>
@@ -1009,18 +1132,18 @@ html.rm #tick{transform:none}
     root.style.setProperty('--zx', (ox + .446 * w) + 'px');
     root.style.setProperty('--zy', (oy + .800 * h) + 'px');
     var z = ez(cl((p - .22) / .40));
-    root.style.setProperty('--zs', Math.pow(mob ? 9 : 12, z));
-    root.style.setProperty('--dk', cl((p - .50) / .12));
+    root.style.setProperty('--zs', Math.pow(mob ? 3.6 : 4.4, z));
+    root.style.setProperty('--dk', cl((p - .40) / .14));
     root.style.setProperty('--sv', 1 - cl(z / .18));
     if (skyVid && !reduce) { if (z < .18) { if (skyVid.paused) skyVid.play().catch(function(){}); } else if (!skyVid.paused) skyVid.pause(); }
-    var t1 = cl((p - .25) / .08) * (1 - cl((p - .44) / .07));
+    var t1 = cl((p - .25) / .08) * (1 - cl((p - .42) / .07));
     root.style.setProperty('--to', t1);
     root.style.setProperty('--ty', (20 - 20 * cl((p - .25) / .08)) + 'px');
     /* 3: through the glass into the room */
-    var io = cl((p - .58) / .10);
+    var io = cl((p - .47) / .12);
     root.style.setProperty('--io', io);
-    root.style.setProperty('--is', 1.45 - .45 * ez(cl((p - .58) / .30)));
-    var q = cl((p - .76) / .12);
+    root.style.setProperty('--is', 1.3 - .3 * ez(cl((p - .47) / .36)));
+    var q = cl((p - .70) / .12);
     root.style.setProperty('--ino', q);
     root.style.setProperty('--iny', (30 - 30 * q) + 'px');
     if (insideVid && !reduce) { if (io > 0 && window.scrollY < total + vh) { if (insideVid.paused) insideVid.play().catch(function(){}); } else if (!insideVid.paused) insideVid.pause(); }
@@ -1176,11 +1299,6 @@ html.rm #tick{transform:none}
     rio.observe(h);
   });
 
-  /* chapter rail */
-  var chapters = $$('[data-ch]'), rail = $('#rail');
-  rail.innerHTML = chapters.map(function(c){ return '<a href="#' + c.id + '"><span>' + c.dataset.ch + '</span><i></i></a>'; }).join('');
-  var railA = $$('a', rail);
-
   var first = $('#first'), track = $('#track'), panes = $$('.pane', track), firstN = $('#firstN');
   var faces = $('#faces'), faceEls = $$('.face', faces), facesT = $('.faces-t', faces), faceN = $('#faceN'), facesC = $('.faces-c', faces);
   var kids = $('#kids'), fan = $$('#fan img');
@@ -1193,7 +1311,7 @@ html.rm #tick{transform:none}
   var fx = {mode:null, vel:0};
 
   (function(){ var d = new Date(), left = 31 - d.getDate(); var el = $('#offLeft');
-    if (d.getMonth() === 11) el.innerHTML = left > 0 ? '<b>' + left + (left === 1 ? ' day' : ' days') + '</b> left in December' : '<b>Last day</b> of December'; else el.hidden = true; })();
+    if (!el) return; if (d.getMonth() === 11) el.innerHTML = left > 0 ? '<b>' + left + (left === 1 ? ' day' : ' days') + '</b> left in December' : '<b>Last day</b> of December'; else el.hidden = true; })();
 
   var secs = $$('main > section'), topEl = $('#top');
   var lastY = window.scrollY;
@@ -1201,8 +1319,6 @@ html.rm #tick{transform:none}
     var vw = window.innerWidth, vh = window.innerHeight, y = window.scrollY, mob = vw < 900;
     fx.vel = Math.min(60, Math.abs(y - lastY)); lastY = y;
     barEl.style.setProperty('--pg', cl(y / (document.documentElement.scrollHeight - vh)));
-    var cur = 0; chapters.forEach(function(c, i){ if (c.getBoundingClientRect().top < vh * .5) cur = i; });
-    railA.forEach(function(a, i){ a.classList.toggle('on', i === cur); });
     var hs = null; secs.forEach(function(sc){ var r0 = sc.getBoundingClientRect(); if (r0.top <= 34 && r0.bottom > 34) hs = sc; });
     if (hs && hs.id !== 'door') { var lite = hs.classList.contains('light') || hs.id === 'kids' || hs.id === 'week' || hs.id === 'wear'; if (hs.dataset.lite) lite = hs.dataset.lite === '1';
       topEl.classList.toggle('solid', lite); topEl.classList.toggle('dark', !lite); topEl.classList.toggle('ink', !lite && !hs.classList.contains('pin')); } else topEl.classList.remove('ink');
@@ -1216,27 +1332,10 @@ html.rm #tick{transform:none}
       panes.forEach(function(pn){ var r = pn.getBoundingClientRect(); pn.style.setProperty('--px', ((r.left + r.width / 2 - vw / 2) / vw * -40) + 'px'); });
       firstN.textContent = '0' + Math.min(4, 1 + Math.round(e * 4)); }
 
-    if (near(faces)) { var p2 = prog(faces), n = faceEls.length, gap = 720, W = p2 * (n * gap + 1500) - 300, best = 0, bd = 1e9;
-      facesT.style.setProperty('--o', 1 - cl((p2 - .02) / .07)); facesT.style.setProperty('--s', 1 + p2 * 3);
-      faceEls.forEach(function(f, i){
-        var z = -(i * gap + 900) + W, side = i % 2 ? 1 : -1;
-        var x = side * (mob ? vw * .17 : vw * (.15 + (i % 3) * .05)), yy = ((i * 37) % 9 - 4) * vh * .018;
-        var o = z < -2600 ? 0 : z < -1900 ? (z + 2600) / 700 : z > 520 ? 0 : z > 200 ? 1 - (z - 200) / 320 : 1;
-        f.style.opacity = o; f.style.visibility = o <= 0 ? 'hidden' : 'visible';
-        f.style.transform = 'translate(-50%,-55%) translate3d(' + x + 'px,' + yy + 'px,' + z + 'px) rotateY(' + (-side * 7) + 'deg)';
-        f.style.zIndex = Math.round(3000 + z);
-        var dd = Math.abs(z + 100); if (dd < bd) { bd = dd; best = i; }
-      });
-      faceN.textContent = (best < 9 ? '0' : '') + (best + 1); facesC.style.setProperty('--co', cl((p2 - .06) / .05) * (1 - cl((p2 - .95) / .04))); }
-
     if (near(kids)) { var p3 = ez(cl(prog(kids) / .8)), sp = mob ? vw * .24 : Math.min(vw * .13, 190);
       [[-1, -9], [1, 8], [0, -2]].forEach(function(c, i){ var im = fan[i]; if (!im) return;
         im.style.setProperty('--x', (c[0] * sp * p3) + 'px'); im.style.setProperty('--y', ((i === 2 ? 26 : -18) * p3 * (mob ? .6 : 1.6)) + 'px');
         im.style.setProperty('--r', (c[1] * p3) + 'deg'); im.style.setProperty('--s', .82 + .18 * p3); }); }
-
-    var yIn = near(youth) && youth.getBoundingClientRect().top < vh * .6 && youth.getBoundingClientRect().bottom > vh * .4;
-    if (near(youth)) { var p4 = prog(youth);
-      ypics.forEach(function(im, i){ var q = cl((p4 - .12 - i * .2) / .18); im.style.setProperty('--o', q * .95); im.style.setProperty('--y', (70 - 70 * ez(q) - p4 * (mob ? 0 : 40)) + 'px'); im.style.setProperty('--r', [(-5), 3, -2][i] * (1.4 - q * .4) + 'deg'); }); }
 
     if (near(water)) { var p5 = prog(water);
       wpics.forEach(function(im){ im.style.setProperty('--z', 1.25 - .25 * p5); });
@@ -1244,47 +1343,14 @@ html.rm #tick{transform:none}
 
     if (near(watchS)) { var r = scr.getBoundingClientRect(); scr.style.setProperty('--ws', .72 + .28 * ez(cl((vh - r.top) / (vh * .75)))); }
 
-    var oIn = false;
-    if (near(offer)) { var p6 = prog(offer), a = ez(cl(p6 / .55)); var or = offer.getBoundingClientRect(); oIn = or.top < vh * .7 && or.bottom > vh * .3;
-      offBig[0].parentNode.style.setProperty('--bo', 1 - a * .88); offBig[0].style.setProperty('--x', (-a * 60) + 'vw'); offBig[1].style.setProperty('--x', (a * 60) + 'vw');
-      offCard.style.setProperty('--rx', (55 - 55 * a) + 'deg'); offCard.style.setProperty('--y', (40 - 40 * a) + 'vh'); offCard.style.setProperty('--s', .7 + .3 * a); offCard.style.setProperty('--o', cl(p6 / .2));
-      var b2 = cl((p6 - .6) / .2); offInfo.style.setProperty('--io2', b2); offInfo.style.setProperty('--iy', (20 - 20 * b2) + 'px');
-      offCard.style.transform = 'rotateX(' + (55 - 55 * a) + 'deg) translateY(' + ((40 - 40 * a) - b2 * (mob ? 12 : 9)) + 'vh) scale(' + (.7 + .3 * a - b2 * .18) + ')'; }
-
     if (near(wm)) { var wr = wm.getBoundingClientRect(), q2 = cl((vh - wr.top) / (vh * .55));
       wm.style.setProperty('--wr', ez(q2)); wmL.forEach(function(l, i){ l.style.setProperty('--wy', (110 - 110 * ez(cl(q2 * 1.9 - i * .09))) + '%'); }); }
 
-    fx.mode = yIn ? 'powder' : oIn ? 'snow' : null;
   }
   var tk = false;
   window.addEventListener('scroll', function(){ if (!tk) { tk = true; requestAnimationFrame(function(){ frame(); tk = false; }); } }, {passive:true});
   window.addEventListener('resize', frame); window.addEventListener('load', frame); frame();
 
-  /* particles: color-wars powder for youth, quiet snow for the Christmas Offering */
-  (function(){
-    var c = document.getElementById('fx'); if (reduce || !c.getContext) { c.remove(); return; }
-    var g = c.getContext('2d'), P = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 1.5), run = false;
-    var cols = ['255,95,162', '255,210,63', '101,255,230', '124,140,255', '255,140,66', '120,230,120'];
-    function size(){ W = c.width = Math.round(window.innerWidth * dpr); H = c.height = Math.round(window.innerHeight * dpr); }
-    size(); window.addEventListener('resize', size);
-    function burst(){ var x = Math.random() * W, y = H * (.25 + Math.random() * .6), col = cols[Math.floor(Math.random() * cols.length)], n = 5 + Math.floor(Math.random() * 5);
-      for (var i = 0; i < n; i++) { var a = Math.random() * 6.283, s = (1 + Math.random() * 5) * dpr;
-        P.push({t:'p', x:x, y:y, vx:Math.cos(a) * s, vy:Math.sin(a) * s - 1.5 * dpr, r:(30 + Math.random() * 70) * dpr, life:1, d:.008 + Math.random() * .01, c:col}); } }
-    function loop(){
-      g.clearRect(0, 0, W, H);
-      if (fx.mode === 'powder' && P.length < 150 && Math.random() < .06 + fx.vel / 90) burst();
-      if (fx.mode === 'snow' && P.length < 90 && Math.random() < .35) P.push({t:'s', x:Math.random() * W, y:-10, vx:(Math.random() - .5) * .6 * dpr, vy:(.6 + Math.random() * 1.4) * dpr, r:(1 + Math.random() * 2.4) * dpr, life:1, d:.0025, c:'243,238,228'});
-      fx.vel *= .9;
-      for (var i = P.length - 1; i >= 0; i--) { var p = P[i]; p.x += p.vx; p.y += p.vy; p.life -= p.d * (fx.mode ? 1 : 3);
-        if (p.t === 'p') { p.vx *= .96; p.vy = p.vy * .96 + .04 * dpr; p.r *= 1.012;
-          var gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); gr.addColorStop(0, 'rgba(' + p.c + ',' + (.34 * p.life) + ')'); gr.addColorStop(1, 'rgba(' + p.c + ',0)');
-          g.fillStyle = gr; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fill();
-        } else { g.fillStyle = 'rgba(' + p.c + ',' + (.8 * Math.min(1, p.life * 3)) + ')'; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fill(); }
-        if (p.life <= 0 || p.y > H + 20) P.splice(i, 1); }
-      if (fx.mode || P.length) requestAnimationFrame(loop); else { run = false; g.clearRect(0, 0, W, H); }
-    }
-    setInterval(function(){ if (fx.mode && !run) { run = true; requestAnimationFrame(loop); } }, 200);
-  })();
 })();
 </script>
 
@@ -1292,50 +1358,17 @@ html.rm #tick{transform:none}
 (function(){
   var $=function(q,r){return (r||document).querySelector(q)}, $$=function(q,r){return [].slice.call((r||document).querySelectorAll(q))};
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function cl(v){return v<0?0:v>1?1:v} function ez(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
-  function prog(el){var r=el.getBoundingClientRect();return cl(-r.top/(r.height-window.innerHeight))}
-  function near(el){var r=el.getBoundingClientRect();return r.top<window.innerHeight*1.2&&r.bottom>-window.innerHeight*.2}
-  var seat=$('#seat'), fr=$('#seat .frame'), st=$('.seat-t'), sk=$('.seat-k');
-  var vals=$('#values'), ra=$('.val-row.a'), rb=$('.val-row.b'), vq=$$('#vq span'), vbg=$('.val-bg img');
-  function f(){
-    if(reduce) return;
-    if(near(seat)){var p=prog(seat), a=ez(cl((p-.05)/.5));
-      fr.style.setProperty('--iy',(22-22*a)+'%'); fr.style.setProperty('--ix',(16-16*a)+'%'); fr.style.setProperty('--ir',(36-36*a)+'px');
-      fr.style.setProperty('--z',1.3-.3*a); sk.style.setProperty('--ko',1-cl((p-.1)/.2));
-      var b=cl((p-.5)/.2); st.style.setProperty('--o',b); st.style.setProperty('--y',(24-24*b)+'px');}
-    if(near(vals)){var p2=prog(vals), w=window.innerWidth;
-      ra.style.setProperty('--x',(w*.3-p2*(ra.scrollWidth-w*.6))+'px'); rb.style.setProperty('--x',(-(rb.scrollWidth-w*.7)+p2*(rb.scrollWidth-w*.6))+'px');
-      vbg.style.setProperty('--z',1.2-.15*p2);
-      vq.forEach(function(sp,i){sp.style.setProperty('--o',p2>.14+i*.085?1:.14)});}
-  }
-  var tk=false; window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){f();tk=false})}},{passive:true});
-  window.addEventListener('resize',f); window.addEventListener('load',f); f();
   var sf=$('#sf'); sf.addEventListener('submit',function(ev){ev.preventDefault();
     var n=sf.name.value.trim().split(' ')[0], t=$$('input[name=team]:checked',sf).map(function(x){return x.value});
     $('#sfDone').textContent=(n?'Thanks, '+n+'! ':'Thanks! ')+(t.length?'You picked '+t.join(', ')+'. ':'')+'(Preview only: nothing was sent.)'; sf.classList.add('sent');});
-})();
-</script>
-
-<script>
-(function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (reduce) return;
-  var $=function(q){return document.querySelector(q)}, $$=function(q){return [].slice.call(document.querySelectorAll(q))};
-  function cl(v){return v<0?0:v>1?1:v}
-  var row=$('#tick .row'), tw=$('#tickwrap'), gi=$$('#groups .collage img'), gr=$('#groups'), gh=$('#give h2'), off=0, last=window.scrollY;
-  function f(){ var vh=window.innerHeight, y=window.scrollY, d=y-last; last=y;
-    var r=tw.getBoundingClientRect(); if(r.top<vh&&r.bottom>0){ off=(off+Math.abs(d)*.9)%(row.scrollWidth/3); row.style.setProperty('--x',(-off)+'px'); }
-    var g=gr.getBoundingClientRect(); if(g.top<vh&&g.bottom>0){ var p=(vh-g.top)/(vh+g.height); gi.forEach(function(im,i){ im.style.setProperty('--dy',((p-.5)*(i?-70:50))+'px'); }); }
-    var h=gh.getBoundingClientRect(); if(h.top<vh*1.1&&h.bottom>0){ var q=cl((vh-h.top)/(vh*.7)); gh.style.setProperty('--gs',.78+.22*q); gh.style.setProperty('--ls',(-.03+.03*q)+'em'); }
-  }
-  var tk=false; window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){f();tk=false})}},{passive:true}); f();
-  (function auto(){ var r=tw.getBoundingClientRect(); if(r.top<window.innerHeight&&r.bottom>0){ off=(off+.6)%(row.scrollWidth/3); row.style.setProperty('--x',(-off)+'px'); } requestAnimationFrame(auto); })();
-  if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    var glow=$('.glow'), top=$('#top');
-    window.addEventListener('pointermove',function(e){ glow.style.setProperty('--gx',e.clientX+'px'); glow.style.setProperty('--gy',e.clientY+'px'); glow.style.setProperty('--go',top.classList.contains('dark')?1:0); },{passive:true});
-    $$('.racks.two .item').forEach(function(it){
-      it.addEventListener('pointermove',function(e){ var b=it.getBoundingClientRect(); it.style.setProperty('--ty',(((e.clientX-b.left)/b.width-.5)*10)+'deg'); it.style.setProperty('--tx',(-((e.clientY-b.top)/b.height-.5)*10)+'deg'); });
-      it.addEventListener('pointerleave',function(){ it.style.setProperty('--tx','0deg'); it.style.setProperty('--ty','0deg'); }); });
-  }
+  if (reduce) return;
+  /* quiet depth: photos drift a few pixels against the page as it scrolls */
+  var par=$$('.par'), tk=false;
+  function f(){ var vh=window.innerHeight;
+    par.forEach(function(el){ var r=el.getBoundingClientRect(); if(r.bottom<-80||r.top>vh+80) return;
+      var p=((r.top+r.height/2)-vh/2)/vh; el.style.setProperty('--py',(p*parseFloat(el.dataset.par)).toFixed(1)+'px'); }); }
+  window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){f();tk=false})}},{passive:true});
+  window.addEventListener('resize',f); window.addEventListener('load',f); f();
 })();
 </script>
 </body>
