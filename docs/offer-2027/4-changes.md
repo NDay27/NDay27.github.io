@@ -9,6 +9,7 @@ Nothing in this list is live. Each item waits on Nolan's yes. Shops that were al
 - FAQ: rewrite the price, ownership and "what if I stop paying" answers to match the 12-payment payoff and Partner's 6-month minimum.
 - Sample links: point the Pro card at the R.W. Stoneworks Pro sample (`p/2e8e4a/r-w-stoneworks-washington/pro/`) once Ryan's facts are confirmed, or at a non-client demo until then.
 - Monthly ladder section (Launch $297, Growth $697, Autopilot $1,497) and its Offer entries in the page's schema data: apply the two picks in `2-plans.md` ("How this fits"): rename the new one-time plan, and Partner takes monthly Launch's place under Growth and Autopilot. Also remove the "Starter Site $99/month" card and the "$300 one-time" box above it.
+- Ads: add Ads Starter ($299/mo) and Ads Growth ($499/mo) as an add-on block below the plans, with "ad money goes to Meta on your own card" and no results promised. Prices come from `rabbits-present/js/store.js`; keep both places in step.
 - 42 price mentions in index.html to update; run the storefront QA (`storefront-update-qa` skill) after.
 
 ## 2. Care plans page (/care/)
@@ -38,7 +39,7 @@ Nothing in this list is live. Each item waits on Nolan's yes. Shops that were al
 - `delivery/6-care-plan-monthly.md` and `delivery/4-scope-and-agreement.md`: new scope per plan, 12-payment payoff terms, Partner minimum, revision rounds (Launch 1, Pro 2).
 
 ## Honor old quotes
-Anyone already sent a price keeps it: Don Brandenburg (drafting; paid $500 by Venmo on Dec 6, the first paid build; deliver what was agreed with him), Brecklin's ($0 down, $99/mo), R.W. Stoneworks (Starter / Signature / Immersive as offered in his kit), and every shop that got a pitch room link before the switch date. The new plans apply to new conversations from the switch date on.
+Anyone already sent a price keeps it: Don Brandenburg (drafting; paid $500 by Venmo on Dec 6, the first paid build; deliver what was agreed with him), Brecklin's ($0 down, $99/mo), Rabbit's Sports Cards (signed for Ads Starter at $299 a month, due once the ads are running; if they also take the site, the $800 website add-on in their deck stands), R.W. Stoneworks (Starter / Signature / Immersive as offered in his kit), and every shop that got a pitch room link before the switch date. The new plans apply to new conversations from the switch date on.
 
 ## Order to do it in (after the yes)
 1. Tier data in the generators, then regenerate rooms, then QA a sample of rooms.
