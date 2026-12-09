@@ -716,6 +716,42 @@ html.rm #tick{transform:none}
   #giving{padding-bottom:130px}
 }
 html.rm .par{transform:none}
+
+/* ===== v8: tools ===== */
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.lenis.lenis-stopped{overflow:clip}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(20,19,26,.28)}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.vf-done p{font-size:17px}
+.pass{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pass .btn{min-height:46px;padding:0 18px;font-size:14.5px}
+.vf .vf-done small{display:block;margin-top:10px;font-weight:500;font-size:13px;color:rgba(20,19,26,.72)}
+.rf-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:24px}
+.rf-cta span{color:var(--mute-ink);font-size:15px}
+#faq{background:var(--paper);color:var(--ink);padding:clamp(90px,11vw,150px) 0}
+#faq .kick{color:var(--mute-ink)}
+.fq-g{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,7vw,110px);align-items:start}
+.fq-l{position:sticky;top:110px}
+.fq-l h2 em{color:#0E7C6E}
+.fq-pic{position:relative;margin-top:clamp(24px,3vw,40px);border-radius:20px;overflow:hidden;aspect-ratio:4/3}
+.fq-pic img{width:100%;height:100%;object-fit:cover}
+.fq-pic figcaption{position:absolute;left:14px;bottom:14px;padding:7px 13px;border-radius:999px;background:rgba(10,12,22,.72);color:var(--cream);font-size:12.5px;font-weight:600;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.fq-r{border-top:1px solid rgba(20,19,26,.18)}
+.fq-r details{border-bottom:1px solid rgba(20,19,26,.18)}
+.fq-r summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-family:var(--serif);font-size:clamp(24px,2.5vw,34px);line-height:1.05}
+.fq-r summary::-webkit-details-marker{display:none}
+.fq-r summary::after{content:"";flex:0 0 34px;height:34px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3EEE4' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.fq-r details[open] summary::after{transform:rotate(45deg)}
+.fq-r details p{padding:0 54px 24px 0;font-size:17.5px;color:rgba(20,19,26,.78);max-width:560px}
+.fq-r details a{color:#0B6357;font-weight:700}
+.fq-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:30px}
+.fq-call{font-weight:700;font-size:15px;text-underline-offset:4px}
+@media (max-width:900px){
+  .fq-g{grid-template-columns:1fr}
+  .fq-l{position:static}
+  .fq-r details p{padding-right:0}
+}
 </style>
 </head>
 <body>
@@ -820,7 +856,7 @@ html.rm .par{transform:none}
         </fieldset>
         <button class="btn btn-ink" type="submit" style="margin-top:6px">I'm coming</button>
         <p class="note">Preview only: this form is not connected yet. On the live site it goes straight to the church office.</p>
-        <div class="vf-done" role="status" id="vfDone"></div>
+        <div class="vf-done" role="status" id="vfDone"><p id="vfMsg"></p><div class="pass"><button type="button" class="btn btn-ink" id="icsBtn">Add to my calendar</button><a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&destination=800+Springfield+Rd+East+Peoria+IL+61611" target="_blank" rel="noopener">Get directions</a><button type="button" class="btn btn-line" id="invBtn">Invite a friend</button></div><small id="passNote"></small></div>
       </form>
     </div>
   </div></section>
@@ -924,7 +960,7 @@ html.rm .par{transform:none}
         <div class="rise" style="--i:3"><dt>Wednesday</dt><dd>8:30 AM &amp; 6:00 PM</dd></div>
         <div class="rise" style="--i:4"><dt>Thursday</dt><dd>6:00 PM</dd></div>
       </dl>
-      <p class="rf-ask rise">Not sure which one? Ask at the Welcome Desk.</p>
+      <div class="rf-cta rise"><a class="btn btn-ink" href="https://epencounter.churchcenter.com/" target="_blank" rel="noopener">Join a group on Church Center</a><span>Not sure which one? Ask at the Welcome Desk.</span></div>
     </div>
   </div>
 </section>
@@ -995,6 +1031,27 @@ html.rm .par{transform:none}
 
 
 <!-- CHRISTMAS OFFERING -->
+
+<!-- QUESTIONS -->
+<section id="faq" data-lite="1">
+  <div class="wrap fq-g">
+    <div class="fq-l">
+      <p class="kick rise">Before you come</p>
+      <h2 class="serif split" style="margin-top:12px">Good <em>questions.</em></h2>
+      <figure class="fq-pic rise"><img src="img/coffee.webp" alt="People smiling from their seats in the sanctuary before a service" loading="lazy"><figcaption>The people you'll sit next to.</figcaption></figure>
+    </div>
+    <div class="fq-r">
+      <details class="rise" open><summary>How long is a service?</summary><p>About an hour. Messages are based on the Bible's teachings, and every service has high energy worship, music and community.</p></details>
+      <details class="rise"><summary>What should I wear?</summary><p>Come dressed comfortably, no matter what that looks like.</p></details>
+      <details class="rise"><summary>What about my kids?</summary><p>There is care for kids with Bible-based teaching, in their own room. <a href="#kids">See the kids room</a>.</p></details>
+      <details class="rise"><summary>What happens when I walk in?</summary><p>Stop at the Welcome Desk to introduce yourself, fill out a Welcome form and get your free gift. There is always coffee and conversation.</p></details>
+      <details class="rise"><summary>When and where?</summary><p>Saturday 6:06 PM, Sunday 9:06 AM and 10:36 AM, at 800 Springfield Rd, East Peoria. <a href="https://www.google.com/maps/dir/?api=1&destination=800+Springfield+Rd+East+Peoria+IL+61611" target="_blank" rel="noopener">Get directions</a>.</p></details>
+      <details class="rise"><summary>Can I watch before I visit?</summary><p>Yes. Sunday at 10:36 AM is live on YouTube, and past messages are in the archive. <a href="#watch">Watch here</a>.</p></details>
+      <details class="rise"><summary>Can someone pray for me?</summary><p>Yes. You can request prayer any time through Church Center. <a href="https://epencounter.churchcenter.com/" target="_blank" rel="noopener">Open Church Center</a>.</p></details>
+      <div class="fq-cta rise"><a class="btn btn-ink" href="#plan">Plan your visit</a><a class="fq-call" href="tel:+13096992606">Or call the office: (309) 699-2606</a></div>
+    </div>
+  </div>
+</section>
 
 <!-- SERVE -->
 <section id="serve" data-ch="Serve">
@@ -1176,8 +1233,8 @@ html.rm .par{transform:none}
     var name = vf.name.value.trim().split(' ')[0];
     var svc = (vf.querySelector('input[name=svc]:checked') || {}).value || 'Sunday';
     var kids = (vf.querySelector('input[name=kids]:checked') || {}).value === 'yes';
-    document.getElementById('vfDone').textContent = (name ? 'Thanks, ' + name + '! ' : 'Thanks! ') + 'See you ' + svc + '. Head to the Welcome Desk for your free gift' + (kids ? ', and ask there about the kids room.' : '.') + ' (Preview: nothing was sent.)';
-    vf.classList.add('sent');
+    document.getElementById('vfMsg').textContent = (name ? 'Thanks, ' + name + '! ' : 'Thanks! ') + 'See you ' + svc + '. Head to the Welcome Desk for your free gift' + (kids ? ', and ask there about the kids room.' : '.') + ' (Preview: nothing was sent.)';
+    vf.classList.add('sent'); vf.dataset.svc = svc;
   });
 
   /* next service, in the church's own time zone */
@@ -1369,6 +1426,48 @@ html.rm .par{transform:none}
       var p=((r.top+r.height/2)-vh/2)/vh; el.style.setProperty('--py',(p*parseFloat(el.dataset.par)).toFixed(1)+'px'); }); }
   window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){f();tk=false})}},{passive:true});
   window.addEventListener('resize',f); window.addEventListener('load',f); f();
+})();
+</script>
+<script src="lenis.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* smooth, weighted scrolling on desktop; phones keep their native feel */
+  if (!reduce && window.Lenis && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    var lenis = new Lenis({lerp:.11, anchors:{offset:-70}});
+    (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+  }
+  /* one question open at a time */
+  var qs = [].slice.call(document.querySelectorAll('#faq details'));
+  qs.forEach(function(d){ d.addEventListener('toggle', function(){ if (d.open) qs.forEach(function(o){ if (o !== d) o.open = false; }); }); });
+
+  /* visit pass: calendar file, directions, invite */
+  var vf = document.getElementById('vf'), note = document.getElementById('passNote');
+  var svcs = {'Sat 6:06 PM':[6,18,6,'Saturday 6:06 PM'], 'Sun 9:06 AM':[0,9,6,'Sunday 9:06 AM'], 'Sun 10:36 AM':[0,10,36,'Sunday 10:36 AM']};
+  function p2(n){ return (n < 10 ? '0' : '') + n; }
+  function nextDate(sv){
+    var parts = {}; new Intl.DateTimeFormat('en-US', {timeZone:'America/Chicago', weekday:'short', year:'numeric', month:'numeric', day:'numeric', hour:'numeric', minute:'numeric', hour12:false}).formatToParts(new Date()).forEach(function(x){ parts[x.type] = x.value; });
+    var dow = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[parts.weekday], nowM = (parseInt(parts.hour,10) % 24) * 60 + parseInt(parts.minute,10);
+    var add = (sv[0] - dow + 7) % 7; if (add === 0 && nowM >= sv[1] * 60 + sv[2]) add = 7;
+    var d = new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day + add));
+    return '' + d.getUTCFullYear() + p2(d.getUTCMonth() + 1) + p2(d.getUTCDate());
+  }
+  document.getElementById('icsBtn').addEventListener('click', function(){
+    var sv = svcs[vf.dataset.svc] || svcs['Sun 10:36 AM'], day = nextDate(sv), endM = sv[1] * 60 + sv[2] + 60;
+    var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Encounter preview//EN','BEGIN:VEVENT','UID:' + day + sv[1] + sv[2] + '@epencounter-preview',
+      'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z',
+      'DTSTART;TZID=America/Chicago:' + day + 'T' + p2(sv[1]) + p2(sv[2]) + '00', 'DTEND;TZID=America/Chicago:' + day + 'T' + p2(Math.floor(endM / 60)) + p2(endM % 60) + '00',
+      'SUMMARY:The Encounter. ' + sv[3], 'LOCATION:800 Springfield Rd\\, East Peoria\\, IL 61611', 'DESCRIPTION:Stop at the Welcome Desk for your free gift. Office (309) 699-2606.', 'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'})); a.download = 'the-encounter-visit.ics'; document.body.appendChild(a); a.click(); a.remove(); note.textContent = 'Calendar file saved for ' + sv[3] + '.'; }
+    catch (e) { note.textContent = 'This preview window blocked the download. It works on the hosted site.'; }
+  });
+  document.getElementById('invBtn').addEventListener('click', function(){
+    var sv = svcs[vf.dataset.svc] || svcs['Sun 10:36 AM'];
+    var text = 'Come with me to The Encounter, ' + sv[3] + ', 800 Springfield Rd, East Peoria.';
+    if (navigator.share) { navigator.share({text:text}).catch(function(){}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function(){ note.textContent = 'Invite copied. Paste it in a text.'; }, function(){ note.textContent = text; });
+    else note.textContent = text;
+  });
 })();
 </script>
 </body>
