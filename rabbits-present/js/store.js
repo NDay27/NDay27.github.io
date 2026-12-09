@@ -4,7 +4,17 @@
 // is the shop's own ad copy (the "$20" ad in content.js): it is also printed in the ad
 // pictures and the walk-in reel, so it can't come from here.
 
+import { curvePrice } from '../../assets/adslider/curve.js';
+
 export const PRICES = Object.freeze({ starter: 299, growth: 499, website: 800 });
+
+// DRAFT, waiting on Nolan's yes: photo ads a month past the 8 to 10 both plans start with.
+// At `min` every price is the approved one above; each extra ad adds less than the one before.
+export const AD_COUNT = Object.freeze({
+  min: 10, max: 60, minLabel: '8 to 10',
+  extra: Object.freeze({ base: 0, baseCount: 10, rate: 18.88, power: 0.9, roundTo: 10 }),
+});
+const adsExtra = (ads) => curvePrice(AD_COUNT.extra, ads);
 
 // The fit line is written from fitDay, so the badge and the sentence can't disagree.
 const plan = (p) => Object.freeze({ ...p, fit: `Good with about $${p.fitDay} a day of ad money.`, features: Object.freeze(p.features) });
@@ -49,7 +59,7 @@ export const SALE = Object.freeze({ fallback: 30, min: 5, max: 200, step: 5 });
 // Yearly domain cost range, paid by the owner to the domain company. Shown, never added to totals.
 export const DOMAIN = Object.freeze({ low: 12, high: 25 });
 
-const DEFAULTS = Object.freeze({ day: 10, plan: 'growth', website: true, sale: 30, giveaway: 'later' });
+const DEFAULTS = Object.freeze({ day: 10, plan: 'growth', website: true, sale: 30, giveaway: 'later', ads: AD_COUNT.min });
 const KEY = 'rabbits-present:v1';
 
 // A missing or blank value falls back to the default instead of becoming 0 and clamping to the minimum.
@@ -67,6 +77,7 @@ function clean(s) {
     website: typeof s.website === 'boolean' ? s.website : DEFAULTS.website,
     sale: toStep(clampInt(s.sale, SALE.min, SALE.max, SALE.fallback), SALE.step),
     giveaway: s.giveaway === 'yes' ? 'yes' : 'later',
+    ads: clampInt(s.ads, AD_COUNT.min, AD_COUNT.max, AD_COUNT.min),
   };
 }
 
@@ -119,19 +130,27 @@ export function estimate(day, sale = SALE.fallback) {
   });
 }
 
+// A plan as it is sold at this many photo ads a month. At AD_COUNT.min it is the plan exactly as approved.
+export function planAt(id, ads = AD_COUNT.min) {
+  const base = PLANS[id];
+  if (ads <= AD_COUNT.min) return base;
+  const lead = id === 'starter' ? `${ads} new photo ads a month` : `${ads} new photo ads a month, plus video ads`;
+  return Object.freeze({ ...base, monthly: base.monthly + adsExtra(ads), features: Object.freeze([lead, ...base.features.slice(1)]) });
+}
+
 // Every total on the page is a sum of these lines, so nothing is counted twice:
 // a line is either paid to Nolan Day Studio or to Meta, and either once or monthly.
 export function quote(s = state) {
-  const plan = PLANS[s.plan];
+  const plan = planAt(s.plan, s.ads);
   const adMonthly = s.day * BUDGET.daysPerMonth;
   const lines = [
-    { id: 'plan', payee: 'studio', label: plan.name, when: 'monthly', first: plan.monthly, after: plan.monthly },
+    { id: 'plan', payee: 'studio', label: s.ads > AD_COUNT.min ? `${plan.name}, ${s.ads} photo ads` : plan.name, when: 'monthly', first: plan.monthly, after: plan.monthly },
     ...(s.website ? [{ id: 'site', payee: 'studio', label: 'Website', when: 'once', first: WEBSITE.price, after: 0 }] : []),
     { id: 'ads', payee: 'meta', label: `Ad money, $${s.day} a day`, when: 'monthly', first: adMonthly, after: adMonthly },
   ];
   const sum = (key, payee) => lines.filter((l) => !payee || l.payee === payee).reduce((t, l) => t + l[key], 0);
   return Object.freeze({
-    plan, day: s.day, website: s.website, lines, adMonthly,
+    plan, day: s.day, website: s.website, ads: s.ads, lines, adMonthly,
     oneTime: s.website ? WEBSITE.price : 0,
     studioFirst: sum('first', 'studio'), studioAfter: sum('after', 'studio'),
     metaFirst: sum('first', 'meta'), metaAfter: sum('after', 'meta'),
@@ -144,7 +163,8 @@ export function view(s = state) {
   const preset = BUDGET.presets.find((p) => p.day === s.day);
   const planLine = `${PLANS[s.plan].name}${s.website ? ' + website' : ''}`;
   return {
-    s, q: quote(s), e: estimate(s.day, s.sale), plans: PLANS, web: WEBSITE, domain: DOMAIN,
+    s, q: quote(s), e: estimate(s.day, s.sale), web: WEBSITE, domain: DOMAIN,
+    plans: Object.fromEntries(Object.keys(PLANS).map((id) => [id, planAt(id, s.ads)])),
     budgetName: preset ? preset.name : 'Your own amount',
     planLine,
     // Non-breaking spaces keep "$10 a day" together when the price pill wraps.

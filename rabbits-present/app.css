@@ -355,6 +355,9 @@ html[data-scene=proposal] .pill,html[data-scene=proposal] .nav-next{display:none
 .pn-web[aria-checked=true] .sw::after{transform:translateX(1.6rem);background:#fff}
 .sw-l{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .pn-web[aria-checked=true] .sw-l{color:var(--red)}
+.adsbar{display:flex;align-items:center;gap:1.2rem;padding:.7rem 1.3rem;border-radius:var(--r2);background:rgba(20,17,15,.74);box-shadow:inset 0 0 0 1px var(--line)}
+.adsl{flex:1;min-width:0;--ads-accent:var(--red);--ads-thumb:var(--paper);--ads-track:rgba(243,237,226,.16);--ads-mute:var(--mute);--ads-mute-opacity:1;
+  --ads-num-font:Anton,sans-serif;--ads-num-weight:400;--ads-num-size:1.7rem;--ads-num-track:.01em}
 .totbar{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:.7rem}
 .tb{padding:.85rem 1.15rem;border-radius:var(--r);background:rgba(20,17,15,.78);box-shadow:inset 0 0 0 1px var(--line);display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:1rem;align-items:baseline}
 .tb-l{grid-column:1/3;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
@@ -598,6 +601,7 @@ html.no-webgl .slab-hit,html.no-webgl .hint{display:none}
   .pill{padding:.35rem .9rem}
   .pill-v{font-size:1.15rem}
   .tune{flex-wrap:wrap;border-radius:var(--r2);padding:.6rem .9rem}
+  .adsbar{flex-direction:column;align-items:stretch;gap:.4rem;padding:.7rem .9rem}
   .tune-l{width:100%}
   .tune-v{min-width:0;padding-right:.2rem;margin-left:auto}
   /* The slider gets a row of its own, so a dollar is several pixels of travel, not one or two. */
