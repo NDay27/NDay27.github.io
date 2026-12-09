@@ -24,6 +24,14 @@ export const APPROVED = Object.freeze({
   freshVideo: Object.freeze({ name: 'Fresh Ads + Video', monthly: 597, videos: 2 }),
 });
 
+// DRAFT (Dec 9 2026, plan ladder v2, waiting on Nolan's yes with the $99 Starter Site): a shop that has a
+// website with us gets this much off Ads Starter each month. The pages show the result, never a typed $249.
+const websiteClientOff = 50;
+export const WEBSITE_CLIENT = Object.freeze({
+  adsStarterOff: websiteClientOff,
+  adsStarterMonthly: APPROVED.managed.starter.monthly - websiteClientOff,
+});
+
 const fresh = APPROVED.fresh;
 const videoStep = (APPROVED.freshVideo.monthly - fresh.monthly) / APPROVED.freshVideo.videos;
 

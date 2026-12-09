@@ -307,7 +307,7 @@
   <p class="eyebrow rv">Questions people ask</p>
   <h2 class="rv">Straight answers.</h2>
   <div class="faq" id="faq">
-    <details><summary>Is there a contract?</summary><p>No. The $99 plan is month to month: text me "cancel" and it stops at the end of that month. The $300 option is one payment and done.</p></details>
+    <details><summary>Is there a contract?</summary><p>No. The $99 plan is month to month: text me "cancel" and it stops at the end of that month, when the site comes down, or you can keep it for $300. The $300 option is one payment and done.</p></details>
     <details><summary>Do I own it?</summary><p>On the $300 option, yes, it's yours outright. On the $99 plan you own your words, photos and web address, and I handle the hosting and changes for as long as you stay. Either way your content is yours.</p></details>
     <details><summary>What if I don't like something?</summary><p>Tell me and I change it. You see every change before it goes live, and you don't pay until you approve the site.</p></details>
     <details><summary>Do I need my own web address?</summary><p>No. The site works on its own link. If you want yourshop.com, I set it up and you pay only the registrar's price, usually $15 to $20 a year.</p></details>
@@ -407,7 +407,7 @@ function render(shop){
       signature:["Everything in Starter, up to 7 sections","Custom look and type made for your shop",(TL.signature||"A motion piece made for your business"),"Booking or quote requests","Two rounds of changes"],
       immersive:["Everything in Signature","A real-time 3D centerpiece: "+(TL.immersive||"built for your business"),"Interactive views people can explore","Built to be the site people remember and share"]};
     ["essential","signature","immersive"].forEach(function(k){if(VX[k]&&Array.isArray(VX[k].features))FEAT[k]=VX[k].features});
-    [["essential","Starter Site","$300","The clean, fast version: one page that answers every question and gets the call. Or $0 down and $99 a month with hosting and changes included.","starter"],
+    [["essential","Starter Site","$300","The clean, fast version: one page that answers every question and gets the call. Or $0 down and $"+NDS.PLANS.starter.monthly+" a month with hosting and "+NDS.PLANS.starter.changesPerMonth+" small changes a month included.","starter"],
      ["signature","Signature","$750","Art-directed: a custom look, a motion piece made for your business and a booking flow.","signature"],
      ["immersive","Immersive","from $1,250","The showpiece: a real-time 3D centerpiece made for your business that people can explore.","immersive"]].forEach(function(v,i){
       if(!S[v[0]])return;if(VX[v[0]]&&VX[v[0]].blurb)v[3]=VX[v[0]].blurb;var a=el("article","ver rv"+(i===0?" lead":""));
@@ -421,8 +421,10 @@ function render(shop){
     /* Side-by-side: what each level adds. */
     var rows=[["Built for phones first, tap-to-call on every screen",1,1,1],["Your Google reviews, a map and a request form",1,1,1],["A smart tool for your trade"+(TL.essential?" ("+TL.essential.toLowerCase()+")":""),1,1,1],["Business details set up for Google search",1,1,1],["Live the same day you approve it",1,1,1],
       ["Custom look and type made for your shop, not a template",0,1,1],["A motion piece made for your business"+(TL.signature?" ("+TL.signature.toLowerCase()+")":""),0,1,1],["Booking or quote requests",0,1,1],
-      ["A real-time 3D centerpiece"+(TL.immersive?" ("+TL.immersive.toLowerCase()+")":""),0,0,1],["Rounds of changes included",'1 (any time on $99/mo)','2','2'],["Sections",'up to 5','up to 7','up to 7']];
+      ["A real-time 3D centerpiece"+(TL.immersive?" ("+TL.immersive.toLowerCase()+")":""),0,0,1],["Rounds of changes included",'1 ('+NDS.PLANS.starter.changesPerMonth+' a month on $'+NDS.PLANS.starter.monthly+'/mo)','2','2'],["Sections",'up to 5','up to 7','up to 7']];
     if(Array.isArray(shop.compare)&&shop.compare.length)rows=shop.compare;
+    /* Shop previews built before Dec 9 carry the old "any time on $99/mo" changes cell; the price file decides it now. */
+    var chg=NDS.PLANS.starter;rows=rows.map(function(r){return r[0]==="Rounds of changes included"?[r[0],"1 ("+chg.changesPerMonth+" a month on $"+chg.monthly+"/mo)"].concat(r.slice(2)):r});
     var t=el("table"),th=el("thead"),tr=el("tr");tr.appendChild(el("th",null,"What you get"));[["Starter","$300"],["Signature","$750"],["Immersive","$1,250+"]].forEach(function(c){var x=el("th");x.appendChild(el("b",null,c[1]));x.appendChild(document.createTextNode(c[0]));tr.appendChild(x)});th.appendChild(tr);t.appendChild(th);
     var tb=el("tbody");rows.forEach(function(r){var tr=el("tr");tr.appendChild(el("td",null,r[0]));for(var k=1;k<4;k++){var v=r[k],td=el("td",typeof v==="number"?(v?"y":"n"):null,typeof v==="number"?(v?"✓":"–"):v);if(typeof v==="number")td.setAttribute("aria-label",v?"Included":"Not included");tr.appendChild(td)}tb.appendChild(tr)});t.appendChild(tb);
     var cmp=$("cmp");cmp.textContent="";cmp.appendChild(t);

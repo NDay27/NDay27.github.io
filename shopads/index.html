@@ -240,6 +240,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
       </div>
       <p class="sr-only" id="bLive" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
     </div>
+    <p class="terms site-tie" id="siteTie">No website yet? The <a href="/#starter-site">Starter Site</a> is $0 down and $<span data-p="siteMonthly">99</span> a month. With one, Ads Starter, where we make and run your ads, is $<span data-p="adsSite">249</span> a month instead of $<span data-p="adsFull">299</span>.</p>
     <p class="terms">Paid by Venmo or Cash App before work starts. The Campaign Kit is half before and half on delivery. Monthly plans can be stopped any time before the next bill. We hand over files. Posting them or running them as paid ads is up to you, or we can run them on a separate plan.</p>
   </div>
 </section>
@@ -312,10 +313,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 </footer>
 <div class="bar"><a class="btn go" href="#ask">Get my free ad</a></div>
 
+<script src="/assets/journey.js"></script>
 <script type="module">
 import "/assets/adslider/ad-slider.js";
 import { curvePrice } from "/assets/adslider/curve.js";
-import { APPROVED, DRAFT } from "/assets/prices/ads-prices.js";
+import { APPROVED, DRAFT, WEBSITE_CLIENT } from "/assets/prices/ads-prices.js";
+(function () {
+  /* The Starter Site price comes from /assets/journey.js, the ads prices from ads-prices.js. */
+  var SV = { siteMonthly: window.NDS ? window.NDS.PLANS.starter.monthly : null, adsSite: WEBSITE_CLIENT.adsStarterMonthly, adsFull: APPROVED.managed.starter.monthly };
+  Array.prototype.forEach.call(document.querySelectorAll("#siteTie [data-p]"), function (n) { if (SV[n.dataset.p] != null) n.textContent = SV[n.dataset.p]; });
+})();
 (function () {
   /* Each kind of shop: ad colors (ground, text, accent), the button words and three first lines. "|" starts the accent line. */
   var KINDS = [

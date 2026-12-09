@@ -17,17 +17,22 @@
     reviewUrl: ""
   };
 
-  /* The offer. Starter is the one we lead with (FOCUS.md). Bigger sites keep the Studio prices. */
+  /* The offer. Starter is the one we lead with (FOCUS.md). Bigger sites keep the Studio prices.
+     DRAFT (Dec 9 2026, waiting on Nolan's yes): the redesigned $99 Starter Site. The keep-it buyout is the
+     "own" price below, so the two can't drift apart. Every page reads these fields instead of writing numbers. */
+  var STARTER = { monthly: 99, changesPerMonth: 2, turnaroundHours: 48, extraChange: 20 };
   var PLANS = {
-    starter: { id: "starter", name: "Starter Site", short: "$0 down, $99 a month", setup: 0, monthly: 99,
+    starter: { id: "starter", name: "Starter Site", short: "$0 down, $" + STARTER.monthly + " a month", setup: 0, monthly: STARTER.monthly,
+      changesPerMonth: STARTER.changesPerMonth, turnaroundHours: STARTER.turnaroundHours, extraChange: STARTER.extraChange,
       tag: "Most pick this",
-      line: "Your site live today. Hosting, changes whenever you ask, and your Google listing pointed at it. Cancel any time.",
+      line: "Your site live today. $0 down, $" + STARTER.monthly + " a month, cancel any time by text. " + STARTER.changesPerMonth +
+        " small changes a month by text, done in " + STARTER.turnaroundHours + " hours.",
       includes: ["The site you just saw, finished with your photos, hours and services",
-        "Live on its own link the same day you approve it",
-        "Hosting included, nothing else to pay for",
-        "Changes whenever you ask: new prices, photos, hours, a new service",
-        "Your Google listing pointed at the new site",
-        "Cancel any time with a text. No contract"] },
+        "Live the same day you say yes by text. $0 down, no setup fee",
+        "Hosting and your web address handled for you",
+        STARTER.changesPerMonth + " small changes a month by text (hours, a photo, a price), done in " + STARTER.turnaroundHours +
+          " hours. More are $" + STARTER.extraChange + " each",
+        "Cancel any time by texting \"cancel\". No contract"] },
     own: { id: "own", name: "Starter Site, owned", short: "$300 one time", setup: 300, monthly: 0,
       tag: "Pay once",
       line: "The same site, paid once and yours. Free hosting. One round of changes included.",
@@ -48,6 +53,13 @@
       demo: "/demos/immersive/",
       includes: ["Everything in Signature", "A 3D or motion centerpiece made for your business",
         "Up to 7 sections", "Two rounds of changes", "Free hosting, you own it"] }
+  };
+  PLANS.starter.keepIt = PLANS.own.setup;
+  PLANS.starter.includes.push("If you cancel, the site comes down at the end of the paid month, or keep it for $" + PLANS.starter.keepIt);
+  /* Sold on their own, never inside the $99. The Google listing fix-up needs a listing the owner has claimed. */
+  var ADDONS = {
+    gbp: { id: "gbp", name: "Google Listing Fix-Up", price: 149, once: true,
+      line: "One-time cleanup of your Google listing. Only on a listing you have claimed; if it isn't claimed yet, we help you claim it first." }
   };
   var PLAN_ORDER = ["starter", "own", "signature", "immersive"];
 
@@ -177,7 +189,7 @@
     return "";
   }
 
-  w.NDS = { STUDIO: STUDIO, PLANS: PLANS, PLAN_ORDER: PLAN_ORDER, clean: clean, params: params, money: money, digits: digits,
+  w.NDS = { STUDIO: STUDIO, PLANS: PLANS, ADDONS: ADDONS, PLAN_ORDER: PLAN_ORDER, clean: clean, params: params, money: money, digits: digits,
     firstName: firstName, loadShop: loadShop, parseShop: parseShop, sender: sender, contactName: contactName, count: count,
     payLinks: payLinks, applyColors: applyColors, composeLinks: composeLinks, copy: copy, link: link, planFromParam: planFromParam };
 })(window);
