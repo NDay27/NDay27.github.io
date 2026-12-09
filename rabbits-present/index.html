@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en" class="boot">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d0b0a">
+<title>Rabbit's: Ads + Website Plan</title>
+<link rel="preload" href="a/f/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="a/f/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/jsm/"}}</script>
+<script defer src="vendor/gsap/gsap.min.js"></script>
+<script defer src="vendor/gsap/SplitText.min.js"></script>
+<script defer src="vendor/gsap/CustomEase.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5 10.5-11"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path fill="currentColor" d="M3.5 9.5H7L11.5 5.5v13L7 14.5H3.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.2 6.3a7.8 7.8 0 0 1 0 11.4"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path fill="currentColor" d="M3.5 9.5H7L11.5 5.5v13L7 14.5H3.5z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.6 12.4a7.5 7.5 0 1 0 2.3-5.6"/><path d="M4.5 3.8v4.6h4.6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.7M12 17.2v.2"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M13.5 4H19v16h-5.5"/><path d="M9.5 8l-4 4 4 4M5.5 12h9"/></symbol>
+    <symbol id="i-turn" viewBox="0 0 24 24"><path d="M3.5 12c0-2.2 3.8-4 8.5-4s8.5 1.8 8.5 4-3.8 4-8.5 4"/><path d="M9.5 13.5L12 16l-2.5 2.5"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <div class="bgs" aria-hidden="true">
+    <video class="bgv" data-bg="open" src="a/v/pv-tbl.mp4" poster="a/v/pv-tbl.jpg" muted loop playsinline preload="auto"></video>
+    <video class="bgv" data-bg="how" src="a/v/pv-wall.mp4" poster="a/v/pv-wall.jpg" muted loop playsinline preload="none"></video>
+    <video class="bgv" data-bg="budget" src="a/v/pv-cnt.mp4" poster="a/v/pv-cnt.jpg" muted loop playsinline preload="none"></video>
+    <video class="bgv" data-bg="proposal" src="a/v/pv-reg.mp4" poster="a/v/pv-reg.jpg" muted loop playsinline preload="none"></video>
+    <div class="bg-shade"></div>
+  </div>
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="scenes" id="scenes">
+
+    <!-- 0 · Open -->
+    <section class="scene s-open is-on" data-scene="open" aria-label="Welcome">
+      <div class="lbx lbx-t"></div><div class="lbx lbx-b"></div>
+      <div class="open-in">
+        <p class="presents" data-rv>Nolan Day Studio presents</p>
+        <h1 class="wordmark" data-rv>Rabbit's</h1>
+        <p class="open-sub" data-rv>Sports Cards and Collectibles, Morton</p>
+        <p class="open-line" data-rv>A plan to get Morton talking about your shop.</p>
+        <button type="button" class="btn btn-primary btn-begin" data-act="begin" data-rv><span class="pulse" aria-hidden="true"></span>Tap to begin</button>
+      </div>
+    </section>
+
+    <!-- 1 · Hello -->
+    <section class="scene s-hello" data-scene="hello" aria-label="Introduction" hidden>
+      <div class="hello-col">
+        <p class="kicker" data-rv>Prepared for Rabbit's Sports Cards by Nolan Day Studio</p>
+        <h1 class="h1" data-split>Get Morton talking about your shop.</h1>
+        <p class="lead" data-rv>Ads on Facebook and Instagram that make people stop, comment and come in. Built from your own shop photos. Plus a website that's actually yours. Simple monthly price, cancel any month.</p>
+        <ul class="facts" data-rv>
+          <li><svg class="i i-y"><use href="#i-star"/></svg>4.8 on Google (22 reviews)</li>
+          <li><svg class="i"><use href="#i-pin"/></svg>142 S Main St, Morton</li>
+          <li><svg class="i"><use href="#i-check"/></svg>No contract</li>
+        </ul>
+        <div class="agenda" data-rv>
+          <p class="agenda-t">Tap any part to jump there</p>
+          <div class="agenda-chips" data-render="agenda"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · Today vs with us -->
+    <section class="scene s-today" data-scene="today" aria-label="Today versus with us" hidden>
+      <header class="sh">
+        <h2 class="h2" data-split>Today vs. with ads and a website.</h2>
+        <p class="sub" data-rv>Tap a card to see what changes.</p>
+      </header>
+      <div class="flips" data-render="flips" data-nodrag></div>
+      <div class="row-ctl" data-rv>
+        <button type="button" class="btn btn-ghost" data-act="flipAll"><span class="flip-all-l"></span></button>
+        <p class="count" aria-live="polite"><b class="flip-n">0</b> of <span class="flip-of"></span> flipped</p>
+      </div>
+    </section>
+
+    <!-- 3 · How it works -->
+    <section class="scene s-how" data-scene="how" aria-label="How it works" hidden>
+      <header class="sh">
+        <h2 class="h2" data-split>You run the shop. We run the ads.</h2>
+        <p class="sub" data-rv>Tap a step to open it.</p>
+      </header>
+      <div class="how-grid">
+        <ol class="steps" data-render="steps" data-nodrag></ol>
+        <div class="duties" data-rv>
+          <div class="duty"><h3>You do</h3><ul data-render="youdo"></ul></div>
+          <div class="duty duty-we"><h3>We do</h3><ul data-render="wedo"></ul></div>
+        </div>
+      </div>
+      <p class="fine" data-rv data-text="visuals"></p>
+    </section>
+
+    <!-- 4 · The ads -->
+    <section class="scene s-ads" data-scene="ads" aria-label="The ads" hidden>
+      <header class="sh sh-row">
+        <div>
+          <h2 class="h2" data-split>Made to stop the scroll.</h2>
+          <p class="sub" data-rv>Each one gives people nearby a reason to comment or come in. Real photos of your shop.</p>
+        </div>
+        <div class="seg" role="tablist" aria-label="Ad type" data-nodrag data-rv>
+          <button type="button" role="tab" data-tab="feed" aria-selected="true">Feed <span class="seg-n"></span></button>
+          <button type="button" role="tab" data-tab="story" aria-selected="false">Stories <span class="seg-n"></span></button>
+          <button type="button" role="tab" data-tab="video" aria-selected="false">Videos <span class="seg-n"></span></button>
+        </div>
+      </header>
+      <div class="flow" data-nodrag aria-roledescription="carousel" aria-label="Sample ads">
+        <div class="flow-track"></div>
+      </div>
+      <div class="flow-bar" data-nodrag>
+        <button type="button" class="btn-icon" data-act="flowStep" data-arg="-1" aria-label="Previous ad"><svg class="i"><use href="#i-left"/></svg></button>
+        <div class="flow-cap" aria-live="polite">
+          <p class="cap-k"></p>
+          <p class="cap-w"></p>
+        </div>
+        <button type="button" class="btn-icon" data-act="flowStep" data-arg="1" aria-label="Next ad"><svg class="i"><use href="#i-right"/></svg></button>
+      </div>
+      <p class="fine" data-rv>Samples made from your shop photos: nothing has been posted or paid for. <button type="button" class="link" data-act="sheet" data-arg="rules">How we play by Meta's rules</button></p>
+    </section>
+
+    <!-- 5 · Website -->
+    <section class="scene s-site" data-scene="site" aria-label="Your website" hidden>
+      <header class="sh">
+        <h2 class="h2" data-split>Walk into Rabbit's from the couch.</h2>
+        <p class="sub" data-rv>As people scroll, your site walks them through your real shop. Drag the phone to try it.</p>
+      </header>
+      <div class="site-grid">
+        <figure class="laptop" data-rv data-nodrag>
+          <div class="lap-lid">
+            <div class="lap-screen">
+              <img class="lap-shot is-on" src="a/site/site-v2-desk.webp" alt="The Rabbit's website on a laptop, opening on the walk-in film" width="1400" height="875">
+              <img class="lap-shot" src="a/site/site-v2-desk2.webp" alt="The Rabbit's website on a laptop, further down the page" width="1400" height="875" loading="lazy">
+            </div>
+          </div>
+          <div class="lap-base"></div>
+          <figcaption class="lap-ctl">
+            <button type="button" class="chip is-on" data-act="lap" data-arg="0" aria-pressed="true">Top of the page</button>
+            <button type="button" class="chip" data-act="lap" data-arg="1" aria-pressed="false">Further down</button>
+          </figcaption>
+        </figure>
+        <div class="phone-col" data-rv>
+          <figure class="phone" data-nodrag aria-label="The website on a phone. Drag to walk through the shop.">
+            <div class="ph-top"><span class="ph-logo">Rabbit's</span><span class="ph-call">Call</span></div>
+            <div class="ph-film"><canvas class="film" width="540" height="720"></canvas><img class="film-poster" src="a/film/000.webp" alt="" width="540" height="720"></div>
+            <div class="ph-cap"><b class="stop-t">Main Street</b><span class="stop-l">Find the bunny in the window. 142 S Main St.</span></div>
+            <div class="ph-dots" aria-hidden="true"></div>
+            <span class="drag-hint" aria-hidden="true"><svg class="i"><use href="#i-turn"/></svg>Drag</span>
+          </figure>
+          <div class="film-ctl" data-nodrag>
+            <button type="button" class="btn-icon" data-act="filmPlay" aria-label="Play the walk-in"><svg class="i"><use href="#i-play"/></svg></button>
+            <input type="range" class="range film-range" min="0" max="98" step="1" value="0" aria-label="Walk through the shop">
+          </div>
+        </div>
+        <ul class="site-facts" data-render="sitefacts" data-rv></ul>
+      </div>
+    </section>
+
+    <!-- 6 · Budget -->
+    <section class="scene s-budget" data-scene="budget" aria-label="Your ad budget" hidden>
+      <header class="sh">
+        <h2 class="h2" data-split>Let's decide how aggressively you want to grow.</h2>
+        <p class="sub" data-rv>Pick a daily ad budget. It goes straight to Meta on your own card, and you can change it any day.</p>
+      </header>
+      <div class="presets" role="radiogroup" aria-label="Daily ad budget" data-render="presets" data-nodrag></div>
+      <div class="tune" data-nodrag data-rv>
+        <span class="tune-l">Fine-tune</span>
+        <button type="button" class="btn-round" data-act="dayStep" data-arg="-1"><svg class="i"><use href="#i-minus"/></svg></button>
+        <input type="range" class="range" data-model="day" aria-label="Daily ad money, in dollars">
+        <button type="button" class="btn-round" data-act="dayStep" data-arg="1"><svg class="i"><use href="#i-plus"/></svg></button>
+        <output class="tune-v"><b data-bind="s.day|day"></b><span data-bind="budgetName"></span></output>
+      </div>
+      <ol class="funnel" data-rv>
+        <li><span class="fl">Times people nearby see Rabbit's</span><b class="fv" data-bind="e.views|krange"></b><span class="fs">a month</span></li>
+        <li><span class="fl">Taps to your website or messages</span><b class="fv" data-bind="e.taps|range"></b><span class="fs">a month</span></li>
+        <li class="hot"><span class="fl">New people in the door</span><b class="fv" data-bind="e.walkIns|range"></b><span class="fs">a month</span></li>
+        <li class="sale" data-nodrag><span class="fl">Example first-visit sales</span><b class="fv" data-bind="e.sales|mrange"></b>
+          <span class="fs sale-ctl"><button type="button" class="btn-mini" data-act="saleStep" data-arg="-1" aria-label="Lower the average sale"><svg class="i"><use href="#i-minus"/></svg></button><span>at <b data-bind="s.sale|money"></b> a sale</span><button type="button" class="btn-mini" data-act="saleStep" data-arg="1" aria-label="Raise the average sale"><svg class="i"><use href="#i-plus"/></svg></button></span></li>
+        <li><span class="fl">Over 12 months, new people in the door</span><b class="fv" data-bind="e.year|range"></b><span class="fs">in a year</span></li>
+      </ol>
+      <p class="fine" data-rv><b>Estimates, not promises.</b> <span data-text="bench"></span> Your real numbers show up in the weekly text after week one.</p>
+    </section>
+
+    <!-- 7 · Plan -->
+    <section class="scene s-plan" data-scene="plan" aria-label="Your plan" hidden>
+      <header class="sh">
+        <h2 class="h2" data-split>Pick your plan.</h2>
+        <p class="sub" data-rv>No contract. Your ad money goes straight to Meta on your own card, so you always see where every dollar went.</p>
+      </header>
+      <div class="plans" data-render="plans" data-nodrag></div>
+      <div class="totbar" data-rv>
+        <div class="tb"><span class="tb-l">Our fee</span><b class="tb-v" data-bind="q.studioFirst|money"></b><span class="tb-s">first month, then <b data-bind="q.studioAfter|money"></b> a month</span></div>
+        <div class="tb"><span class="tb-l">Ad money to Meta</span><b class="tb-v" data-bind="q.metaAfter|money"></b><span class="tb-s">a month (<span data-bind="s.day|day"></span>), on your card</span></div>
+        <div class="tb tb-all"><span class="tb-l">All in</span><b class="tb-v" data-bind="q.firstMonth|money"></b><span class="tb-s">first month, then <b data-bind="q.monthlyAfter|money"></b> a month</span></div>
+      </div>
+    </section>
+
+    <!-- 8 · Proposal -->
+    <section class="scene s-proposal" data-scene="proposal" aria-label="Your proposal" hidden>
+      <div class="prop-grid">
+        <div class="slab-zone" data-nodrag>
+          <div class="slab-hit" role="img" aria-label="Your plan shown as a graded card. Drag to turn it."></div>
+          <div class="slab-css" aria-hidden="true">
+            <div class="sc-label"><span class="sc-k">Rabbit's Sports Cards</span><b class="sc-p" data-bind="planLine"></b><span class="sc-d" data-bind="s.day|day"></span><span class="sc-g"><small>First month</small><b data-bind="q.firstMonth|money"></b></span></div>
+            <div class="sc-card"><img src="a/p/counter-600.webp" alt="" width="600" height="800"></div>
+          </div>
+          <p class="hint"><svg class="i"><use href="#i-turn"/></svg>Drag to turn it</p>
+        </div>
+        <div class="prop-main">
+          <p class="kicker" data-rv>Your proposal, built from your picks</p>
+          <h2 class="h2" data-split>Here's your plan.</h2>
+          <table class="rcpt" data-rv>
+            <thead><tr><th scope="col"><span class="vh">Item</span></th><th scope="col">First month</th><th scope="col">Each month after</th></tr></thead>
+            <tbody data-render="receipt"></tbody>
+            <tfoot>
+              <tr class="sub-row"><th scope="row">To Nolan Day Studio</th><td data-bind="q.studioFirst|money"></td><td data-bind="q.studioAfter|money"></td></tr>
+              <tr class="sub-row"><th scope="row">To Meta, on your card</th><td data-bind="q.metaFirst|money"></td><td data-bind="q.metaAfter|money"></td></tr>
+              <tr class="tot-row"><th scope="row">Total</th><td data-bind="q.firstMonth|money"></td><td data-bind="q.monthlyAfter|money"></td></tr>
+            </tfoot>
+          </table>
+          <p class="fine prop-notes" data-rv>No contract: stop any month and we switch the ads off the same day.<span data-show="s.website"> Domain name for the website is about <span data-bind="domain.low|money"></span> to <span data-bind="domain.high|money"></span> a year, paid to the domain company in your name.</span></p>
+          <div class="prop-act" data-nodrag data-rv>
+            <button type="button" class="btn btn-ghost" data-act="go" data-arg="budget">Change budget</button>
+            <button type="button" class="btn btn-ghost" data-act="go" data-arg="plan">Change plan</button>
+            <button type="button" class="btn btn-ghost" data-act="askReset">Reset</button>
+            <button type="button" class="btn btn-primary btn-start" data-act="checkout">Let's start</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- HUD -->
+  <header class="hud-top" id="hudTop">
+    <div class="ht-l"><span class="ht-mark">Rabbit's</span><span class="ht-scene" aria-live="polite"><b class="ht-name"></b><span class="ht-n"></span></span></div>
+    <div class="ht-r">
+      <button type="button" class="btn-hud" data-act="sheet" data-arg="faq" aria-label="Questions"><svg class="i"><use href="#i-q"/></svg><span>Questions</span></button>
+      <button type="button" class="btn-hud" data-act="fs"><svg class="i i-fs"><use href="#i-expand"/></svg><span class="fs-l">Full screen</span></button>
+      <button type="button" class="btn-hud" data-act="askExit" aria-label="Exit the presentation"><svg class="i"><use href="#i-door"/></svg><span>Exit</span></button>
+    </div>
+  </header>
+  <nav class="hud-bot" id="hudBot" aria-label="Presentation">
+    <button type="button" class="btn btn-ghost btn-nav nav-back" data-act="back"><svg class="i"><use href="#i-left"/></svg><span class="bn"><span class="bn-t">Back</span><span class="bn-s"></span></span></button>
+    <div class="dots" data-render="dots"></div>
+    <div class="nav-r">
+      <button type="button" class="pill" data-act="go" data-arg="proposal" aria-label="See your price"><span class="pill-l" data-bind="pill"></span><b class="pill-v" data-bind="q.firstMonth|money"></b><span class="pill-s">first month</span></button>
+      <button type="button" class="btn btn-primary btn-nav nav-next" data-act="next"><span class="bn"><span class="bn-t">Continue</span><span class="bn-s"></span></span><svg class="i"><use href="#i-right"/></svg></button>
+    </div>
+  </nav>
+
+  <!-- Sheets and overlays -->
+  <div class="scrim" id="scrim" hidden></div>
+
+  <section class="sheet" id="sh-faq" role="dialog" aria-modal="true" aria-labelledby="faq-t" hidden>
+    <header class="sheet-h"><h2 id="faq-t">Fair questions</h2><button type="button" class="btn-icon" data-act="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></header>
+    <div class="faq" data-render="faq"></div>
+  </section>
+
+  <section class="sheet sheet-sm" id="sh-rules" role="dialog" aria-modal="true" aria-labelledby="rules-t" hidden>
+    <header class="sheet-h"><h2 id="rules-t">Playing by Meta's rules</h2><button type="button" class="btn-icon" data-act="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></header>
+    <p class="sheet-p" data-text="rules"></p>
+  </section>
+
+  <section class="sheet sheet-sm" id="sh-exit" role="alertdialog" aria-modal="true" aria-labelledby="exit-t" hidden>
+    <h2 id="exit-t">Leave the presentation?</h2>
+    <p class="sheet-p">Your picks stay saved on this screen.</p>
+    <div class="sheet-act"><button type="button" class="btn btn-ghost" data-act="close">Stay</button><button type="button" class="btn btn-primary" data-act="leave">Leave</button></div>
+  </section>
+
+  <section class="sheet sheet-sm" id="sh-reset" role="alertdialog" aria-modal="true" aria-labelledby="reset-t" hidden>
+    <h2 id="reset-t">Start the picks over?</h2>
+    <p class="sheet-p">This goes back to <span data-text="defaults"></span>.</p>
+    <div class="sheet-act"><button type="button" class="btn btn-ghost" data-act="close">Keep my picks</button><button type="button" class="btn btn-primary" data-act="reset">Reset</button></div>
+  </section>
+
+  <section class="lightbox" id="sh-ad" role="dialog" aria-modal="true" aria-label="Ad close-up" hidden>
+    <button type="button" class="btn-icon lb-x" data-act="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    <button type="button" class="btn-icon lb-nav lb-prev" data-act="adStep" data-arg="-1" aria-label="Previous ad"><svg class="i"><use href="#i-left"/></svg></button>
+    <figure class="lb-fig"><img class="lb-img" alt=""><figcaption class="lb-cap"><p class="lb-k"></p><p class="lb-t"></p><p class="lb-why-l">Why it works</p><p class="lb-w"></p><p class="lb-n"></p></figcaption></figure>
+    <button type="button" class="btn-icon lb-nav lb-next" data-act="adStep" data-arg="1" aria-label="Next ad"><svg class="i"><use href="#i-right"/></svg></button>
+  </section>
+
+  <section class="player" id="sh-video" role="dialog" aria-modal="true" aria-labelledby="pl-t" hidden>
+    <div class="pl-stage">
+      <video class="pl-video" playsinline preload="metadata"></video>
+      <button type="button" class="pl-big" data-act="vPlay" aria-label="Play"><svg class="i"><use href="#i-play"/></svg></button>
+    </div>
+    <div class="pl-side">
+      <header class="pl-h"><h2 id="pl-t" class="pl-t"></h2><button type="button" class="btn-icon" data-act="close" aria-label="Close video"><svg class="i"><use href="#i-x"/></svg></button></header>
+      <p class="pl-line"></p>
+      <div class="pl-ctl" data-nodrag>
+        <div class="pl-row">
+          <button type="button" class="btn-icon pl-pp" data-act="vPlay" aria-label="Play"><svg class="i"><use href="#i-play"/></svg></button>
+          <input type="range" class="range pl-seek" min="0" max="1000" step="1" value="0" aria-label="Video position">
+          <span class="pl-time">0:00 / 0:00</span>
+        </div>
+        <div class="pl-row">
+          <button type="button" class="btn-icon pl-mute" data-act="vMute" aria-pressed="true" aria-label="Turn sound on"><svg class="i"><use href="#i-mute"/></svg></button>
+          <input type="range" class="range pl-vol" min="0" max="100" step="1" value="70" aria-label="Volume">
+          <button type="button" class="btn-icon" data-act="vReplay" aria-label="Play from the start"><svg class="i"><use href="#i-replay"/></svg></button>
+          <button type="button" class="btn-icon pl-full" data-act="vFull" aria-pressed="false" aria-label="Fill the screen"><svg class="i"><use href="#i-expand"/></svg></button>
+        </div>
+        <p class="pl-note">Sound starts off. Tap the speaker to turn it on.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="checkout" id="sh-checkout" role="dialog" aria-modal="true" aria-labelledby="co-title" hidden>
+    <div class="co-panel">
+      <header class="co-head">
+        <ol class="co-steps" aria-label="Steps">
+          <li data-cs="1"><span>1</span>Your picks</li>
+          <li data-cs="2"><span>2</span>What happens next</li>
+          <li data-cs="3"><span>3</span>How you pay</li>
+        </ol>
+        <button type="button" class="btn-icon" data-act="close" aria-label="Close and go back to your plan"><svg class="i"><use href="#i-x"/></svg></button>
+      </header>
+      <div class="co-body">
+        <section class="co-step" data-co="1">
+          <h2 class="co-t" id="co-title">Your picks</h2>
+          <ul class="co-picks">
+            <li><span class="cp-l">Ads plan</span><b data-bind="q.plan.name"></b><span class="cp-v"><span data-bind="q.plan.monthly|money"></span> a month</span></li>
+            <li data-show="s.website"><span class="cp-l">Website</span><b>Custom Rabbit's site</b><span class="cp-v"><span data-bind="web.price|money"></span> one time</span></li>
+            <li><span class="cp-l">Ad money</span><b data-bind="s.day|day"></b><span class="cp-v"><span data-bind="q.adMonthly|money"></span> a month to Meta, on your card</span></li>
+          </ul>
+          <p class="co-total">First month <b data-bind="q.firstMonth|money"></b>, then <b data-bind="q.monthlyAfter|money"></b> a month</p>
+          <div class="co-edit"><span>Want to change something?</span><button type="button" class="btn btn-ghost" data-act="coEdit" data-arg="budget">Change budget</button><button type="button" class="btn btn-ghost" data-act="coEdit" data-arg="plan">Change plan</button></div>
+        </section>
+        <section class="co-step" data-co="2" hidden>
+          <h2 class="co-t">What happens next</h2>
+          <ol class="timeline" data-render="nextsteps"></ol>
+          <div class="give" role="radiogroup" aria-label="Giveaway">
+            <p class="give-q">Want to run a giveaway?</p>
+            <button type="button" class="chip chip-lg" data-pick="giveaway:yes" role="radio">Yes, I'll pick a prize</button>
+            <button type="button" class="chip chip-lg" data-pick="giveaway:later" role="radio">Not now</button>
+            <p class="fine" data-text="giveaway"></p>
+          </div>
+        </section>
+        <section class="co-step" data-co="3" hidden>
+          <h2 class="co-t">How you pay</h2>
+          <p class="co-big">Venmo or Cash App, whichever you like.</p>
+          <ul class="co-list">
+            <li>The ads plan is due when the first ads go to Meta for review.</li>
+            <li data-show="s.website">The website is paid when you OK the finished site.</li>
+            <li>Ad money goes straight to Meta on your own card. It never passes through us.</li>
+          </ul>
+          <p class="co-note">Nothing is charged here. Nolan confirms these picks with you in writing before anything starts.</p>
+        </section>
+        <section class="co-step co-done" data-co="done" hidden>
+          <p class="co-badge"><svg class="i"><use href="#i-check"/></svg>Picks saved</p>
+          <h2 class="co-t">You're all set.</h2>
+          <p class="co-big">Nolan confirms these picks with you in writing, then the first ads get made this week.</p>
+          <p class="co-sum"><b data-bind="planLine"></b>, <span data-bind="s.day|day"></span>. First month <b data-bind="q.firstMonth|money"></b>, then <b data-bind="q.monthlyAfter|money"></b> a month.</p>
+          <p class="co-sum" data-show="giveawayYes">Giveaway: yes, you'll pick the prize.</p>
+        </section>
+      </div>
+      <footer class="co-foot">
+        <button type="button" class="btn btn-ghost co-back" data-act="coBack">Back</button>
+        <button type="button" class="btn btn-primary co-next" data-act="coNext">Looks right</button>
+        <button type="button" class="btn btn-ghost co-again" data-act="startOver" hidden>Start over</button>
+        <button type="button" class="btn btn-primary co-home" data-act="close" hidden>Back to your plan</button>
+      </footer>
+    </div>
+    <canvas class="confetti" aria-hidden="true"></canvas>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <p class="vh" id="live" aria-live="polite"></p>
+</div>
+<noscript><p style="padding:2rem;color:#fff">This presentation needs JavaScript turned on.</p></noscript>
+</body>
+</html>
