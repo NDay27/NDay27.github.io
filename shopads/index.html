@@ -231,10 +231,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
     <p class="sec-lede">One price per pack. You get finished files with the words written, and they are yours to keep.</p>
     <div class="board" id="board"></div>
     <!-- Ultra, the top monthly plan. Price and motion videos come from /assets/prices/ads-prices.js.
-         Its photo and video ad counts are not set (TBD.ultra), so no count and no slider show.
+         Its price per extra ad and slider cap are not set (TBD.ultra), so no slider shows yet.
          ?ultra=preview adds a note for us that lists what is still TBD. -->
     <div class="build" id="ultra" hidden>
-      <p class="draft" id="uDraft" hidden>Draft note, not shown to customers. Still TBD: photo ads a month, video ads a month, price per extra ad, slider cap.</p>
+      <p class="draft" id="uDraft" hidden>Draft note, not shown to customers. Still TBD: price per extra ad, slider cap. No slider until both are set.</p>
       <div><h3>Ultra: our top monthly plan.</h3><p class="sub" id="uSub"></p></div>
       <div class="dial" id="uDial" hidden><span>Ads a month</span><ad-slider id="uAds" label="Ads a month on Ultra" unit="ads a month"></ad-slider></div>
       <div class="sum">
@@ -319,7 +319,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 <script type="module">
 import "/assets/adslider/ad-slider.js";
 import { curvePrice } from "/assets/adslider/curve.js";
-import { APPROVED, TBD, ultraCountsSet } from "/assets/prices/ads-prices.js";
+import { APPROVED, TBD, ultraSliderSet } from "/assets/prices/ads-prices.js";
 (function () {
   /* Each kind of shop: ad colors (ground, text, accent), the button words and three first lines. "|" starts the accent line. */
   var KINDS = [
@@ -396,23 +396,21 @@ import { APPROVED, TBD, ultraCountsSet } from "/assets/prices/ads-prices.js";
   });
   draw();
 
-  /* Ultra. Until its photo and video counts are set it shows the price and the motion videos only. */
+  /* Ultra. Until its price per extra ad and slider cap are set it shows the approved plan with no slider. */
   customElements.whenDefined("ad-slider").then(function () {
-    var U = APPROVED.managed.ultra, T = TBD.ultra, box = $("ultra"), counts = ultraCountsSet();
-    var start = counts ? U.motionVideos + T.photoAds + T.videoAds : 0;
+    var U = APPROVED.managed.ultra, T = TBD.ultra, box = $("ultra"), counts = ultraSliderSet();
+    var start = U.ads;
     var ads = $("uAds"), shown = null, raf = 0;
     var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     var curve = counts ? { base: U.monthly, baseCount: start, rate: T.perExtraAd, power: 1, roundTo: 1 } : null;
-    $("uSub").textContent = U.motionVideos + " motion videos a month, built in 3D from your real photos, plus new photo ads and video ads.";
-    if (counts) {
-      ads.setAttribute("min", start); ads.setAttribute("max", T.maxAds); ads.setAttribute("cap-note", "More than " + T.maxAds + " a month? We will quote it."); ads.value = start;
-      $("uDial").hidden = false;
-    } else if (new URLSearchParams(location.search).get("ultra") === "preview") $("uDraft").hidden = false;
+    $("uSub").textContent = U.ads + " new ads a month. " + U.motionVideos + " motion videos, designed and animated: moving text, your logo in motion, the polished 3D feel. " + U.videoAds + " video ads, short clips of your product in action. " + U.photoAds + " photo ads.";
+    ads.setAttribute("min", start); ads.setAttribute("max", counts ? T.maxAds : start); ads.value = start;
+    if (counts) { ads.setAttribute("cap-note", "More than " + T.maxAds + " a month? We will quote it."); $("uDial").hidden = false; }
+    else if (new URLSearchParams(location.search).get("ultra") === "preview") $("uDraft").hidden = false;
     box.hidden = false;
     function total() { return counts ? curvePrice(curve, ads.value) : U.monthly; }
     function words() {
-      if (!counts) return U.motionVideos + " motion videos, plus photo ads and video ads, every month";
-      return U.motionVideos + " motion videos, " + T.videoAds + " video ad" + (T.videoAds === 1 ? "" : "s") + " and " + (ads.value - U.motionVideos - T.videoAds) + " photo ads every month";
+      return (ads.value - U.videoAds - U.motionVideos) + " photo ads, " + U.videoAds + " video ads and " + U.motionVideos + " motion videos every month";
     }
     function glide(t0) {
       var to = total();
