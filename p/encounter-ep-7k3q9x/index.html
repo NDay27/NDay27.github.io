@@ -752,6 +752,35 @@ html.lenis{scroll-behavior:auto}
   .fq-l{position:static}
   .fq-r details p{padding-right:0}
 }
+
+/* ===== v9: 3D photo wall ===== */
+#life{background:radial-gradient(90% 70% at 50% 45%,#141A3C 0%,#080A14 70%);padding:clamp(90px,10vw,140px) 0 clamp(60px,7vw,100px);overflow:hidden}
+.life-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.life-h h2 em{color:var(--e)}
+.life-hint{color:var(--mute);font-size:15px;padding-bottom:12px}
+.life-stage{position:relative;height:min(72vh,680px);margin-top:clamp(10px,2vw,30px);touch-action:pan-y;cursor:grab}
+.life-stage.grab{cursor:grabbing}
+.life-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.life-stage::before,.life-stage::after{content:"";position:absolute;top:0;bottom:0;width:9vw;z-index:2;pointer-events:none}
+.life-stage::before{left:0;background:linear-gradient(90deg,#080A14,transparent)}
+.life-stage::after{right:0;background:linear-gradient(270deg,#080A14,transparent)}
+.life-fb{display:flex;gap:14px;height:100%;overflow-x:auto;padding:0 var(--pad);scroll-snap-type:x mandatory;scrollbar-width:none;align-items:center}
+.life-fb img{height:82%;width:auto;border-radius:18px;scroll-snap-align:center;flex:none}
+#life.gl .life-fb{display:none}
+.life-f{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:6px}
+.life-f button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--cream);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,background .2s}
+.life-f button:hover{border-color:var(--cream);background:rgba(243,238,228,.06)}
+.life-f svg{width:20px;height:20px}
+#lifeCap{min-width:min(60vw,340px);text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,30px);line-height:1.1;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+#lifeCap.on{opacity:1;transform:none}
+#life:not(.gl) .life-f{display:none}
+.gv-bg video{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
+@media (max-width:900px){
+  .life-stage{height:46vh;min-height:300px}
+  #life{padding-bottom:130px}
+  #lifeCap{min-width:0;flex:1}
+  .life-hint{padding-bottom:0}
+}
 </style>
 </head>
 <body>
@@ -890,6 +919,33 @@ html.lenis{scroll-behavior:auto}
   </div>
 </section>
 
+
+<!-- LIFE: 3D photo wall -->
+<section id="life" data-lite="0">
+  <div class="wrap life-h">
+    <div><p class="kick rise"><b>Look around</b></p><h2 class="serif split" style="margin-top:12px">Life at <em>The Encounter.</em></h2></div>
+    <p class="life-hint rise">Drag the wall. Every photo is theirs.</p>
+  </div>
+  <div class="life-stage" id="lifeStage">
+    <div class="life-fb" id="lifeFallback">
+      <img src="img/stage.webp" data-w="1024" data-h="819" alt="Worship, loud in the good way" loading="lazy">
+      <img src="img/seats.webp" data-w="1024" data-h="1280" alt="Sunday, between the seats" loading="lazy">
+      <img src="img/baptism2.webp" data-w="900" data-h="1125" alt="Baptism Sunday" loading="lazy">
+      <img src="img/kids1.webp" data-w="1000" data-h="1000" alt="The kids room" loading="lazy">
+      <img src="img/youth-group.webp" data-w="1000" data-h="750" alt="Youth, after color wars" loading="lazy">
+      <img src="img/prayer.webp" data-w="900" data-h="1125" alt="In the water" loading="lazy">
+      <img src="img/welcome.webp" data-w="1024" data-h="819" alt="The welcome" loading="lazy">
+      <img src="img/colorwar2.webp" data-w="900" data-h="1200" alt="Color wars" loading="lazy">
+      <img src="img/teaching.webp" data-w="1000" data-h="800" alt="A message from the Bible" loading="lazy">
+      <img src="img/kids2.webp" data-w="1000" data-h="1000" alt="Kids, on the rug" loading="lazy">
+    </div>
+  </div>
+  <div class="wrap life-f">
+    <button type="button" id="lifePrev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p id="lifeCap" class="on" aria-live="polite"></p>
+    <button type="button" id="lifeNext" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
 
 <!-- VALUES -->
 <section id="beliefs" data-lite="0">
@@ -1116,7 +1172,7 @@ html.lenis{scroll-behavior:auto}
 <!-- 7. GIVE + FOOTER -->
 <section id="giving" data-lite="0" data-ch="Give">
   <div class="gv">
-    <div class="gv-bg"><img class="par" data-par="-40" src="img/room.webp" alt="The Encounter sanctuary during worship" loading="lazy"></div>
+    <div class="gv-bg"><video class="par inview" data-par="-40" src="media/room.mp4" poster="img/room.webp" muted playsinline loop preload="none" aria-label="The Encounter sanctuary during worship"></video></div>
     <div class="wrap gv-in">
       <p class="kick rise"><b>Giving</b></p>
       <h2 class="serif split" style="margin-top:14px">Give. <em>Make it real.</em></h2>
@@ -1467,6 +1523,15 @@ html.lenis{scroll-behavior:auto}
     if (navigator.share) { navigator.share({text:text}).catch(function(){}); return; }
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(function(){ note.textContent = 'Invite copied. Paste it in a text.'; }, function(){ note.textContent = text; });
     else note.textContent = text;
+  });
+})();
+</script>
+<script type="module" src="life3d.js"></script>
+<script>
+(function(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  [].slice.call(document.querySelectorAll('video.inview')).forEach(function(v){
+    new IntersectionObserver(function(en){ if (en[0].isIntersecting) v.play().catch(function(){}); else v.pause(); }, {rootMargin:'100px'}).observe(v);
   });
 })();
 </script>
