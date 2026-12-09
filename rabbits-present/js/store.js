@@ -1,19 +1,20 @@
-// The one source of truth for every price, budget and estimate on the page.
+// The one source of truth for every price, budget and estimate on the page. The ads plan
+// prices themselves come from /assets/prices/ads-prices.js, shared with every pricing page.
 // Nothing else in the presentation may hold a dollar amount: markup reads these
 // values through data-bind, and the scenes write only through set(). The one exception
 // is the shop's own ad copy (the "$20" ad in content.js): it is also printed in the ad
 // pictures and the walk-in reel, so it can't come from here.
 
 import { curvePrice } from '../../assets/adslider/curve.js';
+import { APPROVED, DRAFT } from '../../assets/prices/ads-prices.js';
 
-export const PRICES = Object.freeze({ starter: 299, growth: 499, website: 800 });
+const { starter, growth } = APPROVED.managed;
+export const PRICES = Object.freeze({ starter: starter.monthly, growth: growth.monthly, website: 800 });
 
-// DRAFT, waiting on Nolan's yes: photo ads a month past the 8 to 10 both plans start with.
-// At `min` every price is the approved one above; each extra ad adds less than the one before.
-export const AD_COUNT = Object.freeze({
-  min: 10, max: 60, minLabel: '8 to 10',
-  extra: Object.freeze({ base: 0, baseCount: 10, rate: 18.88, power: 0.9, roundTo: 10 }),
-});
+// Photo ads a month on Ads Starter, past the 8 to 10 it starts with. At `min` the price is the
+// approved one; each extra ad adds less than the one before. Growth has no ad count, so the
+// slider never touches it.
+export const AD_COUNT = Object.freeze({ ...DRAFT.starterPhotos, minLabel: starter.photoAds, plan: 'starter' });
 const adsExtra = (ads) => curvePrice(AD_COUNT.extra, ads);
 
 // The fit line is written from fitDay, so the badge and the sentence can't disagree.
@@ -22,7 +23,7 @@ const plan = (p) => Object.freeze({ ...p, fit: `Good with about $${p.fitDay} a d
 export const PLANS = Object.freeze({
   starter: plan({
     id: 'starter', name: 'Ads Starter', monthly: PRICES.starter, fitDay: 10,
-    features: ['8 to 10 new photo ads a month', 'One campaign, set up and tuned', 'Weekly text with the numbers'],
+    features: [`${starter.photoAds} new photo ads a month`, 'One campaign, set up and tuned', 'Weekly text with the numbers'],
   }),
   growth: plan({
     id: 'growth', name: 'Ads Growth', monthly: PRICES.growth, fitDay: 20,
@@ -130,12 +131,12 @@ export function estimate(day, sale = SALE.fallback) {
   });
 }
 
-// A plan as it is sold at this many photo ads a month. At AD_COUNT.min it is the plan exactly as approved.
+// A plan as it is sold at this many photo ads a month. Only Ads Starter has an ad count; at
+// AD_COUNT.min it is the plan exactly as approved.
 export function planAt(id, ads = AD_COUNT.min) {
   const base = PLANS[id];
-  if (ads <= AD_COUNT.min) return base;
-  const lead = id === 'starter' ? `${ads} new photo ads a month` : `${ads} new photo ads a month, plus video ads`;
-  return Object.freeze({ ...base, monthly: base.monthly + adsExtra(ads), features: Object.freeze([lead, ...base.features.slice(1)]) });
+  if (id !== AD_COUNT.plan || ads <= AD_COUNT.min) return base;
+  return Object.freeze({ ...base, monthly: base.monthly + adsExtra(ads), features: Object.freeze([`${ads} new photo ads a month`, ...base.features.slice(1)]) });
 }
 
 // Every total on the page is a sum of these lines, so nothing is counted twice:
@@ -144,7 +145,7 @@ export function quote(s = state) {
   const plan = planAt(s.plan, s.ads);
   const adMonthly = s.day * BUDGET.daysPerMonth;
   const lines = [
-    { id: 'plan', payee: 'studio', label: s.ads > AD_COUNT.min ? `${plan.name}, ${s.ads} photo ads` : plan.name, when: 'monthly', first: plan.monthly, after: plan.monthly },
+    { id: 'plan', payee: 'studio', label: s.plan === AD_COUNT.plan && s.ads > AD_COUNT.min ? `${plan.name}, ${s.ads} photo ads` : plan.name, when: 'monthly', first: plan.monthly, after: plan.monthly },
     ...(s.website ? [{ id: 'site', payee: 'studio', label: 'Website', when: 'once', first: WEBSITE.price, after: 0 }] : []),
     { id: 'ads', payee: 'meta', label: `Ad money, $${s.day} a day`, when: 'monthly', first: adMonthly, after: adMonthly },
   ];

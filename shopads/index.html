@@ -232,7 +232,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
     <div class="build" id="build" hidden>
       <div><h3>Need more each month? Slide it.</h3><p class="sub">Start from Fresh Ads and set how many new ads you want every month. The price follows as you move.</p></div>
       <div class="dial"><span>Photo ads</span><ad-slider id="bPhoto" label="Photo ads a month" unit="photo ads a month" unit-one="photo ad a month"></ad-slider></div>
-      <div class="dial"><span>AI video ads</span><ad-slider id="bVideo" label="AI video ads a month" unit="AI video ads a month" unit-one="AI video ad a month" big="2"></ad-slider></div>
+      <div class="dial"><span>AI video ads</span><ad-slider id="bVideo" label="AI video ads a month" unit="AI video ads a month" unit-one="AI video ad a month" big="1"></ad-slider></div>
       <div class="sum">
         <p class="what" id="bWhat"></p>
         <p class="big" aria-hidden="true"><span id="bPrice"></span><small>/mo</small></p>
@@ -312,9 +312,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 </footer>
 <div class="bar"><a class="btn go" href="#ask">Get my free ad</a></div>
 
-<script>
+<script type="module">
+import "/assets/adslider/ad-slider.js";
+import { curvePrice } from "/assets/adslider/curve.js";
+import { APPROVED, DRAFT } from "/assets/prices/ads-prices.js";
 (function () {
-  "use strict";
   /* Each kind of shop: ad colors (ground, text, accent), the button words and three first lines. "|" starts the accent line. */
   var KINDS = [
     ["Auto repair", "#15130F", "#FBF7EE", "#F5B301", "Call the shop", ["That noise|won't fix itself.", "Check engine light on?|We'll tell you why.", "Cold mornings.|Is your battery ready?"]],
@@ -325,21 +327,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
     ["Retail and gifts", "#16302A", "#F5F1E6", "#F2C879", "Come by", ["New in|this week.", "Gifts that look|like you tried.", "Shop small.|Find something good."]],
     ["Online store", "#0E0E10", "#F4F4F0", "#C8F560", "Shop now", ["Back|in stock.", "The one people|keep reordering.", "Packed by us.|Sent to your door."]]
   ];
+  /* Every price on this page comes from /assets/prices/ads-prices.js. */
+  var P = APPROVED.packs, F = APPROVED.fresh, FV = APPROVED.freshVideo, usd = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
+  var days = function (n) { return n + " days"; };
   var RATES = [
-    ["Image Ad Pack", "6 image ads from your photos, in feed and story sizes, with the words written", "2 days", "$149", ""],
-    ["Edit Pack", "4 short edits of clips you film, each with two first lines", "3 days", "$249", ""],
-    ["Video Ad Pack", "3 AI-made video ads, about 15 seconds, each with a second opening", "4 days", "$397", ""],
-    ["Campaign Kit", "6 image ads, 2 edits, 2 AI videos, the words and a one-page launch plan", "5 days", "$697", ""],
-    ["Fresh Ads", "8 new image ads and 2 new edits every month", "monthly", "$397", "/mo"],
-    ["Fresh Ads + Video", "Fresh Ads plus 2 new AI video ads every month", "monthly", "$597", "/mo"]
+    [P.image.name, "6 image ads from your photos, in feed and story sizes, with the words written", days(P.image.days), usd(P.image.price), ""],
+    [P.edit.name, "4 short edits of clips you film, each with two first lines", days(P.edit.days), usd(P.edit.price), ""],
+    [P.video.name, "3 AI-made video ads, about 15 seconds, each with a second opening", days(P.video.days), usd(P.video.price), ""],
+    [P.kit.name, "6 image ads, 2 edits, 2 AI videos, the words and a one-page launch plan", days(P.kit.days), usd(P.kit.price), ""],
+    [F.name, F.photoAds + " new image ads and " + F.edits + " new edits every month", "monthly", usd(F.monthly), "/mo"],
+    [FV.name, F.name + " plus " + FV.videos + " new AI video ads every month", "monthly", usd(FV.monthly), "/mo"]
   ];
-  /* DRAFT, waiting on Nolan's yes: the monthly plan when a shop wants more than the two Fresh Ads plans above.
-     At 8 photo ads it is Fresh Ads ($397), and with 2 videos it is Fresh Ads + Video ($597); the curve only prices what is past those. */
-  var BUILD = {
-    edits: 2,
-    photo: { min: 8, max: 60, curve: { base: 397, baseCount: 8, rate: 18.88, power: 0.9, roundTo: 10 } },
-    video: { min: 0, max: 8, start: 0, curve: { base: 200, baseCount: 2, rate: 95, power: 0.92, roundTo: 10 } }
-  };
+  /* The monthly plan when a shop wants more than the two Fresh Ads plans above. */
+  var BUILD = { edits: F.edits, photo: DRAFT.freshPhotos, video: DRAFT.freshVideos };
   var $ = function (id) { return document.getElementById(id); };
   var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   var state = { kind: 0, hook: 0 };
@@ -396,13 +396,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
   });
   draw();
 
-  /* The plan builder. The sliders load as a module; until they do, the two Fresh Ads rows above still say everything. */
-  window.addEventListener("adslider-ready", function (e) {
-    var curvePrice = e.detail.curvePrice, photo = $("bPhoto"), video = $("bVideo"), shown = null, raf = 0;
+  /* The plan builder. */
+  customElements.whenDefined("ad-slider").then(function () {
+    var photo = $("bPhoto"), video = $("bVideo"), shown = null, raf = 0;
     var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var usd = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
-    [[photo, BUILD.photo, "More than 60 photo ads a month? We will quote it."], [video, BUILD.video, "More than 8 videos a month? We will quote it."]].forEach(function (x) {
-      x[0].setAttribute("min", x[1].min); x[0].setAttribute("max", x[1].max); x[0].setAttribute("cap-note", x[2]); x[0].value = x[1].start == null ? x[1].min : x[1].start;
+    [[photo, BUILD.photo, "photo ads"], [video, BUILD.video, "videos"]].forEach(function (x) {
+      x[0].setAttribute("min", x[1].min); x[0].setAttribute("max", x[1].max); x[0].setAttribute("cap-note", "More than " + x[1].max + " " + x[2] + " a month? We will quote it."); x[0].value = x[1].min;
     });
     $("build").hidden = false;
     function total() { return curvePrice(BUILD.photo.curve, photo.value) + curvePrice(BUILD.video.curve, video.value); }
@@ -432,11 +431,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
     update();
   });
 })();
-</script>
-<script type="module">
-import "/assets/adslider/ad-slider.js";
-import { curvePrice } from "/assets/adslider/curve.js";
-customElements.whenDefined("ad-slider").then(() => window.dispatchEvent(new CustomEvent("adslider-ready", { detail: { curvePrice } })));
 </script>
 </body>
 </html>

@@ -1,0 +1,47 @@
+// The one place the ads prices are written. Every page that shows an ads price
+// (the Rabbit's deck, /shopads/, any later pricing page or deck) imports this file,
+// so the slider, the plan cards and the rate card cannot disagree.
+//
+// APPROVED holds prices Nolan has said yes to. Change one only when he says so.
+// DRAFT holds the slider curves. They price only what is past an approved plan,
+// so at the start of every slider the page shows an APPROVED price unchanged.
+
+export const APPROVED = Object.freeze({
+  // We make the ads and run them. The shop pays Meta for the ad money itself.
+  managed: Object.freeze({
+    starter: Object.freeze({ name: 'Ads Starter', monthly: 299, photoAds: '8 to 10', photoAdsTop: 10 }),
+    // Growth has no ad count on purpose: Nolan has not settled one.
+    growth: Object.freeze({ name: 'Ads Growth', monthly: 499 }),
+  }),
+  // We make the ads and hand over the files.
+  packs: Object.freeze({
+    image: Object.freeze({ name: 'Image Ad Pack', price: 149, days: 2 }),
+    edit: Object.freeze({ name: 'Edit Pack', price: 249, days: 3 }),
+    video: Object.freeze({ name: 'Video Ad Pack', price: 397, days: 4 }),
+    kit: Object.freeze({ name: 'Campaign Kit', price: 697, days: 5 }),
+  }),
+  fresh: Object.freeze({ name: 'Fresh Ads', monthly: 397, photoAds: 8, edits: 2 }),
+  freshVideo: Object.freeze({ name: 'Fresh Ads + Video', monthly: 597, videos: 2 }),
+});
+
+const fresh = APPROVED.fresh;
+const videoStep = (APPROVED.freshVideo.monthly - fresh.monthly) / APPROVED.freshVideo.videos;
+
+// Curve shape is explained in ../adslider/curve.js.
+export const DRAFT = Object.freeze({
+  // Extra photo ads on Ads Starter, past the 8 to 10 it starts with.
+  starterPhotos: Object.freeze({
+    min: APPROVED.managed.starter.photoAdsTop, max: 60,
+    extra: Object.freeze({ base: 0, baseCount: APPROVED.managed.starter.photoAdsTop, rate: 18.88, power: 0.9, roundTo: 10 }),
+  }),
+  // Photo ads on the Fresh Ads builder.
+  freshPhotos: Object.freeze({
+    min: fresh.photoAds, max: 60,
+    curve: Object.freeze({ base: fresh.monthly, baseCount: fresh.photoAds, rate: 18.88, power: 0.9, roundTo: 10 }),
+  }),
+  // AI video ads on the Fresh Ads builder. Each video uses plan credits, so the cap stays low.
+  freshVideos: Object.freeze({
+    min: 0, max: 4,
+    curve: Object.freeze({ base: videoStep * APPROVED.freshVideo.videos, baseCount: APPROVED.freshVideo.videos, rate: 95, power: 0.92, roundTo: 10 }),
+  }),
+});

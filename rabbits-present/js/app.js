@@ -67,7 +67,7 @@ function renderAll() {
   R('presets', BUDGET.presets.map((p) => `<button type="button" class="preset" role="radio" aria-checked="false" data-day="${p.day}"><span class="pr-day"><b>${FMT.money(p.day)}</b><small>a day</small></span><span class="pr-name">${esc(p.name)}</span><span class="pr-line">${esc(p.line)}</span><span class="pr-mo">${FMT.money(estimate(p.day).adMonthly)} a month to Meta</span><span class="pr-tick" aria-hidden="true">${icon('i-check')}</span></button>`).join(''));
   const feats = (list) => `<span class="pn-feat">${list.map((t) => `<span>${icon('i-check')}<span>${esc(t)}</span></span>`).join('')}</span>`;
   // The price and the first line follow the photo-ads slider, so they are bound instead of printed once.
-  const planFeats = (p) => `<span class="pn-feat">${p.features.map((t, i) => `<span>${icon('i-check')}<span${i ? '' : ` data-bind="plans.${p.id}.features.0"`}>${esc(t)}</span></span>`).join('')}</span>`;
+  const planFeats = (p) => `<span class="pn-feat">${p.features.map((t, i) => `<span>${icon('i-check')}<span${i || p.id !== AD_COUNT.plan ? '' : ` data-bind="plans.${p.id}.features.0"`}>${esc(t)}</span></span>`).join('')}</span>`;
   const planBtn = (p) => `<button type="button" class="pn" role="radio" aria-checked="false" data-plan="${p.id}"><span class="pn-badge" hidden>Fits your budget</span><span class="pn-name">${esc(p.name)}</span><span class="pn-price"><b data-bind="plans.${p.id}.monthly|money">${FMT.money(p.monthly)}</b><small>a month</small></span><span class="pn-fit">${esc(p.fit)}</span>${planFeats(p)}<span class="pn-tick" aria-hidden="true">${icon('i-check')}</span></button>`;
   R('plans', `<div class="pn-group" role="radiogroup" aria-label="Ads plan">${Object.values(PLANS).map(planBtn).join('')}</div>`
     + `<button type="button" class="pn pn-web" role="switch" aria-checked="false"><span class="sw" aria-hidden="true"></span><span class="sw-l" aria-hidden="true">Not added</span><span class="pn-name">${esc(WEBSITE.name)}</span><span class="pn-price"><b>${FMT.money(WEBSITE.price)}</b><small>one time</small></span><span class="pn-fit">Tap to add or remove it.</span>${feats(WEBSITE.features)}</button>`);
@@ -125,7 +125,7 @@ function paint(animate) {
     ads.setAttribute('cap-note', `More than ${AD_COUNT.max} a month? That is a custom quote.`);
     ads.toggleAttribute('reduced', reduced);
     ads.value = v.s.ads;
-    ads.price = v.q.plan.monthly;
+    ads.price = v.plans[AD_COUNT.plan].monthly;
   }
   $('.pill')?.setAttribute('aria-label', `See your price: ${FMT.money(v.q.firstMonth)} the first month`);
   pickUI(v.s);
@@ -724,7 +724,7 @@ function bindEvents() {
   document.addEventListener('keydown', onKey);
   const r = $('[data-model=day]');
   r?.addEventListener('input', () => set({ day: +r.value }, 'slider'));
-  $('[data-model=ads]')?.addEventListener('adslider', (e) => set({ ads: e.detail.value }, 'ads'));
+  $('[data-model=ads]')?.addEventListener('adslider', (e) => set({ ads: e.detail.value, plan: AD_COUNT.plan }, 'ads'));
   sceneSwipe($('#scenes'));
   lbSwipe($('#sh-ad'));
   const hit = $('.slab-hit');
