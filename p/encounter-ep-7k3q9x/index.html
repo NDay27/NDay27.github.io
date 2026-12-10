@@ -781,6 +781,11 @@ html.lenis{scroll-behavior:auto}
   #lifeCap{min-width:0;flex:1}
   .life-hint{padding-bottom:0}
 }
+/* phones that block autoplay (Low Power Mode) must never show the browser's own play button */
+video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none!important;opacity:0!important}
+#skyVid,#insideVid,.gv-bg video{pointer-events:none}
+.aperture video:not(.on){opacity:0}
+.aperture video{transition:opacity .6s ease}
 </style>
 </head>
 <body>
@@ -1215,6 +1220,13 @@ html.lenis{scroll-behavior:auto}
   var insideVid = document.getElementById('insideVid');
   var copyEl = root.querySelector('.door-copy');
   var skyVid = document.getElementById('skyVid');
+  if (skyVid) {
+    skyVid.removeAttribute('controls');
+    skyVid.addEventListener('playing', function(){ skyVid.classList.add('on'); });
+    var kick = function(){ if (skyVid.paused && window.scrollY < innerHeight) skyVid.play().catch(function(){}); };
+    window.addEventListener('touchstart', kick, {passive:true, once:true});
+    window.addEventListener('click', kick, {once:true});
+  }
   var h1El = copyEl.querySelector('h1'), lowEl = copyEl.querySelector('.door-low');
   function cl(x){ return Math.min(Math.max(x, 0), 1); }
   function ez(x){ return x < .5 ? 2*x*x : 1 - Math.pow(-2*x+2, 2)/2; }
