@@ -1,5 +1,7 @@
 # The new plans (proposal, not live until Nolan says yes)
 
+> **Update Dec 10: Nolan's Day One Web Design plan overtakes the website prices below.** His answers (Dec 9, evening, in the "Day One Web Design: launch plan" doc) say: no website prices are printed, and each company gets its own quote that covers what they get, what it costs and when they pay. Ads are their own plans under the Day One name: Ads Starter $299, Ads Growth $499 and Ads Ultra $750 a month, with the ad budget paid to Meta on the shop's own card, and a slider for more ads that stops at 60. Keep this file as the menu to quote from (what Launch, Pro and Partner include, build times, $0 down terms), not as printed prices. The storefront go-live in `4-changes.md` is on hold until the Day One site is built.
+
 Three plans, each doing a different job for the owner:
 
 | | **Launch** | **Pro** | **Partner** |
