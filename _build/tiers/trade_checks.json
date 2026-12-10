@@ -11222,5 +11222,245 @@
   "trade": "Tailor",
   "src": "Google listing category",
   "on": "2026-12-09"
+ },
+ "fixity-appliance-repair-brooklyn-ny": {
+  "v": "appliance",
+  "trade": "Appliance repair service",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "t-m-ii-go-washingtonville-ny": {
+  "v": "restaurant",
+  "trade": "Deli",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "sal-s-auto-care-detail-st-louis-mo": {
+  "v": "auto",
+  "trade": "Car repair and maintenance service",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "dione-nail-spa-avon-oh": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "don-criollo-bakery-restaurant-lakeland-lakeland-fl": {
+  "v": "restaurant",
+  "trade": "Puerto Rican restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "fred-s-cafe-29-choctaw-ok": {
+  "v": "restaurant",
+  "trade": "Breakfast restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "scruples-hair-salon-nj-woodbridge-nj": {
+  "v": "salon",
+  "trade": "Hair salon",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "chadds-ford-coffee-house-chadds-ford-pa": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "lethal-groundz-espresso-chehalis-wa": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "spiffy-s-bakery-napavine-wa": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "choco-crepes-cafe-north-arlington-nj": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "lahti-towing-ironwood-mi": {
+  "v": "towing",
+  "trade": "Towing service",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "flynn-fitness-weaverville-nc": {
+  "v": "gym",
+  "trade": "Gym",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "pro-nail-hair-carteret-nj": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "mcghee-electric-parrish-fl": {
+  "v": "electrical",
+  "trade": "Electrician",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "euromotive-auto-service-forest-hill-md": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "razor-1-kutz-barbershop-silverton-oh": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "rod-staff-llc-farmville-va": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "prestige-master-road-service-forsyth-ga": {
+  "v": "auto",
+  "trade": "Mechanic",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "b-g-towing-repair-llc-bowling-green-oh": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "bill-s-kustom-kut-barber-shop-loveland-oh": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "angel-nails-inside-meijer-avon-oh": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "del-haven-services-station-bel-air-md": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "creative-nails-addis-la": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "h-h-24-hour-towing-bettendorf-ia": {
+  "v": "towing",
+  "trade": "Towing service",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "apple-nails-versailles-versailles-ky": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "luxury-nails-spa-avon-lake-oh": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "kathryn-s-jewelry-connellsville-pa": {
+  "v": "jewelry",
+  "trade": "Jewelry store",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "blu-caf-kearny-nj": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "lyric-auto-bowling-green-oh": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "t-s-hair-designs-st-charles-mo": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "haircrafters-barbershop-sturgis-mi": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "buice-s-garage-inc-forsyth-ga": {
+  "v": "towing",
+  "trade": "Auto wrecker",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "weber-automotive-bowling-green-mo": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "lucky-nails-salon-spa-avon-oh": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "pine-lakes-plumbing-palm-coast-fl": {
+  "v": "plumbing",
+  "trade": "Plumber",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "a-w-flowers-events-llc-kearny-nj": {
+  "v": "florist",
+  "trade": "Florist",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "rootz-salon-color-studio-rincon-ga": {
+  "v": "salon",
+  "trade": "Beauty salon",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "malibu-nails-versailles-ky": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-10"
+ },
+ "vehicle-service-plus-bel-air-md": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-10"
  }
 }
