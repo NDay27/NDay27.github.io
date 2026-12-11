@@ -35,13 +35,13 @@ export const RUNGS = Object.freeze([
   Object.freeze({ id: 'custom', name: 'Custom', price: 'Quoted' }),
 ]);
 
-// NOT SET. Nolan decides these. Every null is a placeholder, never a number to show a customer.
-// While either is null, pages show Ultra as approved with no slider. Fill them in only with
-// numbers Nolan has given.
+// Ultra slider numbers. Nolan set both by card on Dec 9 2026, 11:09 PM CT: $41.67 for each
+// ad past the 18 ($750 / 18), slider to 60 ads, then a custom quote. A null here would hide
+// the slider again, so fill these only with numbers Nolan has given.
 export const TBD = Object.freeze({
   ultra: Object.freeze({
-    perExtraAd: null,  // TBD: dollars for each ad past the 18, for the slider
-    maxAds: null,      // TBD: where the slider stops and the custom quote starts
+    perExtraAd: 41.67, // dollars for each ad past the 18
+    maxAds: 60,        // where the slider stops and the custom quote starts
   }),
 });
 export const ultraSliderSet = () => Object.values(TBD.ultra).every((v) => v !== null);
@@ -49,6 +49,8 @@ export const ultraSliderSet = () => Object.values(TBD.ultra).every((v) => v !== 
 // Curve shape is explained in ../adslider/curve.js.
 export const DRAFT = Object.freeze({
   // Extra photo ads on Ads Starter, past the 8 to 10 it starts with.
+  // Nolan APPROVED this curve by card on Dec 9 2026, 11:07 PM CT ("Yes, use the draft prices"):
+  // 15 ads $379, 20 $449, 30 $579, 60 $939. Do not change it without him.
   starterPhotos: Object.freeze({
     min: APPROVED.managed.starter.photoAdsTop, max: 60,
     extra: Object.freeze({ base: 0, baseCount: APPROVED.managed.starter.photoAdsTop, rate: 18.88, power: 0.9, roundTo: 10 }),
