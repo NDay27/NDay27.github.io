@@ -9,13 +9,15 @@
 export const APPROVED = Object.freeze({
   // We make the ads and run them. The shop pays Meta for the ad money itself.
   managed: Object.freeze({
-    starter: Object.freeze({ name: 'Ads Starter', monthly: 299, photoAds: '8 to 10', photoAdsTop: 10 }),
-    // Nolan, Dec 8 2026: $499 buys 12 photo ads and 3 videos, 15 ads, so $33.27 an ad.
-    growth: Object.freeze({ name: 'Ads Growth', monthly: 499, photoAds: 12, videos: 3, ads: 15, perAd: 33.27 }),
-    // Nolan, Dec 9 2026: the top plan. $750 buys 12 photo ads, 3 video ads and 3 motion videos,
+    // List prices, Nolan Dec 11 2026, 2:24 PM CT ("Higher + founding rate"): Starter $449,
+    // Growth $749, Ultra $1,150. The first 3 new ad clients pay FOUNDING prices instead.
+    starter: Object.freeze({ name: 'Ads Starter', monthly: 449, photoAds: '8 to 10', photoAdsTop: 10 }),
+    // Growth is 12 photo ads and 3 videos, 15 ads, so $749 / 15 = $49.93 an ad.
+    growth: Object.freeze({ name: 'Ads Growth', monthly: 749, photoAds: 12, videos: 3, ads: 15, perAd: 49.93 }),
+    // Nolan, Dec 9 2026: the top plan. It buys 12 photo ads, 3 video ads and 3 motion videos,
     // 18 ads. A video ad is a short clip of the product in action or a quick demo. A motion video
     // is designed and animated: animated text, moving logos, graphics sliding in, the 3D feel.
-    ultra: Object.freeze({ name: 'Ultra', monthly: 750, photoAds: 12, videoAds: 3, motionVideos: 3, ads: 18 }),
+    ultra: Object.freeze({ name: 'Ultra', monthly: 1150, photoAds: 12, videoAds: 3, motionVideos: 3, ads: 18 }),
   }),
   // We make the ads and hand over the files.
   packs: Object.freeze({
@@ -24,6 +26,17 @@ export const APPROVED = Object.freeze({
     video: Object.freeze({ name: 'Video Ad Pack', price: 397, days: 4 }),
     kit: Object.freeze({ name: 'Campaign Kit', price: 697, days: 5 }),
   }),
+});
+
+// Founding rate (Nolan, Dec 11 2026, 2:24 PM CT): the first 3 new ad clients pay the old prices,
+// locked for 6 months, then move to the list price. Rabbit's keeps its signed $299 Starter.
+// Each extra ad on the slider costs the founding plan's own price per ad.
+export const FOUNDING = Object.freeze({
+  clients: 3,
+  months: 6,
+  starter: Object.freeze({ monthly: 299 }),
+  growth: Object.freeze({ monthly: 499, perAd: 33.27 }), // $499 / 15
+  ultra: Object.freeze({ monthly: 750, perExtraAd: 41.67 }), // $750 / 18
 });
 
 // The plans a customer is shown, in order.
@@ -35,12 +48,13 @@ export const RUNGS = Object.freeze([
   Object.freeze({ id: 'custom', name: 'Custom', price: 'Quoted' }),
 ]);
 
-// Ultra slider numbers. Nolan set both by card on Dec 9 2026, 11:09 PM CT: $41.67 for each
-// ad past the 18 ($750 / 18), slider to 60 ads, then a custom quote. A null here would hide
+// Ultra slider numbers. Nolan set the rule by card on Dec 9 2026, 11:09 PM CT: each ad past the 18
+// costs the plan's price / 18, slider to 60 ads, then a custom quote. At the Dec 11 list price
+// that is $1,150 / 18 = $63.89. A null here would hide
 // the slider again, so fill these only with numbers Nolan has given.
 export const TBD = Object.freeze({
   ultra: Object.freeze({
-    perExtraAd: 41.67, // dollars for each ad past the 18
+    perExtraAd: 63.89, // dollars for each ad past the 18
     maxAds: 60,        // where the slider stops and the custom quote starts
   }),
 });
@@ -50,7 +64,8 @@ export const ultraSliderSet = () => Object.values(TBD.ultra).every((v) => v !== 
 export const DRAFT = Object.freeze({
   // Extra photo ads on Ads Starter, past the 8 to 10 it starts with.
   // Nolan APPROVED this curve by card on Dec 9 2026, 11:07 PM CT ("Yes, use the draft prices"):
-  // 15 ads $379, 20 $449, 30 $579, 60 $939. Do not change it without him.
+  // 15 ads $379, 20 $449, 30 $579, 60 $939 (on the $299 Starter). The added amounts are unchanged on
+  // the $449 list price (15 ads $529, 20 $599, 30 $729, 60 $1,089). Do not change it without him.
   starterPhotos: Object.freeze({
     min: APPROVED.managed.starter.photoAdsTop, max: 60,
     extra: Object.freeze({ base: 0, baseCount: APPROVED.managed.starter.photoAdsTop, rate: 18.88, power: 0.9, roundTo: 10 }),

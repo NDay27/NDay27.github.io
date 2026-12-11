@@ -6,10 +6,12 @@
 // pictures and the walk-in reel, so it can't come from here.
 
 import { curvePrice } from '../../assets/adslider/curve.js';
-import { APPROVED, DRAFT, planMix } from '../../assets/prices/ads-prices.js';
+import { APPROVED, DRAFT, FOUNDING, planMix } from '../../assets/prices/ads-prices.js';
 
+// Rabbit's signed Ads Starter at $299 and is a founding client, so this deck shows the founding
+// prices (Nolan, Dec 11 2026), not the list prices.
 const { starter, growth } = APPROVED.managed;
-export const PRICES = Object.freeze({ starter: starter.monthly, growth: growth.monthly, website: 800 });
+export const PRICES = Object.freeze({ starter: FOUNDING.starter.monthly, growth: FOUNDING.growth.monthly, website: 800 });
 
 // Ads a month on each plan, past what it starts with. At `min` the price is the approved one.
 // Starter is photo ads only. Growth starts at 12 photo ads and 3 videos; its extra ads keep that
@@ -18,7 +20,7 @@ export const PRICES = Object.freeze({ starter: starter.monthly, growth: growth.m
 export const AD_COUNT = Object.freeze({
   starter: Object.freeze({ ...DRAFT.starterPhotos, key: 'ads', minLabel: starter.photoAds, unit: 'photo ads a month', short: 'Starter',
     line: (n) => `${n} new photo ads a month`, tag: (n) => `${n} photo ads` }),
-  growth: Object.freeze({ ...DRAFT.growthAds, key: 'gads', minLabel: String(growth.ads), unit: 'ads a month', short: 'Growth',
+  growth: Object.freeze({ ...DRAFT.growthAds, extra: Object.freeze({ ...DRAFT.growthAds.extra, rate: FOUNDING.growth.perAd }), key: 'gads', minLabel: String(growth.ads), unit: 'ads a month', short: 'Growth',
     line: (n) => { const m = planMix(growth, n); return `${m.photo} photo ads and ${m.video} video ads a month`; }, tag: (n) => `${n} ads` }),
 });
 const adsOf = (s, id) => s[AD_COUNT[id].key];

@@ -240,6 +240,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
       <div class="sum">
         <p class="what" id="uWhat"></p>
         <p class="big" aria-hidden="true"><span id="uPrice"></span><small>/mo</small></p>
+        <p class="what" id="uFound"></p>
         <a class="btn" href="#ask" id="uAsk">Ask for this plan</a>
       </div>
       <p class="sr-only" id="uLive" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
@@ -319,7 +320,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 <script type="module">
 import "/assets/adslider/ad-slider.js";
 import { curvePrice } from "/assets/adslider/curve.js";
-import { APPROVED, TBD, ultraSliderSet, planMix } from "/assets/prices/ads-prices.js";
+import { APPROVED, TBD, FOUNDING, ultraSliderSet, planMix } from "/assets/prices/ads-prices.js";
 (function () {
   /* Each kind of shop: ad colors (ground, text, accent), the button words and three first lines. "|" starts the accent line. */
   var KINDS = [
@@ -407,6 +408,7 @@ import { APPROVED, TBD, ultraSliderSet, planMix } from "/assets/prices/ads-price
     ads.setAttribute("min", start); ads.setAttribute("max", counts ? T.maxAds : start); ads.value = start;
     if (counts) { ads.setAttribute("cap-note", "More than " + T.maxAds + " a month? We will quote it."); $("uDial").hidden = false; }
     else if (new URLSearchParams(location.search).get("ultra") === "preview") $("uDraft").hidden = false;
+    $("uFound").textContent = "Founding rate: the first " + FOUNDING.clients + " new clients pay " + usd(FOUNDING.ultra.monthly) + " a month for " + FOUNDING.months + " months.";
     box.hidden = false;
     function total() { return counts ? curvePrice(curve, ads.value) : U.monthly; }
     function words() {
