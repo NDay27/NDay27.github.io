@@ -11,7 +11,8 @@ export const APPROVED = Object.freeze({
   managed: Object.freeze({
     // List prices, Nolan Dec 11 2026, 2:24 PM CT ("Higher + founding rate"): Starter $449,
     // Growth $749, Ultra $1,150. The first 3 new ad clients pay FOUNDING prices instead.
-    starter: Object.freeze({ name: 'Ads Starter', monthly: 449, photoAds: '8 to 10', photoAdsTop: 10 }),
+    // Starter is 8 photo ads (Nolan, Dec 11 2026, 2:27 PM CT; was "8 to 10"). The slider sells more.
+    starter: Object.freeze({ name: 'Ads Starter', monthly: 449, photoAds: 8, photoAdsTop: 8 }),
     // Growth is 12 photo ads and 3 videos, 15 ads, so $749 / 15 = $49.93 an ad.
     growth: Object.freeze({ name: 'Ads Growth', monthly: 749, photoAds: 12, videos: 3, ads: 15, perAd: 49.93 }),
     // Nolan, Dec 9 2026: the top plan. It buys 12 photo ads, 3 video ads and 3 motion videos,
@@ -62,10 +63,10 @@ export const ultraSliderSet = () => Object.values(TBD.ultra).every((v) => v !== 
 
 // Curve shape is explained in ../adslider/curve.js.
 export const DRAFT = Object.freeze({
-  // Extra photo ads on Ads Starter, past the 8 to 10 it starts with.
+  // Extra photo ads on Ads Starter, past the 8 it starts with.
   // Nolan APPROVED this curve by card on Dec 9 2026, 11:07 PM CT ("Yes, use the draft prices"):
-  // 15 ads $379, 20 $449, 30 $579, 60 $939 (on the $299 Starter). The added amounts are unchanged on
-  // the $449 list price (15 ads $529, 20 $599, 30 $729, 60 $1,089). Do not change it without him.
+  // 15 ads $379, 20 $449, 30 $579, 60 $939 (on the $299 Starter, counted past 10). Same rate and shape,
+  // now counted past the 8 Starter includes. Do not change the rate or shape without him.
   starterPhotos: Object.freeze({
     min: APPROVED.managed.starter.photoAdsTop, max: 60,
     extra: Object.freeze({ base: 0, baseCount: APPROVED.managed.starter.photoAdsTop, rate: 18.88, power: 0.9, roundTo: 10 }),
@@ -84,7 +85,7 @@ export const DRAFT = Object.freeze({
 // (Starter) adds photo ads only. The price per extra ad does not change with its kind.
 export function planMix(plan, count) {
   const base = {
-    photo: plan.photoAds === '8 to 10' ? plan.photoAdsTop : plan.photoAds,
+    photo: typeof plan.photoAds === 'string' ? plan.photoAdsTop : plan.photoAds,
     video: plan.videoAds ?? plan.videos ?? 0,
     motion: plan.motionVideos ?? 0,
   };

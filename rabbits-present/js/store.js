@@ -10,7 +10,11 @@ import { APPROVED, DRAFT, FOUNDING, planMix } from '../../assets/prices/ads-pric
 
 // Rabbit's signed Ads Starter at $299 and is a founding client, so this deck shows the founding
 // prices (Nolan, Dec 11 2026), not the list prices.
-const { starter, growth } = APPROVED.managed;
+// Its Starter also keeps the signed "8 to 10" photo ads, so its slider starts past 10.
+const { growth } = APPROVED.managed;
+const starter = Object.freeze({ ...APPROVED.managed.starter, photoAds: '8 to 10', photoAdsTop: 10 });
+const starterPhotos = Object.freeze({ ...DRAFT.starterPhotos, min: starter.photoAdsTop,
+  extra: Object.freeze({ ...DRAFT.starterPhotos.extra, baseCount: starter.photoAdsTop }) });
 export const PRICES = Object.freeze({ starter: FOUNDING.starter.monthly, growth: FOUNDING.growth.monthly, website: 800 });
 
 // Ads a month on each plan, past what it starts with. At `min` the price is the approved one.
@@ -18,7 +22,7 @@ export const PRICES = Object.freeze({ starter: FOUNDING.starter.monthly, growth:
 // 4 to 1 mix (planMix), so every 5th extra ad is a video.
 // `key` is where the owner's pick for that plan is saved.
 export const AD_COUNT = Object.freeze({
-  starter: Object.freeze({ ...DRAFT.starterPhotos, key: 'ads', minLabel: starter.photoAds, unit: 'photo ads a month', short: 'Starter',
+  starter: Object.freeze({ ...starterPhotos, key: 'ads', minLabel: starter.photoAds, unit: 'photo ads a month', short: 'Starter',
     line: (n) => `${n} new photo ads a month`, tag: (n) => `${n} photo ads` }),
   growth: Object.freeze({ ...DRAFT.growthAds, extra: Object.freeze({ ...DRAFT.growthAds.extra, rate: FOUNDING.growth.perAd }), key: 'gads', minLabel: String(growth.ads), unit: 'ads a month', short: 'Growth',
     line: (n) => { const m = planMix(growth, n); return `${m.photo} photo ads and ${m.video} video ads a month`; }, tag: (n) => `${n} ads` }),
