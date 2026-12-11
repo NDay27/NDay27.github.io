@@ -11462,5 +11462,246 @@
   "trade": "Auto repair shop",
   "src": "Google listing category",
   "on": "2026-12-10"
+ },
+ "el-vallarta-mckenzie-tn": {
+  "v": "restaurant",
+  "trade": "Mexican restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "kahve-cafe-clawson-mi": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "martin-alterations-tailoring-nixa-mo": {
+  "v": "tailor",
+  "trade": "Clothing alteration service",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "poppy-s-pit-grill-oklahoma-smokehouse-country-cooking-elk-city-ok": {
+  "v": "restaurant",
+  "trade": "Barbecue restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "jack-s-java-urban-cafe-paris-tn": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "holly-springs-japanese-auto-canton-ga": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "royalty-carpet-care-apple-valley-ca": {
+  "v": "carpetclean",
+  "trade": "Carpet cleaning service",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "lucky-spa-nails-lemoore-ca": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "jacks-muffler-shop-pleasant-valley-wv": {
+  "v": "muffler",
+  "trade": "Muffler shop",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "creation-nails-spa-lemoore-ca": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "white-s-company-jewelry-l-historic-downtown-rogers-ar-rogers-ar": {
+  "v": "jewelry",
+  "trade": "Jewelry store",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "peacocks-resale-llc-branson-west-mo": {
+  "v": "furniture",
+  "trade": "Used furniture store",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "plymouth-tailoring-alterations-plymouth-mi": {
+  "v": "tailor",
+  "trade": "Tailor",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "super-spa-nails-lemoore-ca": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "hip-and-humble-berryville-va": {
+  "v": "furniture",
+  "trade": "Antique furniture store",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "paragon-hair-salon-greenvale-ny": {
+  "v": "salon",
+  "trade": "Beauty salon",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "summit-diner-micco-fl": {
+  "v": "restaurant",
+  "trade": "Restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "artistic-designs-salon-lemoore-ca": {
+  "v": "salon",
+  "trade": "Hair salon",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "sips-coffee-gifts-gonzales-la": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "vip-suits-alterations-trussville-al": {
+  "v": "tailor",
+  "trade": "Clothing alteration service",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "nailish-salon-for-natural-nails-kennett-square-pa": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "2611-barber-shop-livingston-ca": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "west-lawn-auto-body-west-lawn-pa": {
+  "v": "autobody",
+  "trade": "Auto body shop",
+  "src": "Google listing category",
+  "on": "2026-12-11",
+  "name_ok": true
+ },
+ "main-street-coffee-cafe-elk-city-ok": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "barry-s-oil-llc-marion-tx": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "r-m-appliance-repair-la-crosse-wi": {
+  "v": "appliance",
+  "trade": "Appliance repair service",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "terri-s-canine-creations-moberly-mo": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "el-ranchito-fellsmere-fl": {
+  "v": "restaurant",
+  "trade": "Restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "valerio-s-tropical-bake-shop-south-san-francisco-ca": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "lucy-s-hair-studio-lemoore-ca": {
+  "v": "salon",
+  "trade": "Beauty salon",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "bm-fence-solutions-egg-harbor-township-nj": {
+  "v": "fence",
+  "trade": "Fence contractor",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "renninger-auto-body-services-ren-auto-body-wyomissing-pa": {
+  "v": "autobody",
+  "trade": "Auto body shop",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "mesquita-motors-salt-lake-city-ut": {
+  "v": "smallengine",
+  "trade": "Small engine repair service",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "la-terraza-caf-vacaville-ca": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "route-66-goodies-pacific-mo": {
+  "v": "thrift",
+  "trade": "Antique store",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "mason-s-mongrel-s-dog-training-kennel-s-elberta-al": {
+  "v": "dogtrain",
+  "trade": "Dog trainer",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "215-fence-llc-warminster-township-pa": {
+  "v": "fence",
+  "trade": "Fence contractor",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "bodak-beauty-scappoose-or": {
+  "v": "salon",
+  "trade": "Beauty salon",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "tinder-collision-repair-llc-fairmont-wv": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-11"
+ },
+ "ye-olde-thrift-shoppe-oradell-nj": {
+  "v": "thrift",
+  "trade": "Thrift store",
+  "src": "Google listing category",
+  "on": "2026-12-11"
  }
 }
