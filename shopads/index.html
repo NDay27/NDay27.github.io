@@ -319,7 +319,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 <script type="module">
 import "/assets/adslider/ad-slider.js";
 import { curvePrice } from "/assets/adslider/curve.js";
-import { APPROVED, TBD, ultraSliderSet } from "/assets/prices/ads-prices.js";
+import { APPROVED, TBD, ultraSliderSet, planMix } from "/assets/prices/ads-prices.js";
 (function () {
   /* Each kind of shop: ad colors (ground, text, accent), the button words and three first lines. "|" starts the accent line. */
   var KINDS = [
@@ -410,7 +410,8 @@ import { APPROVED, TBD, ultraSliderSet } from "/assets/prices/ads-prices.js";
     box.hidden = false;
     function total() { return counts ? curvePrice(curve, ads.value) : U.monthly; }
     function words() {
-      return (ads.value - U.videoAds - U.motionVideos) + " photo ads, " + U.videoAds + " video ads and " + U.motionVideos + " motion videos every month";
+      var m = planMix(U, Number(ads.value));
+      return m.photo + " photo ads, " + m.video + " video ads and " + m.motion + " motion videos every month";
     }
     function glide(t0) {
       var to = total();

@@ -61,3 +61,26 @@ export const DRAFT = Object.freeze({
     extra: Object.freeze({ base: 0, baseCount: APPROVED.managed.growth.ads, rate: APPROVED.managed.growth.perAd, power: 1, roundTo: 1 }),
   }),
 });
+
+// What a plan's ads are made of at a given count. Nolan, Dec 11 2026: extra ads keep the plan's
+// own mix, not photo ads only. Growth is 12 photo + 3 video (4 to 1), so every 5th extra ad is a
+// video. Ultra is 12 photo + 3 video + 3 motion (4 to 1 to 1), so each 6 extra ads are 4 photo,
+// 1 video and 1 motion, spaced out (photo, photo, video, photo, photo, motion). A photo-only plan
+// (Starter) adds photo ads only. The price per extra ad does not change with its kind.
+export function planMix(plan, count) {
+  const base = {
+    photo: plan.photoAds === '8 to 10' ? plan.photoAdsTop : plan.photoAds,
+    video: plan.videoAds ?? plan.videos ?? 0,
+    motion: plan.motionVideos ?? 0,
+  };
+  const start = base.photo + base.video + base.motion;
+  const extra = Math.max(0, count - start);
+  const kinds = ['video', 'motion'].filter((k) => base[k] > 0);
+  const mix = { ...base };
+  kinds.forEach((k, i) => {
+    const offset = (kinds.length - 1 - i) / kinds.length; // staggers video and motion apart
+    mix[k] += Math.floor((extra * base[k]) / start + offset);
+  });
+  mix.photo = count - mix.video - mix.motion;
+  return mix;
+}
