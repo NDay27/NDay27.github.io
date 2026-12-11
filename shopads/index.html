@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shop Ads · ads for local shops, made in two days · Nolan Day Studio</title>
-<meta name="description" content="Image ads, edits of your own clips and AI-made video ads for local and online shops. Six image ads for $149, done in two days. Your first ad is free.">
+<meta name="description" content="Image ads, edits of your own clips and AI-made video ads for local and online shops. Six image ads for $249, done in two days. Your first ad is free.">
 <link rel="canonical" href="https://nday27.github.io/shopads/">
 <meta property="og:title" content="Shop Ads: ads for your shop, made in two days">
-<meta property="og:description" content="Six image ads for $149. Edits and video too. Your first ad is free.">
+<meta property="og:description" content="Six image ads for $249. Edits and video too. Your first ad is free.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nday27.github.io/shopads/">
 <meta name="theme-color" content="#121210">
@@ -184,7 +184,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
       <h1>Your shop's ads, made in <span>two days.</span></h1>
       <p class="lede">Image ads, edits of clips you film, and AI-made video. Put your name on one right here. If you like it, we send it to you free.</p>
       <ul class="facts">
-        <li>Six image ads <span>$149, in two days</span></li>
+        <li>Six image ads <span>$249, in two days</span></li>
         <li>Four edits of your clips <span>$249, in three days</span></li>
         <li>Your first ad <span>free, before you pay anything</span></li>
       </ul>
@@ -217,9 +217,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
     <p class="kick">What we make</p>
     <h2>Three kinds of ad. You pick.</h2>
     <div class="kinds">
-      <div class="kind"><h3>Image ads</h3><p>Your real photos and logo, laid out and written to stop a thumb. Sized for the feed and for stories. No AI people in them.</p><b>from $149</b></div>
+      <div class="kind"><h3>Image ads</h3><p>Your real photos and logo, laid out and written to stop a thumb. Sized for the feed and for stories. No AI people in them.</p><b>from $249</b></div>
       <div class="kind"><h3>Edits</h3><p>Film a few clips on your phone: the shop, hands at work, the finished job. We cut them into short ads with a first line, captions and an end card.</p><b>from $249</b></div>
-      <div class="kind"><h3>AI video</h3><p>Short video ads made with AI from your photos. Always marked as AI-made. An AI person is a presenter and never plays your customer.</p><b>from $397</b></div>
+      <div class="kind"><h3>AI video</h3><p>Short video ads made with AI from your photos. Always marked as AI-made. An AI person is a presenter and never plays your customer.</p><b>in the Campaign Kit</b></div>
     </div>
   </div>
 </section>
@@ -336,9 +336,8 @@ import { APPROVED, TBD, FOUNDING, ultraSliderSet, planMix } from "/assets/prices
   var P = APPROVED.packs, usd = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
   var days = function (n) { return n + " days"; };
   var RATES = [
-    [P.image.name, "6 image ads from your photos, in feed and story sizes, with the words written", days(P.image.days), usd(P.image.price), ""],
+    [P.image.name, "6 image ads from your photos, in feed and story sizes, with the words written. Sign up for Ads Starter within " + P.image.creditTowardStarterDays + " days and the full price counts toward it.", days(P.image.days), usd(P.image.price), ""],
     [P.edit.name, "4 short edits of clips you film, each with two first lines", days(P.edit.days), usd(P.edit.price), ""],
-    [P.video.name, "3 AI-made video ads, about 15 seconds, each with a second opening", days(P.video.days), usd(P.video.price), ""],
     [P.kit.name, "6 image ads, 2 edits, 2 AI videos, the words and a one-page launch plan", days(P.kit.days), usd(P.kit.price), ""]
   ];
   var $ = function (id) { return document.getElementById(id); };

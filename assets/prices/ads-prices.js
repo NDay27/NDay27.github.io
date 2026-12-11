@@ -22,9 +22,11 @@ export const APPROVED = Object.freeze({
   }),
   // We make the ads and hand over the files.
   packs: Object.freeze({
-    image: Object.freeze({ name: 'Image Ad Pack', price: 149, days: 2 }),
+    // Nolan, Dec 11 2026, 2:30 PM CT: Image Pack $249 (was $149); its full price counts toward
+    // Ads Starter if the shop signs within 30 days. The Video Ad Pack is retired: the AI video
+    // credits go to the monthly plans.
+    image: Object.freeze({ name: 'Image Ad Pack', price: 249, days: 2, creditTowardStarterDays: 30 }),
     edit: Object.freeze({ name: 'Edit Pack', price: 249, days: 3 }),
-    video: Object.freeze({ name: 'Video Ad Pack', price: 397, days: 4 }),
     kit: Object.freeze({ name: 'Campaign Kit', price: 697, days: 5 }),
   }),
 });
