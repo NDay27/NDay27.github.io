@@ -40,6 +40,11 @@ export const FOUNDING = Object.freeze({
   ultra: Object.freeze({ monthly: 750, perExtraAd: 41.67 }), // $750 / 18
 });
 
+// Prepay (Nolan, Dec 11 2026, 2:28 PM CT): pay 3 months up front, save 10%. One discount per
+// sale, so it does not stack with the founding rate.
+export const PREPAY = Object.freeze({ months: 3, off: 0.1 });
+export const prepayPrice = (monthly) => Math.round(monthly * PREPAY.months * (1 - PREPAY.off));
+
 // The plans a customer is shown, in order.
 export const RUNGS = Object.freeze([
   Object.freeze({ id: 'sample', name: 'Sample', price: 'Free, once' }),
