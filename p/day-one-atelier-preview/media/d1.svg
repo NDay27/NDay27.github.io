@@ -1,0 +1,13 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" overflow="visible" xmlns:c2pa="http://c2pa.org/manifest"><defs><linearGradient id="g19" gradientUnits="userSpaceOnUse" x1="5" y1="5" x2="95" y2="95"><stop offset="0" stop-color="#1F5BFF"/><stop offset="0.5" stop-color="#7A35FF"/><stop offset="1" stop-color="#FF3D9A"/></linearGradient>
+    <linearGradient id="w19" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#CFD6FF"/></linearGradient>
+    <linearGradient id="h19" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="s19" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.6"/></filter>
+    <clipPath id="c19"><rect x="5" y="5" width="90" height="90" rx="23"/></clipPath></defs>
+    <rect x="5" y="5" width="90" height="90" rx="23" fill="url(#g19)"/>
+    <g clip-path="url(#c19)"><ellipse cx="38" cy="2" rx="62" ry="36" fill="url(#h19)"/>
+    <g transform="translate(25.400000000000006 24) scale(0.7)"><path d="M14 8 H50 A42 42 0 0 1 50 92 H14 Z" fill="#fff" opacity=".2"/></g>
+    <g transform="translate(20.400000000000006 19.5) scale(0.7)"><path d="M14 8 H50 A42 42 0 0 1 50 92 H14 Z" fill="#0B0330" opacity=".5" filter="url(#s19)"/></g></g>
+    <g transform="translate(15.400000000000006 14) scale(0.7)"><path d="M14 8 H50 A42 42 0 0 1 50 92 H14 Z" fill="url(#w19)"/></g>
+    <g transform="translate(15.400000000000006 14) scale(0.7)"><path d="M59 25 V75 H44.5 V42.5 L33 50 V36.5 L48 25 Z" fill="url(#g119)"/></g>
+    <defs><linearGradient id="g119" gradientUnits="userSpaceOnUse" x1="30" y1="20" x2="62" y2="80"><stop offset="0" stop-color="#1F5BFF"/><stop offset="0.5" stop-color="#7A35FF"/><stop offset="1" stop-color="#FF3D9A"/></linearGradient></defs>
+    <rect x="5.6" y="5.6" width="88.8" height="88.8" rx="22.4" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/></svg>
