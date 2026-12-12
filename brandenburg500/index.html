@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Precision Drafting Solutions · Architectural drafting and design</title>
+<meta name="description" content="Construction drawings for homes, commercial buildings, post frame, churches, machine shops, hobby buildings and stall barns. 21 years of drafting. Sample site by Nolan Day Studio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f1ea">
+<meta property="og:title" content="Precision Drafting Solutions · $500 preview">
+<meta property="og:image" content="https://nday27.github.io/brandenburg/dwg/floor-plan-a-800.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317202b'/%3E%3Cpath d='M8 24V8h7a8 8 0 0 1 0 16z' fill='none' stroke='%23f4f1ea' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="preload" as="fetch" href="../brandenburg/dwg/floor-plan-a.svg" crossorigin>
+<link rel="stylesheet" href="../brandenburg/b.css">
+<style>
+:root{--paper:#f4f1ea;--paper2:#ebe6db;--ink:#17202b;--muted:#59616c;--line:#d6cfc1;--accent:#c23b22;--onaccent:#fff;--cbg:#f4f1ea;
+--serif:"Instrument Serif",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--g:clamp(18px,4.2vw,48px)}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--g)}
+.grid{background-image:linear-gradient(#17202b0d 1px,transparent 1px),linear-gradient(90deg,#17202b0d 1px,transparent 1px),linear-gradient(#17202b06 1px,transparent 1px),linear-gradient(90deg,#17202b06 1px,transparent 1px);background-size:96px 96px,96px 96px,16px 16px,16px 16px;background-position:-1px -1px}
+.lbl{font:500 12px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:.98;margin:0;text-wrap:balance}
+h1{font-size:clamp(50px,7vw,96px)}
+.yrs .n{font-family:var(--serif)}.yrs .dim{color:var(--accent)}
+h1 em,h2 em{font-style:italic}
+h2{font-size:clamp(40px,5.4vw,72px)}
+p{margin:0;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:4px;text-decoration:none;font-weight:600;font-size:16px;border:1.5px solid var(--ink);background:transparent;cursor:pointer}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn svg{width:18px;height:18px}
+section{scroll-margin-top:60px}
+
+/* header */
+.hd{border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.mk{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mk .m{width:40px;height:34px;font-size:13px!important;border:1.5px solid var(--ink);display:grid;place-items:center;font:500 15px/1 var(--mono)}
+.mk b{font:600 16px/1.1 var(--sans);display:block}
+.mk small{font:500 11px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hd nav{display:flex;gap:28px;font-size:15px}
+.hd nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+.hd nav a:hover{color:var(--ink)}
+.hd .tel{font:500 15px/1 var(--mono);text-decoration:none;display:flex;align-items:center;gap:8px;min-height:44px}
+@media (max-width:900px){.hd nav{display:none}}
+@media (max-width:520px){.hd .tel span{display:none}}
+
+/* hero */
+.hero{padding:clamp(36px,6vw,80px) 0 clamp(48px,6vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero .lead{margin-top:22px;font-size:clamp(17px,1.4vw,19px);color:var(--muted);max-width:30em}
+.hero .lead b{color:var(--ink);font-weight:600}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .trust{margin-top:22px;display:flex;gap:18px;flex-wrap:wrap}
+.sheet{position:relative;background:#fbf9f4;border:1.5px solid var(--ink);box-shadow:0 1px 0 #fff inset,0 30px 60px -30px #17202b55}
+.sheet .dw{position:relative;aspect-ratio:2376/1836;margin:14px 14px 0;border:1px solid var(--ink);overflow:hidden;color:var(--ink)}
+.sheet .dw svg{position:absolute;inset:0;width:100%;height:100%}
+.dw .s{stroke:currentColor}
+.dw .f{fill:currentColor;opacity:0;transition:opacity .9s ease-out}
+.dw.drawn .f{opacity:1}
+.dw .s{stroke-dasharray:1 1;stroke-dashoffset:1}
+.dw.go .s{animation:plot var(--d,3s) cubic-bezier(.45,.05,.3,1) var(--w,0s) forwards}
+@keyframes plot{to{stroke-dashoffset:0}}
+.dw .cloud{fill:none;stroke:var(--accent);stroke-width:7;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1)}
+.dw.drawn .cloud{stroke-dashoffset:0}
+.note{position:absolute;right:4%;top:7%;background:var(--accent);color:#fff;font:500 12px/1.25 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:8px 10px;opacity:0;transform:translateY(6px);transition:opacity .5s ease-out 1.1s,transform .5s ease-out 1.1s;pointer-events:none}
+.dw.drawn ~ .note,.sheet.drawn .note{opacity:1;transform:none}
+.tb{display:grid;grid-template-columns:2.2fr 1fr 1fr .8fr;margin:0 14px 14px;border:1px solid var(--ink);border-top:0}
+.tb>div{padding:9px 12px;border-left:1px solid var(--ink);min-width:0}
+.tb>div:first-child{border-left:0}
+.tb .k{font:500 10px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tb .v{font:500 13px/1.3 var(--mono);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.tb .big{font:400 22px/1 var(--serif);font-style:italic;margin-top:4px}
+@media (max-width:960px){.hero .wrap{grid-template-columns:1fr}.hero .copy{order:0}.sheet{order:1}}
+@media (max-width:560px){.tb{grid-template-columns:1.6fr 1fr}.tb>div:nth-child(3){border-left:0;border-top:1px solid var(--ink)}.tb>div:nth-child(4){border-top:1px solid var(--ink)}.sheet .dw{margin:10px 10px 0}.tb{margin:0 10px 10px}}
+
+/* sheet index */
+.idx{padding:clamp(56px,8vw,120px) 0;background:var(--ink);color:#ece8df}
+.idx .lbl{color:#9aa3ae}
+.idx .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.idx .top p{max-width:30em;color:#b8bec7}
+.idx ol{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.idx li a{display:block;text-decoration:none;color:inherit}
+.idx figure{margin:0;background:#f4f1ea;padding:10px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.idx li a:hover figure{transform:translateY(-4px)}
+.idx img{width:100%;aspect-ratio:1000/773;object-fit:cover;border:1px solid #17202b}
+.idx .cap{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:baseline;padding:14px 2px 0;border-top:1px solid #ffffff22;margin-top:14px}
+.idx .no{font:500 13px/1 var(--mono);color:#9aa3ae}
+.idx .t{font:400 24px/1.1 var(--serif)}
+.idx .kd{font:500 11px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#9aa3ae}
+.idx .open{font:500 12px/1 var(--mono);color:#ece8df;opacity:.7}
+@media (max-width:900px){.idx ol{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.idx ol{grid-template-columns:1fr}}
+
+/* schedule */
+.sch{padding:clamp(56px,8vw,120px) 0}
+.sch .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px)}
+.sch .intro p{margin-top:18px;color:var(--muted);max-width:26em}
+table{width:100%;border-collapse:collapse;font-size:16px;border:1.5px solid var(--ink);background:#fbf9f4}
+caption{caption-side:top;text-align:left;padding-bottom:10px}
+th{font:500 11px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 14px;border-bottom:1.5px solid var(--ink)}
+td{padding:0 14px;height:60px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td.m{font:500 13px/1 var(--mono);width:64px;color:var(--muted)}
+td.m span{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--ink);border-radius:50%;color:var(--ink)}
+td.n{font:400 24px/1.1 var(--serif)}
+td.a{text-align:right}
+td.a a{display:inline-flex;align-items:center;min-height:44px;font:500 13px/1 var(--mono);color:var(--accent);text-decoration:none;white-space:nowrap}
+td.a a:hover{text-decoration:underline}
+@media (max-width:900px){.sch .wrap{grid-template-columns:1fr}}
+@media (max-width:480px){td.a a .l{display:none}td{padding:0 10px}th{padding:12px 10px}}
+
+/* steps */
+.st{padding:clamp(56px,8vw,112px) 0;background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.st ol{list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.st ol::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:var(--ink)}
+.st li{position:relative;padding:44px 24px 0 0}
+.st li::before{content:"";position:absolute;left:0;top:6px;width:1px;height:19px;background:var(--ink)}
+.st li::after{content:"";position:absolute;left:-5px;top:10px;width:11px;height:11px;border:1px solid var(--ink);transform:rotate(45deg);background:var(--paper2)}
+.st .n{font:500 12px/1 var(--mono);letter-spacing:.1em;color:var(--muted)}
+.st h3{font:400 28px/1.1 var(--serif);margin:10px 0 8px}
+.st p{color:var(--muted);font-size:16px}
+@media (max-width:860px){.st ol{grid-template-columns:1fr 1fr;row-gap:40px}.st ol::before{display:none}}
+@media (max-width:520px){.st ol{grid-template-columns:1fr}}
+
+/* contact */
+.ct{padding:clamp(56px,8vw,120px) 0}
+.ct .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+.ct .big{display:block;margin-top:28px;font:400 clamp(36px,4.6vw,58px)/1 var(--serif);text-decoration:none}
+.ct .big:hover{color:var(--accent)}
+.ct .em{display:inline-block;margin-top:12px;font:500 15px/1.4 var(--mono);text-decoration:none;border-bottom:1px solid var(--line);word-break:break-all}
+.ct .vc{margin-top:28px}
+form{border:1.5px solid var(--ink);background:#fbf9f4}
+form .hd2{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1.5px solid var(--ink)}
+.fld{display:block;padding:12px 16px;border-bottom:1px solid var(--line)}
+.fld span{display:block;font:500 11px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fld input,.fld select,.fld textarea{display:block;width:100%;border:0;background:transparent;padding:8px 0 2px;font-size:17px;outline:none;border-radius:0;appearance:none}
+.fld textarea{resize:vertical;min-height:84px}
+.fld:focus-within{background:#fff}
+form .go{display:flex;gap:12px;flex-wrap:wrap;padding:16px}
+form .err{color:var(--accent);font:500 13px/1.3 var(--mono);padding:0 16px 14px;min-height:1.3em}
+@media (max-width:900px){.ct .wrap{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font:500 12px/1.6 var(--mono);color:var(--muted)}
+.wm{display:block;width:100%;height:auto;margin:clamp(8px,2vw,24px) 0 clamp(18px,3vw,36px);color:var(--ink);overflow:visible}.wm text{font-family:var(--serif);font-weight:400;font-style:italic;fill:currentColor}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.dw .s{stroke-dasharray:none;animation:none!important}.dw .f,.dw .cloud,.note{transition:none!important}.idx figure,.press{transition:none}}
+</style>
+</head>
+<body>
+<div class="pb" role="region" aria-label="Sample plans">
+  <p class="nt"><b>Sample site</b><span class="long"> by Nolan Day Studio for Precision Drafting Solutions</span></p>
+  <nav aria-label="Plan versions"><a href="../brandenburg500/" aria-current="page"><span class="nm">Preview</span> $500</a><a href="../brandenburg800/"><span class="nm">Preview</span> $800</a><a href="../brandenburg1250/"><span class="nm">Site</span> $1,250</a></nav>
+  <a class="mine press" href="https://nday27.github.io/yes/?biz=Precision%20Drafting%20Solutions&amp;town=">Make it mine</a>
+</div>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="mk" href="#top" aria-label="Precision Drafting Solutions, home"><span class="m">PDS</span><span><b>Precision Drafting Solutions</b><small>Architectural drafting</small></span></a>
+    <nav aria-label="Sections"><a href="#sheets">Drawings</a><a href="#types">What I draw</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
+    <a class="tel" href="tel:+13098405614"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>(309) 840-5614</span></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero grid abh" aria-labelledby="h1"><div class="ab grd" aria-hidden="true" style="--o:.09"></div>
+  <div class="wrap">
+    <div class="copy">
+      <p class="lbl">Precision Drafting Solutions</p>
+      <h1 id="h1" style="margin-top:18px">Barndominiums to <em>commercial.</em></h1>
+      <div class="yrs"><span class="dim">Experience</span><span class="n">21</span><span class="t">years of<br>experience<small>Certified drafting technician</small></span></div><p class="lead"><b>I design and engineer all of your architectural needs.</b> I draw barndominiums to homes to commercial projects, plus post frame, churches, machine shops, hobby buildings and stall barns. I&#8217;m here for all of your needs.</p>
+      <div class="ctas">
+        <a class="btn p press" href="tel:+13098405614"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Call now</a>
+        <a class="btn press" href="#contact">Send a sketch</a>
+      </div>
+      <div class="trust"><span class="lbl" id="plotted">Plotting sheet…</span></div>
+    </div>
+    <figure class="sheet" id="sheet" style="margin:0">
+      <div class="dw" id="dw" role="img" aria-label="A first floor plan by Precision Drafting Solutions for a commercial building, drawing itself line by line"></div>
+      <p class="note" aria-hidden="true">Rev 1 · your project here</p>
+      <div class="tb">
+        <div><div class="k">Drawn by</div><div class="big">Precision Drafting</div></div>
+        <div><div class="k">Drawing</div><div class="v">Floor plan A</div></div>
+        <div><div class="k">Phone</div><div class="v"><a href="tel:+13098405614" style="text-decoration:none">309-840-5614</a></div></div>
+        <div><div class="k">Sheet</div><div class="v">01 of 06</div></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="idx abh dark" id="sheets" aria-labelledby="h-sheets"><div class="ab br" aria-hidden="true" style="--o:.05;--sz:1400px auto;--pos:center top"></div>
+  <div class="wrap">
+    <div class="top">
+      <div><p class="lbl">Sheet index</p><h2 id="h-sheets" style="margin-top:14px">Six sheets, <em>all mine.</em></h2></div>
+      <p>Plans, foundations, wall sections and details from my own sets. Tap a sheet to open it full size.</p>
+    </div>
+    <ol>
+      <li><a href="../brandenburg/dwg/floor-plan-a.svg" target="_blank" rel="noopener"><figure><img src="../brandenburg/dwg/floor-plan-a-800.webp" width="800" height="618" alt="First floor plan, commercial building" loading="lazy"></figure><div class="cap"><span class="no">01</span><span><span class="t">First floor plan</span><br><span class="kd">Commercial</span></span><span class="open">Open ↗</span></div></a></li>
+      <li><a href="../brandenburg/dwg/foundation-plan.svg" target="_blank" rel="noopener"><figure><img src="../brandenburg/dwg/foundation-plan-800.webp" width="800" height="618" alt="Foundation plan for the same building" loading="lazy"></figure><div class="cap"><span class="no">02</span><span><span class="t">Foundation plan</span><br><span class="kd">Commercial</span></span><span class="open">Open ↗</span></div></a></li>
+      <li><a href="../brandenburg/dwg/wall-sections.svg" target="_blank" rel="noopener"><figure><img src="../brandenburg/dwg/wall-sections-800.webp" width="800" height="618" alt="Block and steel stud wall sections" loading="lazy"></figure><div class="cap"><span class="no">03</span><span><span class="t">Wall sections</span><br><span class="kd">Block and steel stud</span></span><span class="open">Open ↗</span></div></a></li>
+      <li><a href="../brandenburg/dwg/dock-footing.svg" target="_blank" rel="noopener"><figure><img src="../brandenburg/dwg/dock-footing-800.webp" width="800" height="618" alt="Loading dock, ramp and footing details" loading="lazy"></figure><div class="cap"><span class="no">04</span><span><span class="t">Dock and footing details</span><br><span class="kd">Loading dock, ramp, columns</span></span><span class="open">Open ↗</span></div></a></li>
+      <li><a href="../brandenburg/dwg/bathroom-details.svg" target="_blank" rel="noopener"><figure><img src="../brandenburg/dwg/bathroom-details-800.webp" width="800" height="618" alt="Restroom plans, elevations and fixture schedule" loading="lazy"></figure><div class="cap"><span class="no">05</span><span><span class="t">Restroom details</span><br><span class="kd">Plans, elevations, schedule</span></span><span class="open">Open ↗</span></div></a></li>
+      <li><a href="../brandenburg/dwg/house-plans-baker.svg" target="_blank" rel="noopener"><figure><img src="../brandenburg/dwg/house-plans-baker-800.webp" width="800" height="618" alt="House plan with garage, great room and kitchen" loading="lazy"></figure><div class="cap"><span class="no">06</span><span><span class="t">House plan</span><br><span class="kd">Home with garage</span></span><span class="open">Open ↗</span></div></a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sch abh" id="types" aria-labelledby="h-types"><div class="ab ws" aria-hidden="true" style="--o:.08;--sz:min(1000px,95%) auto;--pos:left -60px bottom -40px"></div>
+  <div class="wrap">
+    <div class="intro">
+      <p class="lbl">Drawing schedule</p>
+      <h2 id="h-types" style="margin-top:14px">What I <em>draw.</em></h2>
+      <p>Barndominiums to homes to commercial projects. Tap one to text me about yours.</p>
+    </div>
+    <table>
+      <caption class="sr">Building types I draft</caption>
+      <thead><tr><th scope="col">Mark</th><th scope="col">Building</th><th scope="col" style="text-align:right">Ask</th></tr></thead>
+      <tbody id="types-rows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="st abh" id="how" aria-labelledby="h-how"><div class="ab dk" aria-hidden="true" style="--o:.07;--sz:min(1100px,110%) auto;--pos:right -80px center"></div>
+  <div class="wrap">
+    <p class="lbl">How a drafting job goes</p>
+    <h2 id="h-how" style="margin-top:14px">From your sketch <em>to a full set.</em></h2>
+    <ol>
+      <li><div class="n">01</div><h3>Send what you have</h3><p>A napkin sketch, measurements, photos or an old plan. Text or email works.</p></li>
+      <li><div class="n">02</div><h3>Talk it through</h3><p>I ask the questions a crew will ask, before anything gets drawn.</p></li>
+      <li><div class="n">03</div><h3>Mark it up</h3><p>You get the drawings, circle what to change, and send them back.</p></li>
+      <li><div class="n">04</div><h3>Build from it</h3><p>The finished set goes to you and your builder.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="ct grid abh" id="contact" aria-labelledby="h-ct"><div class="ab fd" aria-hidden="true" style="--o:.06;--sz:min(1200px,120%) auto;--pos:left -120px bottom -60px"></div>
+  <div class="wrap">
+    <div>
+      <p class="lbl">Start a drawing</p>
+      <h2 id="h-ct" style="margin-top:14px">Tell me about <em>the building.</em></h2>
+      <a class="big" href="tel:+13098405614">(309) 840-5614</a>
+      <a class="em" href="mailto:dbrandenburg2006@gmail.com">dbrandenburg2006@gmail.com</a>
+      <div class="vc"><a class="btn press" id="vcard" href="#" download="Precision-Drafting-Solutions.vcf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.7 1.8-2.5 3.2-2.5s2.6.8 3.2 2.5M14 10h4M14 13h4"/></svg>Save my contact</a></div>
+    </div>
+    <form id="req" novalidate>
+      <div class="hd2"><span class="lbl">Drawing request</span><span class="lbl">To: PDS</span></div>
+      <label class="fld"><span>Your name</span><input name="name" autocomplete="name" required></label>
+      <label class="fld"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label class="fld"><span>Building</span><select name="type" id="typesel"></select></label>
+      <label class="fld"><span>What you need drawn</span><textarea name="msg" rows="3" placeholder="Size, where it goes, what you have so far"></textarea></label>
+      <div class="go"><button class="btn p press" type="submit" data-via="email">Email it</button><button class="btn press" type="submit" data-via="text">Text it instead</button></div>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap" style="display:block"><svg class="wm" viewBox="0 0 1000 300" aria-hidden="true" focusable="false"><text x="0" y="235" font-size="270" textLength="1000" lengthAdjust="spacingAndGlyphs">Precision</text></svg></div><div class="wrap"><span>Precision Drafting Solutions · Architectural drafting and design</span><span>Sample site by Nolan Day Studio. Drawings are real PDS sheets.</span></div></footer>
+
+<nav class="cb" id="cb" aria-label="Contact Precision Drafting Solutions"><a class="p press" href="tel:+13098405614">Call now</a><a class="press" href="sms:+13098405614?&amp;body=Hi%2C%20I%20need%20drawings%20for%20">Text</a><a class="press" href="mailto:dbrandenburg2006@gmail.com">Email</a></nav>
+
+<script>
+(()=>{
+const q=new URLSearchParams(location.search);if(q.has('embed'))document.documentElement.classList.add('embed');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TEL='+13098405614',MAIL='dbrandenburg2006@gmail.com';
+const TYPES=['Barndominiums','Homes','Commercial buildings','Post frame buildings','Churches','Machine shops','Hobby buildings','Stall barns'];
+const sms=t=>`sms:${TEL}?&body=${encodeURIComponent('Hi, I need drawings for '+t)}`;
+document.getElementById('types-rows').innerHTML=TYPES.map((t,i)=>`<tr><td class="m"><span>${String.fromCharCode(65+i)}</span></td><td class="n">${t}</td><td class="a"><a href="${sms(t.toLowerCase().replace(/s$/,'').replace(/^homes?$/,'a home'))}">Text<span class="l">&nbsp;about one</span>&nbsp;→</a></td></tr>`).join('');
+document.getElementById('typesel').innerHTML='<option value="">Choose one</option>'+TYPES.map(t=>`<option>${t}</option>`).join('')+'<option>Something else</option>';
+
+/* the plotter: Don's real floor plan draws itself */
+const dw=document.getElementById('dw'),sheet=document.getElementById('sheet'),out=document.getElementById('plotted');
+fetch('../brandenburg/dwg/floor-plan-a.svg').then(r=>r.text()).then(t=>{
+  dw.innerHTML=t;const svg=dw.querySelector('svg');svg.setAttribute('aria-hidden','true');
+  const ss=[...svg.querySelectorAll('.s')];let segs=0;
+  ss.forEach(p=>{segs+=(p.getAttribute('d').match(/[lc]/g)||[]).length});
+  /* revision cloud around the open shop floor */
+  const c=document.createElementNS('http://www.w3.org/2000/svg','path');
+  const x0=1715,y0=420,x1=2225,y1=880,r=34;let d=`M${x0} ${y0}`;
+  const arc=(ax,ay,bx,by)=>{const n=Math.max(2,Math.round(Math.hypot(bx-ax,by-ay)/(r*2)));let s='';for(let i=1;i<=n;i++){const x=ax+(bx-ax)*i/n,y=ay+(by-ay)*i/n;s+=`A${r} ${r} 0 0 1 ${x.toFixed(0)} ${y.toFixed(0)}`}return s};
+  d+=arc(x0,y0,x1,y0)+arc(x1,y0,x1,y1)+arc(x1,y1,x0,y1)+arc(x0,y1,x0,y0);
+  c.setAttribute('d',d);c.setAttribute('class','cloud');c.setAttribute('pathLength','1');svg.appendChild(c);
+  const fmt=n=>n.toLocaleString('en-US');
+  if(RM){dw.classList.add('drawn');sheet.classList.add('drawn');out.textContent=fmt(segs)+' lines on this sheet';return}
+  /* thin lines first, heavy walls last, like a pen plotter */
+  ss.sort((a,b)=>parseFloat(a.getAttribute('stroke-width'))-parseFloat(b.getAttribute('stroke-width')));
+  ss.forEach((p,i)=>{p.setAttribute('pathLength','1');p.style.setProperty('--w',(i*.28).toFixed(2)+'s');p.style.setProperty('--d',(2.2+i*.12).toFixed(2)+'s')});
+  const total=(ss.length-1)*.28+2.2+(ss.length-1)*.12;
+  const start=()=>{dw.classList.add('go');const t0=performance.now();
+    const tick=now=>{const k=Math.min(1,(now-t0)/(total*1000));out.textContent=fmt(Math.round(segs*(1-Math.pow(1-k,2))))+' lines plotted';if(k<1)requestAnimationFrame(tick);else{dw.classList.add('drawn');sheet.classList.add('drawn');out.textContent=fmt(segs)+' lines on this sheet'}};requestAnimationFrame(tick)};
+  const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();requestAnimationFrame(start)}},{threshold:.25});io.observe(dw);
+}).catch(()=>{dw.innerHTML='<img src="../brandenburg/dwg/floor-plan-a-800.webp" width="800" height="618" alt="">'});
+
+/* save-contact card */
+const vc=['BEGIN:VCARD','VERSION:3.0','N:;Precision Drafting Solutions;;;','FN:Precision Drafting Solutions','ORG:Precision Drafting Solutions','TITLE:Certified drafting technician','TEL;TYPE=CELL:+1-309-840-5614','EMAIL:'+MAIL,'URL:'+location.href.split('#')[0],'END:VCARD'].join('\r\n');
+document.getElementById('vcard').href='data:text/vcard;charset=utf-8,'+encodeURIComponent(vc);
+
+/* request form: hands off to the visitor's own email or text app */
+const f=document.getElementById('req'),err=document.getElementById('err');
+f.addEventListener('submit',e=>{e.preventDefault();const via=e.submitter&&e.submitter.dataset.via||'email';const v=Object.fromEntries(new FormData(f));
+  if(!v.name.trim()){err.textContent='Add your name so I know who it is.';f.name.focus();return}
+  if(v.phone.replace(/\D/g,'').length<10){err.textContent='Add a 10-digit phone number.';f.phone.focus();return}
+  err.textContent='';const body=`Hi, this is ${v.name.trim()} (${v.phone.trim()}).\nBuilding: ${v.type||'not sure yet'}\n${v.msg.trim()}`;
+  location.href=via==='text'?`sms:${TEL}?&body=${encodeURIComponent(body)}`:`mailto:${MAIL}?subject=${encodeURIComponent('Drawing request: '+(v.type||'new project'))}&body=${encodeURIComponent(body)}`});
+
+/* hide the call bar while the form is on screen */
+const cb=document.getElementById('cb');new IntersectionObserver(e=>cb.classList.toggle('hide',e[0].isIntersecting),{threshold:.2}).observe(f);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Website proposal set · Precision Drafting Solutions</title>
+<meta name="description" content="Three website plans for Precision Drafting Solutions, built from its own CAD drawings. Prepared by Nolan Day Studio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b111d">
+<meta property="og:title" content="Website proposal set · Precision Drafting Solutions">
+<meta property="og:image" content="https://nday27.github.io/brandenburg/dwg/floor-plan-a-800.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="preload" as="fetch" href="../dwg/floor-plan-a.svg" crossorigin>
+<style>
+:root{--bg:#0b111d;--bg2:#0f1726;--ink:#e9edf5;--mu:#8e98ab;--line:#ffffff1a;--line2:#ffffff33;--ac:#5b86ff;--acd:#5b86ff26;--sans:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;--g:clamp(18px,3.4vw,48px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (min-width:1000px) and (min-height:640px){html{scroll-snap-type:y proximity}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px;opacity:.35;mask:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 85%)}
+a{color:inherit}
+h1,h2,h3{font-weight:700;letter-spacing:-.045em;line-height:.95;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,7vw,112px)}
+h2{font-size:clamp(36px,5vw,76px)}
+h1 em,h2 em{font-style:normal;color:var(--ac)}
+p{margin:0}
+.mono,.lbl{font-family:var(--mono)}
+.lbl{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--mu)}
+.lbl b{color:var(--ac);font-weight:500}
+.lead{color:#c3cad8;font-size:clamp(17px,1.4vw,20px);max-width:56ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.btn:hover{border-color:var(--ink)}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.p:hover{background:#7499ff;border-color:#7499ff}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+
+/* top bar */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;height:56px;display:flex;align-items:center;gap:16px;padding:0 var(--g);background:#0b111de6;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .who{font:500 13px/1.2 var(--mono);letter-spacing:.04em;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .who b{color:var(--ink);font-weight:500}
+.top nav{margin-left:auto;display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px}
+.top nav a{font:500 13px/1 var(--mono);text-decoration:none;color:var(--mu);padding:9px 12px;border-radius:999px;white-space:nowrap}
+.top nav a:hover{color:var(--ink);background:#ffffff0d}
+.top .go{min-height:40px;padding:0 16px;font-size:14px}
+@media (max-width:760px){.top .who span{display:none}.top nav a{padding:9px 9px}.top .go{display:none}}
+.top .pb{min-height:40px;padding:0 14px;font:500 13px/1 var(--mono);letter-spacing:.04em;gap:8px}
+.top .pb svg{width:14px;height:14px}
+@media (max-width:520px){.top .pb span{display:none}.top .pb{padding:0 12px}}
+
+/* present mode: the set takes the whole screen, one sheet at a time */
+html.pres .top{transform:translateY(-100%);pointer-events:none}
+.top{transition:transform .35s}
+html.pres .sheet{min-height:100vh;min-height:100dvh;padding-top:40px}
+html.pres{scroll-snap-type:y mandatory}
+html.pres body{cursor:default}
+html.pres.idle body,html.pres.idle a,html.pres.idle button{cursor:none}
+.hud{position:fixed;left:50%;bottom:22px;transform:translate(-50%,24px);z-index:60;display:flex;align-items:center;gap:4px;padding:6px;border:1px solid var(--line2);border-radius:999px;background:#0b111dee;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--mu);white-space:nowrap}
+html.pres .hud{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+html.pres.idle .hud{opacity:0;pointer-events:none}
+.hud button{width:38px;height:38px;border-radius:999px;border:0;background:transparent;color:var(--ink);font:500 18px/1 var(--sans);cursor:pointer;display:grid;place-items:center}
+.hud button:hover{background:#ffffff14}
+.hud button:disabled{opacity:.3;cursor:default;background:none}
+.hud .t{padding:0 10px;min-width:220px;text-align:center}
+.hud .t b{color:var(--ac);font-weight:500}
+.hud .t span{color:var(--ink)}
+.hud .x{font-size:13px;width:auto;padding:0 14px;border-left:1px solid var(--line);border-radius:0 999px 999px 0}
+.hud .bar{position:absolute;left:18px;right:18px;bottom:-1px;height:2px;border-radius:2px;background:var(--line)}
+.hud .bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s}
+@media (max-width:600px){.hud .t{min-width:0}.hud .t span{display:none}}
+.pstart{position:fixed;inset:0;z-index:70;display:none;place-items:center;background:#0b111df2;text-align:center;padding:24px}
+.pstart.on{display:grid}
+.pstart p{color:var(--mu);margin-top:14px;font:500 13px/1.6 var(--mono);letter-spacing:.05em}
+
+/* sheet index rail */
+.rail{position:fixed;left:var(--g);top:50%;transform:translateY(-50%);z-index:40;display:none;flex-direction:column;gap:2px}
+@media (min-width:1240px){.rail{display:flex}}
+.rail a{display:flex;align-items:center;gap:10px;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--mu);text-decoration:none;padding:7px 0}
+.rail a i{width:14px;height:1px;background:var(--line2);transition:width .3s,background-color .3s}
+.rail a span{opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s;white-space:nowrap}
+.rail:hover a span,.rail a.on span{opacity:1;transform:none}
+.rail a.on{color:var(--ink)}
+.rail a.on i{width:28px;background:var(--ac)}
+
+/* a sheet = one page of the set */
+.sheet{position:relative;z-index:1;min-height:100vh;min-height:100svh;padding:92px var(--g) 40px;display:flex;flex-direction:column;scroll-snap-align:start}
+@media (min-width:1240px){.sheet{padding-left:calc(var(--g) + 150px)}}
+.frame{position:relative;flex:1;display:flex;flex-direction:column;border:1px solid var(--line2);padding:clamp(22px,3.2vw,48px);padding-bottom:clamp(80px,9vw,100px)}
+/* grid references on the border, like a real drawing sheet */
+.frame::before,.frame::after{content:"";position:absolute;pointer-events:none}
+.frame::before{left:0;right:0;top:-1px;height:8px;background:repeating-linear-gradient(90deg,var(--line2) 0 1px,transparent 1px 12.5%)}
+.frame::after{top:0;bottom:0;left:-1px;width:8px;background:repeating-linear-gradient(180deg,var(--line2) 0 1px,transparent 1px 25%)}
+.refs{position:absolute;inset:0;pointer-events:none;font:500 10px/1 var(--mono);color:#ffffff40}
+.refs span{position:absolute}
+.tblk{position:absolute;right:-1px;bottom:-1px;display:grid;grid-template-columns:auto auto auto;border:1px solid var(--line2);background:var(--bg);font:500 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.tblk>div{padding:9px 12px;border-left:1px solid var(--line)}
+.tblk>div:first-child{border-left:0}
+.tblk b{display:block;margin-top:5px;color:var(--ink);font-weight:500;font-size:12px}
+.tblk .no b{color:var(--ac);font-size:20px;letter-spacing:0}
+@media (max-width:640px){.tblk .sc{display:none}.tblk{grid-template-columns:auto auto}}
+.sh-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 40px;margin-bottom:clamp(24px,3vw,40px)}
+.sh-head .lbl{margin-bottom:14px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* G-000 cover */
+.cover .frame{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,60px);align-items:center}
+@media (max-width:999px){.cover .frame{grid-template-columns:1fr}}
+.cover h1{margin:16px 0 22px;font-size:clamp(44px,5.4vw,86px)}
+.cover .meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 28px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+.cover .meta b{display:block;font:600 clamp(26px,2.6vw,38px)/1 var(--sans);letter-spacing:-.03em;color:var(--ink)}
+.cover .meta span{font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.dw{position:relative;aspect-ratio:2376/1836;color:#c9d3e6;border:1px solid var(--line2);background:#0d1524}
+.dw svg{position:absolute;inset:0;width:100%;height:100%}
+.dw .s{stroke:currentColor;stroke-dasharray:1 1;stroke-dashoffset:1}
+.dw .s[stroke-width]{vector-effect:none}
+.dw.go .s{animation:plot var(--d,3s) cubic-bezier(.45,.05,.3,1) var(--w,0s) forwards}
+.dw.drawn .s{stroke-dashoffset:0;animation:none}
+.dw .f{fill:currentColor;opacity:0;transition:opacity .9s}
+.dw.drawn .f{opacity:.9}
+@keyframes plot{to{stroke-dashoffset:0}}
+.dw .ct{position:absolute;left:12px;bottom:10px;font:500 11px/1 var(--mono);letter-spacing:.05em;color:var(--mu)}
+.dw .hd{position:absolute;top:0;bottom:0;width:1px;left:0;background:var(--ac);box-shadow:0 0 18px 2px var(--ac);opacity:0}
+.dw.go:not(.drawn) .hd{opacity:.8;animation:sweep var(--t,8s) linear forwards}
+@keyframes sweep{from{left:0}to{left:100%}}
+.scroll{position:absolute;left:50%;bottom:-28px;transform:translateX(-50%);font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--mu);text-transform:uppercase}
+
+/* G-001 existing conditions */
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px)}
+@media (max-width:820px){.paths{grid-template-columns:1fr}}
+.path{border:1px solid var(--line2);padding:24px;position:relative}
+.path h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.03em;margin:10px 0 22px}
+.path ol{list-style:none;margin:0;padding:0;position:relative}
+.path ol::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:1px;background:var(--line2)}
+.path li{position:relative;display:flex;gap:14px;align-items:flex-start;padding:9px 0}
+.path li i{flex:none;width:23px;height:23px;border-radius:50%;border:1px solid var(--line2);background:var(--bg);display:grid;place-items:center;font:500 10px/1 var(--mono);font-style:normal;color:var(--mu)}
+.path.bad li:last-child{color:#9aa3b5;text-decoration:line-through;text-decoration-color:#ffffff55}
+.path.good{border-color:var(--ac);background:linear-gradient(var(--acd),transparent 60%)}
+.path.good li i{border-color:var(--ac);color:var(--ac)}
+.path.good li:last-child{font-weight:600}
+.note{margin-top:22px;font:400 14px/1.5 var(--sans);color:var(--mu);max-width:70ch}
+
+/* G-101 live plans */
+.sw{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line2);border-radius:999px}
+.sw button{all:unset;cursor:pointer;padding:11px 16px;border-radius:999px;font:500 14px/1 var(--mono);color:var(--mu);white-space:nowrap}
+.sw button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.sw button:focus-visible{outline:2px solid var(--ac)}
+.live{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(20px,3vw,44px);align-items:start}
+@media (max-width:1099px){.live{grid-template-columns:1fr}}
+.stage{position:relative;display:flex;gap:clamp(16px,2.5vw,34px);align-items:flex-end;padding:30px 0 34px 0}
+.dev{position:relative;flex:none}
+.dev .scr{position:relative;overflow:hidden;background:#fff;border-radius:10px}
+.dev iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.dev.lap{flex:1;min-width:0}
+.dev.lap .scr{aspect-ratio:1280/800;border:8px solid #1b2333;border-radius:14px}
+.dev.lap::after{content:"";display:block;height:10px;margin:0 -4%;background:#1b2333;border-radius:0 0 12px 12px}
+.dev.ph{width:clamp(150px,15vw,200px)}
+.dev.ph .scr{aspect-ratio:390/844;border:7px solid #1b2333;border-radius:26px}
+@media (max-width:520px){.sw{display:flex;width:100%}.sw button{flex:1;text-align:center;padding:11px 4px;font-size:12.5px}}
+@media (max-width:700px){.dev.lap{display:none}.dev.ph{width:min(260px,70vw);margin:0 auto}.stage{justify-content:center}}
+/* CAD dimension strings above / beside the devices */
+.dim{position:absolute;font:500 10.5px/1 var(--mono);color:var(--ac);letter-spacing:.04em;pointer-events:none}
+.dim.h{left:0;right:0;top:-22px;height:12px;border-left:1px solid var(--ac);border-right:1px solid var(--ac)}
+.dim.h::before{content:"";position:absolute;left:0;right:0;top:6px;height:1px;background:var(--ac)}
+.dim.h span{position:absolute;left:50%;top:0;transform:translateX(-50%);background:var(--bg);padding:0 6px;line-height:12px}
+.loading{position:absolute;inset:0;display:grid;place-items:center;background:#0f1726;color:var(--mu);font:500 12px/1 var(--mono);letter-spacing:.06em;transition:opacity .4s}
+.loading.off{opacity:0;pointer-events:none}
+.keys h3{font-size:clamp(28px,2.6vw,40px);letter-spacing:-.04em}
+.keys .pr{font:600 15px/1 var(--mono);color:var(--ac);margin:12px 0 18px}
+.keys ol{list-style:none;margin:0 0 22px;padding:0;counter-reset:k}
+.keys li{counter-increment:k;display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.45}
+.keys li::before{content:counter(k);flex:none;width:24px;height:22px;display:grid;place-items:center;font:500 10px/1 var(--mono);color:var(--ac);border:1px solid var(--ac);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.keys .row{display:flex;flex-wrap:wrap;gap:8px}
+.keys .btn{min-height:44px;padding:0 16px;font-size:14px}
+.tourbar{height:2px;background:var(--line);margin-top:14px;overflow:hidden}
+.tourbar i{display:block;height:100%;width:0;background:var(--ac)}
+
+/* G-102 schedule */
+.sched{width:100%;border-collapse:collapse;font-size:15px}
+.sched th,.sched td{padding:13px 14px;border:1px solid var(--line2);text-align:left;vertical-align:top}
+.sched thead th{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mu);background:#ffffff06}
+.sched thead th b{display:block;margin-top:6px;font:700 26px/1 var(--sans);letter-spacing:-.03em;color:var(--ink);text-transform:none}
+.sched thead th.hi{background:var(--acd);border-color:var(--ac)}
+.sched tbody th{font-weight:500;color:#c3cad8;width:34%}
+.sched td{text-align:center;font:500 14px/1.3 var(--mono);color:var(--mu)}
+.sched td.y{color:var(--ink)}
+.sched td.y::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ac);vertical-align:1px}
+.sched td.hi{background:#5b86ff0d}
+.sched td small{display:block;margin-top:5px;font:400 12px/1.35 var(--sans);color:var(--mu)}
+.schedwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:700px){.sched{min-width:600px}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px;font:500 12px/1.4 var(--mono);color:var(--mu)}
+
+/* G-103 calc */
+.calc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,60px);align-items:start}
+@media (max-width:899px){.calc{grid-template-columns:1fr}}
+.inp{display:grid;gap:26px}
+.inp label{display:block}
+.inp .v{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.inp .v b{font:600 30px/1 var(--sans);letter-spacing:-.03em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--ac) var(--f,50%),var(--line2) var(--f,50%))}
+input[type=range]::-moz-range-track{height:2px;background:var(--line2)}
+input[type=range]::-moz-range-progress{height:2px;background:var(--ac)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-10px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 1px var(--ink)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ink);border:4px solid var(--bg)}
+.out{border:1px solid var(--line2)}
+.out .r{display:grid;grid-template-columns:70px 1fr auto;gap:14px;align-items:center;padding:16px 18px;border-top:1px solid var(--line)}
+.out .r:first-child{border-top:0}
+.out .r .m{font:500 12px/1 var(--mono);color:var(--mu)}
+.out .r .bar{height:6px;background:var(--line);position:relative;overflow:hidden}
+.out .r .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ac);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.out .r b{font:600 18px/1 var(--mono);white-space:nowrap}
+.out .eq{padding:16px 18px;border-top:1px solid var(--line2);font:500 13px/1.6 var(--mono);color:var(--mu);background:#ffffff05}
+.out .eq b{color:var(--ink);font-weight:500}
+
+/* G-104 sequence */
+.seq{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+@media (max-width:899px){.seq{grid-template-columns:1fr 1fr;row-gap:30px}}
+@media (max-width:520px){.seq{grid-template-columns:1fr}}
+.seq li{list-style:none;position:relative;padding:28px 22px 0 0}
+.seq li::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--line2)}
+.seq li::after{content:"";position:absolute;left:0;top:4px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--ac)}
+.seq li.now::after{background:var(--ac)}
+.seq .lbl{display:block;margin-bottom:10px}
+.seq h3{font-size:24px;letter-spacing:-.03em;margin-bottom:10px}
+.seq p{color:#b4bccb;font-size:15.5px}
+.seq{padding:0;margin:0}
+.extra{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(28px,4vw,48px)}
+@media (max-width:899px){.extra{grid-template-columns:1fr}}
+.extra div{border:1px dashed var(--line2);padding:18px 20px;font-size:15px;color:#b4bccb}
+.extra b{display:block;color:var(--ink);margin-bottom:6px;font-weight:600}
+
+/* G-105 approval */
+.appr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+@media (max-width:899px){.appr{grid-template-columns:1fr}}
+.pick{display:grid;gap:10px;margin:26px 0}
+.pick label{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px 18px;border:1px solid var(--line2);cursor:pointer;transition:border-color .2s,background-color .2s}
+.pick label:hover{border-color:#ffffff66}
+.pick input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--line2);margin:0;display:grid;place-items:center}
+.pick input:checked{border-color:var(--ac)}
+.pick input:checked::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ac)}
+.pick label:has(input:checked){border-color:var(--ac);background:var(--acd)}
+.pick b{font-weight:600}
+.pick span{font:500 14px/1 var(--mono);color:var(--mu)}
+.stampbox{position:relative;aspect-ratio:4/3;border:1px solid var(--line2);display:grid;place-items:center;overflow:hidden;background:repeating-linear-gradient(-45deg,transparent 0 22px,#ffffff06 22px 23px)}
+.stampbox .ph{font:500 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mu);text-align:center;padding:20px}
+.stamp{position:absolute;left:50%;top:50%;width:min(78%,380px);padding:22px 20px;border:4px double var(--ac);border-radius:10px;color:var(--ac);text-align:center;transform:translate(-50%,-50%) rotate(-8deg) scale(2.2);opacity:0;pointer-events:none;font-family:var(--mono)}
+.stamp .t1{font:700 clamp(26px,3vw,38px)/1 var(--mono);letter-spacing:.06em}
+.stamp .t2{margin-top:10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.stamp .t3{margin-top:8px;font-size:12px;opacity:.85}
+.stampbox.on .stamp{animation:stamp .5s cubic-bezier(.3,1.4,.5,1) forwards}
+.stampbox.on .ph{opacity:0}
+@keyframes stamp{0%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(2.2)}60%{opacity:1}100%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}}
+.after{margin-top:18px;font-size:15px;color:var(--mu);min-height:3em}
+.after a{color:var(--ink)}
+footer{position:relative;z-index:1;padding:28px var(--g) 40px;font:500 12px/1.6 var(--mono);color:var(--mu);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media (min-width:1240px){footer{padding-left:calc(var(--g) + 150px)}}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.dw .s{stroke-dashoffset:0}.dw .f{opacity:.9}.stampbox.on .stamp{animation:none;opacity:1;transform:translate(-50%,-50%) rotate(-8deg)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="who"><b>Proposal set</b><span> · Precision Drafting Solutions · by Nolan Day Studio</span></div>
+  <nav aria-label="Open a plan"><a href="../../brandenburg500/">$500</a><a href="../../brandenburg800/">$800</a><a href="../../brandenburg1250/">$1,250</a></nav>
+  <button class="btn pb" type="button" id="presB" aria-pressed="false" title="Present full screen (P)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/></svg><span>Present</span></button>
+  <a class="btn p go" href="#g105">Approve a plan</a>
+</header>
+<div class="hud" id="hud" role="toolbar" aria-label="Presenter controls">
+  <button type="button" id="hP" aria-label="Previous sheet">&#8249;</button>
+  <div class="t" aria-live="polite"><b id="hNo">G-000</b> <span id="hNm">Cover</span> · <span id="hC" style="color:var(--mu)">1 / 7</span></div>
+  <button type="button" id="hN" aria-label="Next sheet">&#8250;</button>
+  <button type="button" class="x" id="hX">Exit</button>
+  <div class="bar"><i id="hB"></i></div>
+</div>
+<div class="pstart" id="pstart"><div><h2>Proposal set</h2><p>Precision Drafting Solutions</p><button class="btn p" type="button" id="pgo" style="margin-top:28px">Start presenting</button><p>Arrows or space to move · Esc to leave</p></div></div>
+
+<nav class="rail" aria-label="Sheet index">
+  <a href="#g000"><i></i>G-000<span>Cover</span></a>
+  <a href="#g001"><i></i>G-001<span>Existing conditions</span></a>
+  <a href="#g101"><i></i>G-101<span>The three plans, live</span></a>
+  <a href="#g102"><i></i>G-102<span>Plan schedule</span></a>
+  <a href="#g103"><i></i>G-103<span>Payback calc</span></a>
+  <a href="#g104"><i></i>G-104<span>Build sequence</span></a>
+  <a href="#g105"><i></i>G-105<span>Approval</span></a>
+</nav>
+
+<main>
+<!-- G-000 -->
+<section class="sheet cover" id="g000" data-no="G-000">
+  <div class="frame">
+    <div>
+      <p class="lbl rv"><b>Website proposal</b> · Prepared for Precision Drafting Solutions</p>
+      <h1 class="rv">A website drawn to the same standard as <em>your plans.</em></h1>
+      <p class="lead rv">Three plans, each built from your own CAD sheets. Open any of them right now on your phone. Nothing goes live until you approve it.</p>
+      <div class="meta rv">
+        <div><b>3</b><span>Plans, all live</span></div>
+        <div><b>6</b><span>of your drawings in each</span></div>
+        <div><b>1 day</b><span>From yes to live</span></div>
+      </div>
+      <div class="cta rv"><a class="btn p" href="#g101">See the plans live</a><a class="btn" href="#g102">Compare them</a></div>
+    </div>
+    <div class="rv">
+      <div class="dw" id="dw" role="img" aria-label="Your first floor plan, plotting line by line"><i class="hd"></i><span class="ct" id="ct">Loading sheet…</span></div>
+    </div>
+    <div class="tblk"><div>Sheet<b>Cover</b></div><div class="sc">Scale<b>NTS</b></div><div class="no">No.<b>G-000</b></div></div>
+  </div>
+</section>
+
+<!-- G-001 -->
+<section class="sheet" id="g001" data-no="G-001">
+  <div class="frame">
+    <div class="sh-head">
+      <div><p class="lbl rv"><b>G-001</b> · Existing conditions</p>
+      <h2 class="rv">Someone hears your name. <em>What do they find?</em></h2></div>
+      <p class="lead rv">Homeowners, builders and shop owners look you up before they call. The site is what answers for you while you're at the drafting table.</p>
+    </div>
+    <div class="paths">
+      <div class="path bad rv"><p class="lbl">Without a site</p><h3>The search comes up empty.</h3>
+        <ol><li><i>1</i>A friend says "call Precision Drafting"</li><li><i>2</i>They search the name on their phone</li><li><i>3</i>No drawings, no list of what you draw</li><li><i>4</i>They call whoever shows up first</li></ol></div>
+      <div class="path good rv"><p class="lbl"><b>With your site</b></p><h3>Your work answers first.</h3>
+        <ol><li><i>1</i>A friend says "call Precision Drafting"</li><li><i>2</i>They search and land on your site</li><li><i>3</i>Real plans, foundations, wall sections, 21 years</li><li><i>4</i>They tap your number and call you</li></ol></div>
+    </div>
+    <p class="note rv">Every plan opens with your phone number one tap away and shows the barndominiums, homes, shops and commercial buildings you draw.</p>
+    <div class="tblk"><div>Sheet<b>Existing conditions</b></div><div class="sc">Scale<b>NTS</b></div><div class="no">No.<b>G-001</b></div></div>
+  </div>
+</section>
+
+<!-- G-101 -->
+<section class="sheet" id="g101" data-no="G-101">
+  <div class="frame">
+    <div class="sh-head">
+      <div><p class="lbl rv"><b>G-101</b> · The three plans, live</p>
+      <h2 class="rv">These are the real sites. <em>Try them.</em></h2></div>
+      <div class="sw rv" role="group" aria-label="Pick a plan to view">
+        <button type="button" data-p="0" aria-pressed="false">P1 · $500</button><button type="button" data-p="1" aria-pressed="true">P2 · $800</button><button type="button" data-p="2" aria-pressed="false">P3 · $1,250</button>
+      </div>
+    </div>
+    <div class="live">
+      <div class="stage rv" id="stage">
+        <div class="dev lap"><span class="dim h"><span>1280 PX · LAPTOP</span></span><div class="scr" id="lapS"><iframe id="lapF" title="Plan shown on a laptop" tabindex="-1" loading="lazy" width="1280" height="800"></iframe><div class="loading" id="lapL">Loading plan…</div></div></div>
+        <div class="dev ph"><span class="dim h"><span>390 PX · PHONE</span></span><div class="scr" id="phS"><iframe id="phF" title="Plan shown on a phone" loading="lazy" width="390" height="844"></iframe><div class="loading" id="phL">Loading…</div></div></div>
+      </div>
+      <div class="keys rv" id="keys" aria-live="polite"></div>
+    </div>
+    <div class="tblk"><div>Sheet<b>Plans, live</b></div><div class="sc">Scale<b>1:1 pixel</b></div><div class="no">No.<b>G-101</b></div></div>
+  </div>
+</section>
+
+<!-- G-102 -->
+<section class="sheet" id="g102" data-no="G-102">
+  <div class="frame">
+    <div class="sh-head">
+      <div><p class="lbl rv"><b>G-102</b> · Plan schedule</p>
+      <h2 class="rv">Side by side, <em>like a door schedule.</em></h2></div>
+      <p class="lead rv">Every plan is a finished website on its own link. The bigger plans add more of your drawings you can explore.</p>
+    </div>
+    <div class="schedwrap rv">
+      <table class="sched">
+        <thead><tr><th scope="col">Mark / item</th><th scope="col">P1<b>$500</b></th><th scope="col">P2<b>$800</b></th><th scope="col" class="hi">P3<b>$1,250</b></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Live on its own link the day you approve</th><td class="y"></td><td class="y"></td><td class="y hi"></td></tr>
+          <tr><th scope="row">Works on phones, tap to call or text you</th><td class="y"></td><td class="y"></td><td class="y hi"></td></tr>
+          <tr><th scope="row">Your 6 drawings in a sheet index</th><td class="y"></td><td class="y"></td><td class="y hi"></td></tr>
+          <tr><th scope="row">Floor plan that plots itself on the front page</th><td class="y"></td><td class="y"></td><td class="y hi"></td></tr>
+          <tr><th scope="row">"What I draw" list and a contact form</th><td class="y"></td><td class="y"></td><td class="y hi"></td></tr>
+          <tr><th scope="row">Turn your drawing's layers on and off</th><td>–</td><td class="y"></td><td class="y hi"></td></tr>
+          <tr><th scope="row">Foundation vs floor plan slider, zoomable sheets</th><td>–</td><td class="y"></td><td class="y hi"></td></tr>
+          <tr><th scope="row">Customers send you their project details and book a call</th><td>–</td><td class="y"></td><td class="y hi"></td></tr>
+          <tr><th scope="row">Your house plan rises into 3D as they scroll</th><td>–</td><td>–</td><td class="y hi"></td></tr>
+          <tr><th scope="row">Finished house with roof, siding, porch and yard</th><td>–</td><td>–</td><td class="y hi"></td></tr>
+          <tr><th scope="row">Customers try siding and roof colors, dusk and blueprint views</th><td>–</td><td>–</td><td class="y hi"></td></tr>
+          <tr><th scope="row">Pay</th><td>Once<small>after you approve</small></td><td>Once<small>after you approve</small></td><td class="hi">Once<small>after you approve</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="legend rv"><span>● Included</span><span>– Not in this plan</span><span>Monthly option: ask, terms agreed together</span></div>
+    <div class="tblk"><div>Sheet<b>Plan schedule</b></div><div class="sc">Scale<b>NTS</b></div><div class="no">No.<b>G-102</b></div></div>
+  </div>
+</section>
+
+<!-- G-103 -->
+<section class="sheet" id="g103" data-no="G-103">
+  <div class="frame">
+    <div class="sh-head">
+      <div><p class="lbl rv"><b>G-103</b> · Payback calc</p>
+      <h2 class="rv">How many jobs <em>pay for it?</em></h2></div>
+      <p class="lead rv">Slide in your own numbers. These are examples, not promises.</p>
+    </div>
+    <div class="calc">
+      <div class="inp rv">
+        <label><span class="v"><span class="lbl">Your average drawing job</span><b id="jobV">$1,000</b></span>
+          <input type="range" id="job" min="200" max="5000" step="50" value="1000" aria-describedby="jobH"></label>
+        <label><span class="v"><span class="lbl">New jobs a year from the site</span><b id="nV">3</b></span>
+          <input type="range" id="n" min="1" max="24" step="1" value="3"></label>
+        <p class="note" id="jobH">Example numbers. A site doesn't guarantee calls; it makes sure the people who look you up find your work and your number.</p>
+      </div>
+      <div class="out rv" aria-live="polite">
+        <div class="r"><span class="m">P1 $500</span><span class="bar"><i id="b0"></i></span><b id="o0"></b></div>
+        <div class="r"><span class="m">P2 $800</span><span class="bar"><i id="b1"></i></span><b id="o1"></b></div>
+        <div class="r"><span class="m">P3 $1,250</span><span class="bar"><i id="b2"></i></span><b id="o2"></b></div>
+        <div class="eq" id="eq"></div>
+      </div>
+    </div>
+    <div class="tblk"><div>Sheet<b>Payback calc</b></div><div class="sc">Scale<b>Example</b></div><div class="no">No.<b>G-103</b></div></div>
+  </div>
+</section>
+
+<!-- G-104 -->
+<section class="sheet" id="g104" data-no="G-104">
+  <div class="frame">
+    <div class="sh-head">
+      <div><p class="lbl rv"><b>G-104</b> · Build sequence</p>
+      <h2 class="rv">Yes in the morning. <em>Live that night.</em></h2></div>
+    </div>
+    <ol class="seq">
+      <li class="now rv"><span class="lbl"><b>Step 01</b></span><h3>You pick a plan</h3><p>On the approval sheet below, or just tell Nolan or Cooper which one.</p></li>
+      <li class="rv"><span class="lbl">Step 02</span><h3>Same-day finish</h3><p>Your wording, phone, email and any drawings you want added. Send whatever you have.</p></li>
+      <li class="rv"><span class="lbl">Step 03</span><h3>You check it</h3><p>Look it over on your phone. Ask for changes until it's right.</p></li>
+      <li class="rv"><span class="lbl">Step 04</span><h3>Live, then you pay</h3><p>It goes live on its own link. Then a Venmo or Cash App request for the exact amount. A check works too.</p></li>
+    </ol>
+    <div class="extra">
+      <div class="rv"><b>Your own .com</b>Optional. About $15 to $20 a year, paid by you. The site works without one.</div>
+      <div class="rv"><b>Monthly option</b>Rather pay monthly with changes included? Ask, and we'll agree the terms together.</div>
+      <div class="rv"><b>Changes later</b>New drawings, new services, a new phone number: send it and it gets updated.</div>
+    </div>
+    <div class="tblk"><div>Sheet<b>Build sequence</b></div><div class="sc">Scale<b>1 day</b></div><div class="no">No.<b>G-104</b></div></div>
+  </div>
+</section>
+
+<!-- G-105 -->
+<section class="sheet" id="g105" data-no="G-105">
+  <div class="frame">
+    <div class="appr">
+      <div>
+        <p class="lbl rv"><b>G-105</b> · Approval</p>
+        <h2 class="rv">Stamp the one <em>you want.</em></h2>
+        <form id="ap" class="rv" novalidate style="margin-top:18px">
+          <fieldset style="border:0;padding:0;margin:0"><legend class="lbl" style="margin-top:22px">Pick a plan</legend>
+          <div class="pick">
+            <label><input type="radio" name="p" value="0"><b>P1 · Plotter</b><span>$500</span></label>
+            <label><input type="radio" name="p" value="1" checked><b>P2 · CAD viewer</b><span>$800</span></label>
+            <label><input type="radio" name="p" value="2"><b>P3 · Full build in 3D</b><span>$1,250</span></label>
+          </div></fieldset>
+          <button class="btn p" type="submit">Approve this plan</button>
+        </form>
+        <p class="after" id="after" aria-live="polite">Approving opens an email to Nolan with your pick filled in. Nothing is charged until the site is live and you're happy with it.</p>
+      </div>
+      <div class="stampbox rv" id="sb">
+        <p class="ph">Approval stamp goes here</p>
+        <div class="stamp" aria-hidden="true"><div class="t1">APPROVED</div><div class="t2" id="st2">Plan P2 · $800</div><div class="t3" id="st3">Precision Drafting Solutions</div></div>
+      </div>
+    </div>
+    <div class="tblk"><div>Sheet<b>Approval</b></div><div class="sc">Scale<b>NTS</b></div><div class="no">No.<b>G-105</b></div></div>
+  </div>
+</section>
+</main>
+<footer><span>Prepared by Nolan Day Studio, Morton, Illinois</span><span>Drawings shown are Precision Drafting Solutions' own work</span><span>Set issued Dec 6, 2026</span></footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* grid references on each sheet border: 1-8 across, A-D down */
+$$('.frame').forEach(f=>{const r=document.createElement('div');r.className='refs';r.setAttribute('aria-hidden','true');
+  let h='';for(let i=0;i<8;i++)h+=`<span style="left:calc(${i*12.5+6.25}% - 3px);top:-16px">${i+1}</span>`;
+  'ABCD'.split('').forEach((c,i)=>h+=`<span style="top:calc(${i*25+12.5}% - 5px);left:-14px">${c}</span>`);r.innerHTML=h;f.prepend(r)});
+
+/* reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=((i%5)*.07)+'s';io.observe(el)});
+
+/* sheet index rail follows the scroll */
+const links=$$('.rail a');const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+$$('.sheet').forEach(s=>so.observe(s));
+
+/* present mode: full screen, one sheet at a time, keys and a small presenter bar */
+const sheets=$$('.sheet'),names=links.map(a=>a.querySelector('span').textContent),R=document.documentElement,presB=$('#presB');
+let pi=0,idleT=0;
+const at=()=>{let b=0;sheets.forEach((s,i)=>{if(s.getBoundingClientRect().top<=innerHeight*.4)b=i});return b};
+const hud=()=>{pi=at();$('#hNo').textContent=sheets[pi].dataset.no;$('#hNm').textContent=names[pi]||'';$('#hC').textContent=`${pi+1} / ${sheets.length}`;
+  $('#hP').disabled=pi===0;$('#hN').disabled=pi===sheets.length-1;$('#hB').style.width=(pi/(sheets.length-1)*100)+'%'};
+const goTo=i=>{i=Math.max(0,Math.min(sheets.length-1,i));sheets[i].scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};
+const wake=()=>{R.classList.remove('idle');clearTimeout(idleT);if(R.classList.contains('pres'))idleT=setTimeout(()=>R.classList.add('idle'),2600)};
+const enter=()=>{const i=at();R.classList.add('pres');presB.setAttribute('aria-pressed','true');$('#pstart').classList.remove('on');
+  const fs=R.requestFullscreen||R.webkitRequestFullscreen;if(fs&&!document.fullscreenElement)try{const r=fs.call(R);r&&r.catch&&r.catch(()=>{})}catch(e){}
+  setTimeout(()=>{goTo(i);hud()},120);wake()};
+const leave=()=>{R.classList.remove('pres','idle');presB.setAttribute('aria-pressed','false');clearTimeout(idleT);
+  const fe=document.exitFullscreen||document.webkitExitFullscreen;if((document.fullscreenElement||document.webkitFullscreenElement)&&fe)try{const r=fe.call(document);r&&r.catch&&r.catch(()=>{})}catch(e){}};
+presB.addEventListener('click',()=>R.classList.contains('pres')?leave():enter());
+$('#hX').addEventListener('click',leave);$('#hP').addEventListener('click',()=>goTo(at()-1));$('#hN').addEventListener('click',()=>goTo(at()+1));
+$('#pgo').addEventListener('click',enter);
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&R.classList.contains('pres'))leave()}));
+addEventListener('scroll',()=>{if(R.classList.contains('pres'))hud()},{passive:true});
+addEventListener('mousemove',wake,{passive:true});addEventListener('touchstart',wake,{passive:true});
+addEventListener('keydown',e=>{const tg=e.target,typing=tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable);
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if((e.key==='p'||e.key==='P')&&!typing){e.preventDefault();R.classList.contains('pres')?leave():enter();return}
+  if(!R.classList.contains('pres'))return;
+  if(e.key==='Escape'){leave();return}
+  if(typing)return;
+  const nx=['ArrowRight','ArrowDown','PageDown',' ','Enter'],pv=['ArrowLeft','ArrowUp','PageUp','Backspace'];
+  if(e.key==='Enter'&&tg&&/^(BUTTON|A)$/.test(tg.tagName))return;
+  if(nx.includes(e.key)){e.preventDefault();goTo(at()+1);wake()}else if(pv.includes(e.key)){e.preventDefault();goTo(at()-1);wake()}
+  else if(e.key==='Home'){e.preventDefault();goTo(0)}else if(e.key==='End'){e.preventDefault();goTo(sheets.length-1)}});
+if(new URLSearchParams(location.search).get('present')==='1')$('#pstart').classList.add('on');
+
+/* G-000: your floor plan plots itself, thin lines first, heavy walls last */
+const dw=$('#dw'),ct=$('#ct');
+fetch('../dwg/floor-plan-a.svg').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+  dw.insertAdjacentHTML('afterbegin',t);const svg=dw.querySelector('svg');svg.setAttribute('aria-hidden','true');
+  const ss=[...svg.querySelectorAll('.s')];let segs=0;ss.forEach(p=>{segs+=(p.getAttribute('d').match(/[lc]/gi)||[]).length});
+  const fmt=n=>n.toLocaleString('en-US');
+  if(RM){dw.classList.add('drawn');ct.textContent=fmt(segs)+' lines on this sheet';return}
+  ss.sort((a,b)=>parseFloat(a.getAttribute('stroke-width'))-parseFloat(b.getAttribute('stroke-width')));
+  ss.forEach((p,i)=>{p.setAttribute('pathLength','1');p.style.setProperty('--w',(i*.28).toFixed(2)+'s');p.style.setProperty('--d',(2.2+i*.12).toFixed(2)+'s')});
+  const total=(ss.length-1)*.4+2.2;dw.style.setProperty('--t',total+'s');
+  const go=()=>{dw.classList.add('go');const t0=performance.now();const tick=n=>{const k=Math.min(1,(n-t0)/(total*1000));ct.textContent=fmt(Math.round(segs*(1-Math.pow(1-k,2))))+' lines plotted';if(k<1)requestAnimationFrame(tick);else{dw.classList.add('drawn');ct.textContent=fmt(segs)+' lines · your first floor plan'}};requestAnimationFrame(tick)};
+  const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();setTimeout(go,300)}},{threshold:.3});o.observe(dw);
+}).catch(()=>{dw.insertAdjacentHTML('afterbegin','<img src="../dwg/floor-plan-a-800.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:invert(1) hue-rotate(180deg)">');ct.textContent='Your first floor plan'});
+
+/* G-101: the live plans in device frames */
+const PLANS=[
+ {path:'../../brandenburg500/',name:'P1 · Plotter',price:'$500',keys:['Your floor plan draws itself line by line, like a pen plotter','Sheet index of your 6 real drawings','A "What I draw" schedule: barndominiums, homes, shops, commercial','Contact form plus tap-to-call and text']},
+ {path:'../../brandenburg800/',name:'P2 · CAD viewer',price:'$800',keys:['Dark CAD screen with your drawing front and center','Turn the drawing\'s real layers on and off','Slide between the foundation and the floor plan','Zoom into any sheet','Customers build a project request and book a call']},
+ {path:'../../brandenburg1250/',name:'P3 · Full build in 3D',price:'$1,250',keys:['Your house plan rises into 3D, walls to 8 ft, as they scroll','Walk the rooms, cut the walls, see it from above','Roof, siding, porch and yard go on: a finished house','Customers try siding and roof colors, dusk and blueprint, then share it','Everything in P2 too']}];
+let cur=1,loaded=false,tourT=0;
+const lapF=$('#lapF'),phF=$('#phF'),lapS=$('#lapS'),phS=$('#phS'),keys=$('#keys');
+const fit=()=>{const lw=lapS.clientWidth,pw=phS.clientWidth;lapF.style.transform=`scale(${lw/1280})`;phF.style.transform=`scale(${pw/390})`};
+addEventListener('resize',fit);
+const lap=$('#lapL'),phl=$('#phL');
+lapF.addEventListener('load',()=>lap.classList.add('off'));phF.addEventListener('load',()=>phl.classList.add('off'));
+const showKeys=()=>{const p=PLANS[cur];keys.innerHTML=`<p class="lbl"><b>Plan ${cur+1} of 3</b></p><h3>${p.name}</h3><p class="pr">${p.price} once</p><ol>${p.keys.map(k=>`<li>${k}</li>`).join('')}</ol><div class="row"><button class="btn" type="button" id="tour">Auto tour</button><a class="btn" href="${p.path}" target="_blank" rel="noopener">Open full screen ↗</a></div><div class="tourbar"><i id="tb"></i></div>`;
+  $('#tour').addEventListener('click',tour)};
+const load=()=>{const p=PLANS[cur];stopTour();lap.classList.remove('off');phl.classList.remove('off');
+  const w=innerWidth>700;if(w)lapF.src=p.path+'?embed=1';phF.src=p.path+'?embed=1';fit();showKeys()};
+$$('.sw button').forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.p;$$('.sw button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));if(loaded)load();else showKeys()}));
+showKeys();fit();
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();loaded=true;load()}},{rootMargin:'300px'}).observe($('#stage'));
+/* auto tour: scroll both screens from top to bottom */
+function stopTour(){cancelAnimationFrame(tourT);tourT=0;const t=$('#tb');if(t)t.style.width='0'}
+function tour(){if(tourT){stopTour();return}const fr=[lapF,phF].filter(f=>{try{return f.contentWindow&&f.contentDocument}catch(e){return false}});if(!fr.length)return;
+  const dur=RM?0:26000,t0=performance.now();fr.forEach(f=>f.contentWindow.scrollTo(0,0));
+  const step=n=>{const k=dur?Math.min(1,(n-t0)/dur):1;const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    fr.forEach(f=>{const d=f.contentDocument.documentElement;f.contentWindow.scrollTo(0,(d.scrollHeight-f.contentWindow.innerHeight)*e)});
+    const t=$('#tb');if(t)t.style.width=(k*100)+'%';tourT=k<1?requestAnimationFrame(step):0;if(!tourT&&t)setTimeout(()=>t.style.width='0',800)};tourT=requestAnimationFrame(step)}
+
+/* G-103: payback calc */
+const job=$('#job'),n=$('#n'),PR=[500,800,1250],money=v=>'$'+Math.round(v).toLocaleString('en-US');
+const fill=i=>i.style.setProperty('--f',((i.value-i.min)/(i.max-i.min)*100)+'%');
+const calc=()=>{const j=+job.value,k=+n.value;$('#jobV').textContent=money(j);$('#nV').textContent=k;fill(job);fill(n);
+  const yr=j*k;PR.forEach((p,i)=>{const jobs=p/j,days=p/yr*365;$('#o'+i).textContent=jobs<=1?'1 job':(Math.ceil(jobs*10)/10)+' jobs';
+    $('#b'+i).style.width=Math.min(100,jobs/Math.max(1,PR[2]/j)*100)+'%'});
+  const d=Math.round(1250/yr*365);
+  $('#eq').innerHTML=`P3: <b>$1,250 ÷ ${money(j)}</b> = <b>${(1250/j).toFixed(1)} jobs</b>. At ${k} new job${k>1?'s':''} a year, the site covers P3 in about <b>${d<60?d+' days':Math.round(d/30.4)+' months'}</b>.`};
+[job,n].forEach(i=>i.addEventListener('input',calc));calc();
+
+/* G-105: approval stamp, then an email with the pick filled in */
+const NAMES=['P1 · Plotter · $500','P2 · CAD viewer · $800','P3 · Full build in 3D · $1,250'];
+const pick=()=>+(document.querySelector('#ap input:checked')||{value:1}).value;
+$$('#ap input').forEach(i=>i.addEventListener('change',()=>{$('#st2').textContent=NAMES[pick()].replace(/^(P\d) · [^·]+· /,'Plan $1 · ');$('#sb').classList.remove('on')}));
+$('#ap').addEventListener('submit',e=>{e.preventDefault();const i=pick(),sb=$('#sb');
+  $('#st2').textContent=NAMES[i].replace(/^(P\d) · [^·]+· /,'Plan $1 · ');
+  $('#st3').textContent='Precision Drafting Solutions · '+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  sb.classList.remove('on');void sb.offsetWidth;sb.classList.add('on');
+  const sub=`Precision Drafting Solutions: I approve ${NAMES[i]}`;
+  const body=`Hi Nolan,\n\nI'd like the ${NAMES[i]} plan for Precision Drafting Solutions.\n\nChanges I want:\n\n`;
+  const href='mailto:hanbackj1@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+  $('#after').innerHTML=`Stamped. <a href="${href}">Send the approval email</a> if it didn't open. Or just tell Nolan or Cooper.`;
+  setTimeout(()=>{location.href=href},RM?0:700)});
+})();
+</script>
+</body>
+</html>
