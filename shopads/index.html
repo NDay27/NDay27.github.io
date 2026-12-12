@@ -106,6 +106,20 @@ section h2{font-size:clamp(32px,4.6vw,56px);margin:14px 0 0}
 .rate a{font:700 15px/1 var(--body);text-align:right;text-underline-offset:5px;padding:14px 0}
 .rate a:hover{color:var(--go)}
 .rate.first h3::after{content:"Start here";font:700 11.5px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--night);background:var(--cream);padding:5px 8px;border-radius:5px;margin-left:10px;vertical-align:middle;white-space:nowrap}
+.build[hidden],.build [hidden]{display:none!important}
+.build{margin-top:44px;padding:clamp(20px,3vw,32px);border:1px solid rgba(244,241,234,.24);border-radius:18px;background:var(--night2);display:grid;gap:22px}
+.build h3{font-size:clamp(24px,2.8vw,34px)}
+.build .sub{color:rgba(244,241,234,.7);font-size:16px;margin-top:8px;max-width:56ch}
+.build ad-slider{--ads-accent:var(--go);--ads-thumb:var(--cream);--ads-track:rgba(244,241,234,.2);--ads-num-font:var(--disp);--ads-num-size:1.9em}
+.build .dial{display:grid;gap:6px;padding-top:18px;border-top:1px solid rgba(244,241,234,.16)}
+.build .draft{justify-self:start;padding:8px 12px;border:1px dashed var(--go);border-radius:8px;font:700 13px/1.3 var(--body);color:var(--go)}
+.build .dial>span{font:700 12.5px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:rgba(244,241,234,.6)}
+.sum{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-top:20px;border-top:1px solid rgba(244,241,234,.28)}
+.sum .what{color:rgba(244,241,234,.78);font-size:16px;max-width:44ch}
+.sum .big{font:800 clamp(40px,6vw,60px)/1 var(--disp);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum .big small{font:600 16px/1 var(--body);letter-spacing:0;color:rgba(244,241,234,.6);margin-left:6px}
+.sum .btn{background:var(--go);border-color:var(--go);color:#fff}
+.sum .btn:hover{background:var(--cream);border-color:var(--cream);color:var(--night)}
 .terms{margin-top:22px;color:rgba(244,241,234,.66);font-size:15.5px;max-width:70ch}
 @media(max-width:900px){.rate{grid-template-columns:1fr auto}.rate .gets{grid-column:1/-1}.rate .days{order:3}.rate a{order:4}}
 
@@ -216,7 +230,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
     <h2>The rate card.</h2>
     <p class="sec-lede">One price per pack. You get finished files with the words written, and they are yours to keep.</p>
     <div class="board" id="board"></div>
-    <p class="terms">Paid by Venmo or Cash App before work starts. The Campaign Kit is half before and half on delivery. Monthly plans can be stopped any time before the next bill. We hand over files. Posting them or running them as paid ads is up to you, or we can run them on a separate plan.</p>
+    <!-- Ultra, the top monthly plan. Price and motion videos come from /assets/prices/ads-prices.js.
+         Its price per extra ad and slider cap are not set (TBD.ultra), so no slider shows yet.
+         ?ultra=preview adds a note for us that lists what is still TBD. -->
+    <div class="build" id="ultra" hidden>
+      <p class="draft" id="uDraft" hidden>Draft note, not shown to customers. Still TBD: price per extra ad, slider cap. No slider until both are set.</p>
+      <div><h3>Ultra: our top monthly plan.</h3><p class="sub" id="uSub"></p></div>
+      <div class="dial" id="uDial" hidden><span>Ads a month</span><ad-slider id="uAds" label="Ads a month on Ultra" unit="ads a month"></ad-slider></div>
+      <div class="sum">
+        <p class="what" id="uWhat"></p>
+        <p class="big" aria-hidden="true"><span id="uPrice"></span><small>/mo</small></p>
+        <a class="btn" href="#ask" id="uAsk">Ask for this plan</a>
+      </div>
+      <p class="sr-only" id="uLive" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+    </div>
+    <p class="terms">Paid by Venmo or Cash App before work starts. The Campaign Kit is half before and half on delivery. The monthly plan can be stopped any time before the next bill. We hand over files. Posting them or running them as paid ads is up to you, or we can run them on a separate plan.</p>
   </div>
 </section>
 
@@ -288,9 +316,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 </footer>
 <div class="bar"><a class="btn go" href="#ask">Get my free ad</a></div>
 
-<script>
+<script type="module">
+import "/assets/adslider/ad-slider.js";
+import { curvePrice } from "/assets/adslider/curve.js";
+import { APPROVED, TBD, ultraSliderSet } from "/assets/prices/ads-prices.js";
 (function () {
-  "use strict";
   /* Each kind of shop: ad colors (ground, text, accent), the button words and three first lines. "|" starts the accent line. */
   var KINDS = [
     ["Auto repair", "#15130F", "#FBF7EE", "#F5B301", "Call the shop", ["That noise|won't fix itself.", "Check engine light on?|We'll tell you why.", "Cold mornings.|Is your battery ready?"]],
@@ -301,13 +331,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
     ["Retail and gifts", "#16302A", "#F5F1E6", "#F2C879", "Come by", ["New in|this week.", "Gifts that look|like you tried.", "Shop small.|Find something good."]],
     ["Online store", "#0E0E10", "#F4F4F0", "#C8F560", "Shop now", ["Back|in stock.", "The one people|keep reordering.", "Packed by us.|Sent to your door."]]
   ];
+  /* Every price on this page comes from /assets/prices/ads-prices.js. */
+  var P = APPROVED.packs, usd = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
+  var days = function (n) { return n + " days"; };
   var RATES = [
-    ["Image Ad Pack", "6 image ads from your photos, in feed and story sizes, with the words written", "2 days", "$149", ""],
-    ["Edit Pack", "4 short edits of clips you film, each with two first lines", "3 days", "$249", ""],
-    ["Video Ad Pack", "3 AI-made video ads, about 15 seconds, each with a second opening", "4 days", "$397", ""],
-    ["Campaign Kit", "6 image ads, 2 edits, 2 AI videos, the words and a one-page launch plan", "5 days", "$697", ""],
-    ["Fresh Ads", "8 new image ads and 2 new edits every month", "monthly", "$397", "/mo"],
-    ["Fresh Ads + Video", "Fresh Ads plus 2 new AI video ads every month", "monthly", "$597", "/mo"]
+    [P.image.name, "6 image ads from your photos, in feed and story sizes, with the words written", days(P.image.days), usd(P.image.price), ""],
+    [P.edit.name, "4 short edits of clips you film, each with two first lines", days(P.edit.days), usd(P.edit.price), ""],
+    [P.video.name, "3 AI-made video ads, about 15 seconds, each with a second opening", days(P.video.days), usd(P.video.price), ""],
+    [P.kit.name, "6 image ads, 2 edits, 2 AI videos, the words and a one-page launch plan", days(P.kit.days), usd(P.kit.price), ""]
   ];
   var $ = function (id) { return document.getElementById(id); };
   var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
@@ -364,6 +395,47 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
     window.location.href = "mailto:hanbackj1@gmail.com?subject=" + encodeURIComponent("Free ad for " + form.shop.value.trim()) + "&body=" + encodeURIComponent(body);
   });
   draw();
+
+  /* Ultra. Until its price per extra ad and slider cap are set it shows the approved plan with no slider. */
+  customElements.whenDefined("ad-slider").then(function () {
+    var U = APPROVED.managed.ultra, T = TBD.ultra, box = $("ultra"), counts = ultraSliderSet();
+    var start = U.ads;
+    var ads = $("uAds"), shown = null, raf = 0;
+    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var curve = counts ? { base: U.monthly, baseCount: start, rate: T.perExtraAd, power: 1, roundTo: 1 } : null;
+    $("uSub").textContent = U.ads + " new ads a month. " + U.motionVideos + " motion videos, designed and animated: moving text, your logo in motion, the polished 3D feel. " + U.videoAds + " video ads, short clips of your product in action. " + U.photoAds + " photo ads.";
+    ads.setAttribute("min", start); ads.setAttribute("max", counts ? T.maxAds : start); ads.value = start;
+    if (counts) { ads.setAttribute("cap-note", "More than " + T.maxAds + " a month? We will quote it."); $("uDial").hidden = false; }
+    else if (new URLSearchParams(location.search).get("ultra") === "preview") $("uDraft").hidden = false;
+    box.hidden = false;
+    function total() { return counts ? curvePrice(curve, ads.value) : U.monthly; }
+    function words() {
+      return (ads.value - U.videoAds - U.motionVideos) + " photo ads, " + U.videoAds + " video ads and " + U.motionVideos + " motion videos every month";
+    }
+    function glide(t0) {
+      var to = total();
+      if (still || shown === null) { shown = to; $("uPrice").textContent = usd(to); return; }
+      cancelAnimationFrame(raf);
+      var last = t0;
+      (function step(t) {
+        shown += (to - shown) * (1 - Math.exp(-Math.min(64, t - last) / 110)); last = t;
+        if (Math.abs(to - shown) < 0.5) { shown = to; $("uPrice").textContent = usd(to); return; }
+        $("uPrice").textContent = usd(shown); raf = requestAnimationFrame(step);
+      })(t0);
+    }
+    var sayT = 0;
+    function update() {
+      $("uWhat").textContent = "You get " + words() + ".";
+      glide(performance.now());
+      clearTimeout(sayT); sayT = setTimeout(function () { $("uLive").textContent = words() + ", " + usd(total()) + " a month."; }, 600);
+    }
+    box.addEventListener("adslider", update);
+    $("uAsk").addEventListener("click", function () {
+      var line = U.name + ": " + words() + " (" + usd(total()) + "/mo)";
+      form.plan.value = line; pick("You picked: " + line);
+    });
+    update();
+  });
 })();
 </script>
 </body>

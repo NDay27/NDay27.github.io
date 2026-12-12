@@ -1,7 +1,8 @@
 // The presentation: scenes, navigation, the owner's picks and the touch controls.
 // Every price and total comes from store.js through view() and quote(); this file
 // never adds money up itself.
-import { PLANS, WEBSITE, BUDGET, BENCH, SALE, get, set, reset as resetPicks, subscribe, view, defaults, quote, estimate } from './store.js';
+import { PLANS, WEBSITE, BUDGET, AD_COUNT, BENCH, SALE, get, set, reset as resetPicks, subscribe, view, defaults, quote, estimate } from './store.js';
+import '../../assets/adslider/ad-slider.js';
 import { ADS, VIDEOS, FILM, FAQ, CARDS, FLIPS, STEPS, YOU_DO, WE_DO, VISUALS_LINE, META_RULES, NEXT_STEPS, SITE_FACTS, GIVEAWAY_LINE } from './content.js';
 import { reduced, $, $$, FMT, COUNTS, setBound, fill, ripple, toast, createLayers, confetti, createFlow, createPlayer, createFilm } from './ui.js';
 
@@ -65,7 +66,9 @@ function renderAll() {
   R('dots', ORDER.slice(1).map((n, j) => `<button type="button" class="dot" data-act="go" data-arg="${n}" aria-label="${j + 1}. ${esc(NAMES[n])}"><span></span></button>`).join(''));
   R('presets', BUDGET.presets.map((p) => `<button type="button" class="preset" role="radio" aria-checked="false" data-day="${p.day}"><span class="pr-day"><b>${FMT.money(p.day)}</b><small>a day</small></span><span class="pr-name">${esc(p.name)}</span><span class="pr-line">${esc(p.line)}</span><span class="pr-mo">${FMT.money(estimate(p.day).adMonthly)} a month to Meta</span><span class="pr-tick" aria-hidden="true">${icon('i-check')}</span></button>`).join(''));
   const feats = (list) => `<span class="pn-feat">${list.map((t) => `<span>${icon('i-check')}<span>${esc(t)}</span></span>`).join('')}</span>`;
-  const planBtn = (p) => `<button type="button" class="pn" role="radio" aria-checked="false" data-plan="${p.id}"><span class="pn-badge" hidden>Fits your budget</span><span class="pn-name">${esc(p.name)}</span><span class="pn-price"><b>${FMT.money(p.monthly)}</b><small>a month</small></span><span class="pn-fit">${esc(p.fit)}</span>${feats(p.features)}<span class="pn-tick" aria-hidden="true">${icon('i-check')}</span></button>`;
+  // The price and the first line follow the photo-ads slider, so they are bound instead of printed once.
+  const planFeats = (p) => `<span class="pn-feat">${p.features.map((t, i) => `<span>${icon('i-check')}<span${i ? '' : ` data-bind="plans.${p.id}.features.0"`}>${esc(t)}</span></span>`).join('')}</span>`;
+  const planBtn = (p) => `<button type="button" class="pn" role="radio" aria-checked="false" data-plan="${p.id}"><span class="pn-badge" hidden>Fits your budget</span><span class="pn-name">${esc(p.name)}</span><span class="pn-price"><b data-bind="plans.${p.id}.monthly|money">${FMT.money(p.monthly)}</b><small>a month</small></span><span class="pn-fit">${esc(p.fit)}</span>${planFeats(p)}<span class="pn-tick" aria-hidden="true">${icon('i-check')}</span></button>`;
   R('plans', `<div class="pn-group" role="radiogroup" aria-label="Ads plan">${Object.values(PLANS).map(planBtn).join('')}</div>`
     + `<button type="button" class="pn pn-web" role="switch" aria-checked="false"><span class="sw" aria-hidden="true"></span><span class="sw-l" aria-hidden="true">Not added</span><span class="pn-name">${esc(WEBSITE.name)}</span><span class="pn-price"><b>${FMT.money(WEBSITE.price)}</b><small>one time</small></span><span class="pn-fit">Tap to add or remove it.</span>${feats(WEBSITE.features)}</button>`);
 }
@@ -113,6 +116,17 @@ function paint(animate) {
     if (+r.value !== v.s.day) r.value = String(v.s.day);
     r.setAttribute('aria-valuetext', FMT.day(v.s.day));
     fill(r);
+  }
+  const ads = $('[data-model=ads]');
+  if (ads) {
+    // The slider belongs to the picked plan, so its range, words and price follow the pick.
+    const c = AD_COUNT[v.s.plan];
+    const attrs = { min: c.min, max: c.max, 'min-label': c.minLabel, unit: c.unit, label: `Ads a month on ${v.q.plan.name}`,
+      'price-suffix': `a month on ${c.short}`, 'cap-note': `More than ${c.max} a month? That is a custom quote.` };
+    for (const [k, val] of Object.entries(attrs)) if (ads.getAttribute(k) !== String(val)) ads.setAttribute(k, String(val));
+    ads.toggleAttribute('reduced', reduced);
+    ads.value = v.s[c.key];
+    ads.price = v.q.plan.monthly;
   }
   $('.pill')?.setAttribute('aria-label', `See your price: ${FMT.money(v.q.firstMonth)} the first month`);
   pickUI(v.s);
@@ -711,6 +725,7 @@ function bindEvents() {
   document.addEventListener('keydown', onKey);
   const r = $('[data-model=day]');
   r?.addEventListener('input', () => set({ day: +r.value }, 'slider'));
+  $('[data-model=ads]')?.addEventListener('adslider', (e) => set({ [AD_COUNT[get().plan].key]: e.detail.value }, 'ads'));
   sceneSwipe($('#scenes'));
   lbSwipe($('#sh-ad'));
   const hit = $('.slab-hit');
