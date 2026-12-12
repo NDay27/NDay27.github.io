@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Websites for local shops · Nolan Day Studio</title>
+<meta name="description" content="Websites for local shops and trades. See your site first, live the same day you say yes. $0 down + $99 a month, or $300 once.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;700&display=swap">
+<link rel="preload" as="image" href="img/lake-after-d.webp" media="(min-width: 700px)">
+<link rel="preload" as="image" href="img/lake-after-m.webp" media="(max-width: 699px)">
+<style>
+:root{
+  --bg:#f6f4ef;--paper:#fffdf9;--ink:#121714;--mute:#5a625d;--line:#e3dfd6;
+  --dark:#0e1512;--dark2:#16201b;--dmute:#a7b2ab;--dline:#26332c;
+  --g:#1E7A4C;--gd:#22855A;--gpale:#e6f1ea;
+  --w:1200px;--gut:clamp(18px,4.2vw,48px);
+  --serif:"Instrument Serif",Georgia,serif;--sans:Figtree,system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{text-wrap:pretty;margin:0}
+.k{font:700 12.5px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--g)}
+.dark .k{color:#6fcf9b}
+.serif{font-family:var(--serif);font-weight:400}
+em.g{font-style:italic;color:var(--g)}
+.dark em.g{color:#7fd8a6}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px;border-radius:6px}
+.dark :focus-visible{outline-color:#7fd8a6}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:99px;font:700 16px/1 var(--sans);text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease,background-color .2s ease}
+.btn:active{transform:scale(.97)}
+.btn-g{background:var(--g);color:#fff}
+.btn-g:hover{background:#17663f}
+.btn-o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #c9c4b8}
+.btn-o:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* top */
+.top{display:flex;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 23px/1 var(--serif)}
+.brand b{width:32px;height:32px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font:400 20px/1 var(--serif)}
+.top small{font:500 14px/1 var(--sans);color:var(--mute)}
+.top .where{display:flex;align-items:center;gap:22px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:clamp(28px,4vw,64px);align-items:center;padding-top:clamp(16px,4vw,56px);padding-bottom:clamp(56px,7vw,112px)}
+.hero h1{font:400 clamp(46px,6.4vw,86px)/.98 var(--serif);letter-spacing:-.025em;margin:16px 0 22px}
+.hero .lede{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:33em}
+.price{margin:26px 0 28px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.price strong{font:400 clamp(30px,3vw,38px)/1 var(--serif);letter-spacing:-.01em}
+.price span{color:var(--mute);font-size:15px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.fine{margin-top:16px;font-size:14px;color:var(--mute)}
+
+/* compare */
+.cmp{position:relative}
+.frame{position:relative;border-radius:14px;overflow:hidden;background:#d9d5cc;box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 60px -24px rgba(18,23,20,.35),0 0 0 1px rgba(18,23,20,.08)}
+.bar{height:30px;background:#ece8e0;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid #ddd8ce}
+.bar i{width:9px;height:9px;border-radius:50%;background:#cfc9bd}
+.bar u{margin-left:10px;flex:1;max-width:320px;height:16px;border-radius:99px;background:#f8f6f1;text-decoration:none;font:500 10.5px/16px var(--sans);color:#8a8f8b;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage{position:relative;aspect-ratio:1280/800;--x:50%;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.stage picture,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.stage .before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.knob{position:absolute;top:50%;left:var(--x);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.knob svg{width:22px;height:22px}
+.tag{position:absolute;bottom:12px;padding:6px 10px;border-radius:99px;font:700 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+.tag.l{left:12px;background:rgba(255,255,255,.92);color:#444}
+.tag.r{right:12px;background:var(--g);color:#fff}
+.stage input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.legend{display:flex;justify-content:space-between;margin-top:12px;font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.legend span:last-child{color:var(--g)}
+.shops{display:flex;gap:8px;margin-top:14px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.shops::-webkit-scrollbar{display:none}
+.shops button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:0;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font:500 14px/1 var(--sans);color:var(--ink);cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.shops button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.cap{margin-top:12px;font-size:13.5px;color:var(--mute);line-height:1.45}
+.cap a{color:var(--g);font-weight:700;text-decoration:none}
+
+/* dark: message */
+.dark{background:var(--dark);color:#eef2ef}
+.msg{padding:clamp(64px,9vw,128px) 0}
+.msg-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(36px,6vw,96px);align-items:start}
+.msg h2{font:400 clamp(40px,5vw,66px)/1 var(--serif);letter-spacing:-.02em;margin:14px 0 18px}
+.msg .lede{color:var(--dmute);max-width:30em}
+.steps{list-style:none;margin:40px 0 0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:4px 16px;padding:20px 0;border-top:1px solid var(--dline)}
+.steps li::before{content:counter(s);grid-row:span 2;font:400 52px/.9 var(--serif);color:#7fd8a6}
+.steps b{font-size:18px}
+.steps span{color:var(--dmute);font-size:15.5px}
+.people{display:flex;gap:22px;margin-top:32px;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:12px}
+.who i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--dark2);box-shadow:inset 0 0 0 1px var(--dline);font:400 22px/1 var(--serif);font-style:normal;color:#fff}
+.who b{display:block;font-size:15.5px}
+.who small{color:var(--dmute);font-size:13.5px}
+
+.card{background:var(--paper);color:var(--ink);border-radius:18px;padding:clamp(22px,3vw,34px);box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.card h3{font:400 30px/1.05 var(--serif);letter-spacing:-.01em}
+.card .sub{color:var(--mute);font-size:15px;margin:8px 0 22px}
+fieldset{border:0;margin:0 0 20px;padding:0}
+legend,.lab{display:block;font:700 15px/1.3 var(--sans);margin:0 0 10px;padding:0}
+.qn{color:var(--g);margin-right:6px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:#f2efe8;font:500 15px/1.2 var(--sans);text-align:center;padding:0 8px;cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.chips input:checked+span{background:var(--g);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--g);outline-offset:2px}
+.field{display:block;width:100%;min-height:52px;border-radius:12px;border:1.5px solid #d8d3c8;background:#fff;padding:0 14px;font:400 16px var(--sans);color:var(--ink)}
+.field:focus{border-color:var(--g);outline:none;box-shadow:0 0 0 3px rgba(30,122,76,.18)}
+.err{display:none;color:#a33a2b;font-size:14px;margin-top:8px}
+.err.on{display:block}
+.card .btn{width:100%;justify-content:center;margin-top:6px}
+.after{margin-top:14px;font-size:13.5px;color:var(--mute);text-align:center}
+.after a{color:var(--g);font-weight:700}
+.sent{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--gpale);font-size:14.5px}
+.sent.on{display:block}
+
+/* prices */
+.pr{padding-block:clamp(64px,9vw,128px)}
+.pr-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
+.pr h2{font:400 clamp(40px,5vw,66px)/1 var(--serif);letter-spacing:-.02em;margin-top:14px}
+.pr-head p{color:var(--mute);max-width:32em}
+.board{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.row h3{font:400 30px/1 var(--serif)}
+.row h3 small{display:block;font:500 14.5px/1.4 var(--sans);color:var(--mute);margin-top:6px}
+.amt{font:400 clamp(28px,3vw,36px)/1 var(--serif);font-variant-numeric:tabular-nums}
+.amt small{font:500 14px/1.4 var(--sans);color:var(--mute);display:block;margin-top:4px}
+.row a.see{font:700 15px/1 var(--sans);color:var(--g);text-decoration:none;white-space:nowrap;padding:14px 0}
+.row.top-pick{background:linear-gradient(var(--gpale),var(--gpale)) no-repeat;background-size:100% 100%;margin:0 calc(-1*var(--gut) / 2);padding-left:calc(var(--gut) / 2);padding-right:calc(var(--gut) / 2);border-radius:12px;border-bottom-color:transparent}
+.pill{display:inline-block;vertical-align:middle;margin-left:8px;padding:5px 9px;border-radius:99px;background:var(--g);color:#fff;font:700 11px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+.ads{margin-top:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 28px;align-items:center;padding:22px 24px;border-radius:16px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.ads b{font:400 26px/1 var(--serif)}
+.ads p{color:var(--mute);font-size:15.5px}
+.ads p strong{color:var(--ink);font-weight:700}
+.same{margin-top:22px;font-size:15px;color:var(--mute)}
+
+/* builds */
+.builds{padding:clamp(64px,9vw,128px) 0;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.builds h2{font:400 clamp(40px,5vw,66px)/1 var(--serif);letter-spacing:-.02em;margin:14px 0 12px}
+.builds .lede{color:var(--mute);max-width:36em;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}
+.b a.shot{display:block;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(18,23,20,.1),0 14px 34px -18px rgba(18,23,20,.4);transition:transform .25s ease}
+.b a.shot:hover{transform:translateY(-3px)}
+.b img{aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%}
+.b h3{font:400 25px/1.1 var(--serif);margin-top:16px}
+.b p{color:var(--mute);font-size:14.5px;margin-top:4px}
+.b .plans{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.b .plans a{font:500 13.5px/1 var(--sans);text-decoration:none;padding:9px 11px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s ease}
+.b .plans a:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.sample{display:inline-block;font:700 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:14px}
+
+/* faq */
+.faq{padding-block:clamp(64px,9vw,128px)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 72px}
+.faq h2{font:400 clamp(40px,5vw,66px)/1 var(--serif);letter-spacing:-.02em;margin-top:14px}
+.faq .side{color:var(--mute);margin-top:14px;max-width:24em}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:2px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:68px;padding:12px 0;font:700 18px/1.3 var(--sans)}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #c9c4b8;position:relative;transition:transform .25s ease}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;margin:-.75px 0 0 -6px;background:var(--ink)}
+summary i::after{transform:rotate(90deg);transition:transform .25s ease}
+details[open] summary i::after{transform:rotate(0)}
+details .a{padding:0 0 22px;color:var(--mute);max-width:40em}
+.draft{display:block;padding:12px 14px;border-radius:10px;border:1.5px dashed #b9b3a6;color:#6b6457;font-size:14.5px}
+
+/* end */
+.end{padding:clamp(72px,10vw,140px) 0;text-align:left}
+.end h2{font:400 clamp(44px,6vw,84px)/.98 var(--serif);letter-spacing:-.025em;max-width:12em}
+.end p{color:var(--dmute);margin:18px 0 30px;max-width:30em}
+.end .btn-o{color:#fff;box-shadow:inset 0 0 0 1.5px #3b4a42}
+foot{display:block}
+.foot{padding:28px 0 96px;border-top:1px solid var(--dline);margin-top:64px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--dmute)}
+.foot a{color:#cfd8d2}
+
+/* sticky */
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:flex-end;pointer-events:none;transition:transform .3s ease,opacity .3s ease}
+.stick .btn{pointer-events:auto;box-shadow:0 12px 30px -8px rgba(14,21,18,.55)}
+.stick.hide{transform:translateY(120%);opacity:0}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease-out,transform .6s ease-out}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hero,.msg-grid,.faq-grid,.pr-head{grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:699px){
+  body{font-size:16.5px}
+  .top small{display:none}
+  .top .where .btn{display:none}
+  .hero{padding-top:8px}
+  .hero h1{margin:12px 0 16px}
+  .stage{aspect-ratio:390/700}
+  .ht{display:contents}
+  .hero .k{order:1}.hero h1{order:2}.hero .price{order:3;margin:0 0 20px;padding:12px 0}.cmp{order:4}.hero .lede{order:5;margin-top:8px}.hero .ctas{order:6}.hero .fine{order:7;margin-top:0}
+  .hero{gap:0 0}.hero .cmp{margin-bottom:28px}.hero .lede{margin-bottom:22px}.price strong{font-size:28px}.price span{font-size:14px}
+  .bar{height:24px}
+  .row{grid-template-columns:minmax(0,1fr) auto;padding:18px 0}
+  .row .see{grid-column:1/-1;padding:4px 0 0!important}
+  .row.top-pick{margin:0 -12px;padding-left:12px;padding-right:12px}
+  .ads{grid-template-columns:1fr}
+  .grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 calc(-1*var(--gut));padding:0 var(--gut) 8px;scrollbar-width:none}
+  .grid::-webkit-scrollbar{display:none}
+  .b{scroll-snap-align:start}
+  .stick{justify-content:center}
+  .stick .btn{width:100%;justify-content:center}
+  .steps li{grid-template-columns:48px 1fr}
+  .steps li::before{font-size:42px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="/"><b>N</b>Nolan Day Studio</a>
+  <div class="where"><small>Morton, Illinois</small><a class="btn btn-g" href="#message" data-msg style="min-height:44px;padding:0 18px;font-size:15px">Message Nolan</a></div>
+</header>
+
+<main>
+<section class="wrap hero" aria-labelledby="h">
+  <div class="ht">
+    <p class="k">Websites for local shops and trades</p>
+    <h1 id="h">Good work deserves a site that <em class="g">shows it.</em></h1>
+    <p class="lede">You already do the work well. I build the website that shows it: your name, your jobs, a call button on every screen. You see it first, and it goes live the same day you say yes.</p>
+    <div class="price"><strong>$0 down + $99/mo</strong><span>or $300 once to own it. Bigger sites $750 and $1,250.</span></div>
+    <div class="ctas">
+      <a class="btn btn-g" href="#message" data-msg>Message Nolan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-o" href="#prices">See all prices</a>
+    </div>
+    <p class="fine">No phone call needed. Nolan answers by message.</p>
+  </div>
+
+  <div class="cmp" id="compare">
+    <div class="frame">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><u id="url">nday27.github.io/p/lake-auto-repair</u></div>
+      <div class="stage" id="stage">
+        <picture class="after-pic"><source id="aM" media="(max-width: 699px)" srcset="img/lake-after-m.webp"><img id="aD" src="img/lake-after-d.webp" width="1280" height="800" alt="Our $1,250 sample site for Lake Auto Repair and Muffler, with a 3D shop and a call button"></picture>
+        <picture class="before"><source id="bM" media="(max-width: 699px)" srcset="img/lake-before-m.webp"><img id="bD" src="img/lake-before-d.webp" width="1280" height="800" alt="A plain template site with the same shop facts, made by us to compare"></picture>
+        <div class="line" aria-hidden="true"></div>
+        <div class="knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+        <input type="range" id="rng" min="0" max="100" value="50" aria-label="Drag to compare the plain template and our sample site">
+      </div>
+    </div>
+    <div class="legend" aria-hidden="true"><span>← Plain template</span><span>Our sample →</span></div>
+    <div class="shops" role="group" aria-label="Pick a sample shop" id="shops"></div>
+    <p class="cap" id="cap">Drag the line. Left: a plain template we made with the same facts. Right: our sample. Samples, not clients. <a id="capLink" href="#">Open the sample</a></p>
+  </div>
+</section>
+
+<section class="dark msg" id="message" aria-labelledby="mh">
+  <div class="wrap msg-grid">
+    <div class="rv">
+      <p class="k">How it starts</p>
+      <h2 id="mh">Message Nolan. <em class="g">No call.</em></h2>
+      <p class="lede">Nolan reads every message himself. Everything happens by message or email, so you can answer between jobs.</p>
+      <ol class="steps">
+        <li><b>Answer two quick questions</b><span>How long you've been open, and the name of your business.</span></li>
+        <li><b>Pick a time to message</b><span>Whenever suits you. Nolan sends a preview of your site to look at.</span></li>
+        <li><b>Live the same day you say yes</b><span>You see it before you pay, and you pay only after you approve it.</span></li>
+      </ol>
+      <div class="people">
+        <div class="who"><i>N</i><div><b>Nolan Day</b><small>Founder, builds every site</small></div></div>
+        <div class="who"><i>C</i><div><b>Cooper</b><small>Partner</small></div></div>
+      </div>
+    </div>
+
+    <form class="card rv" id="form" novalidate>
+      <h3>Send Nolan a message</h3>
+      <p class="sub">Two questions. It opens your email with the message written for you.</p>
+      <fieldset>
+        <legend><span class="qn">1</span>How long have you been in business?</legend>
+        <div class="chips">
+          <label><input type="radio" name="yrs" value="Under 1 year"><span>Under 1 year</span></label>
+          <label><input type="radio" name="yrs" value="1 to 3 years"><span>1 to 3 years</span></label>
+          <label><input type="radio" name="yrs" value="3 to 10 years"><span>3 to 10 years</span></label>
+          <label><input type="radio" name="yrs" value="10+ years"><span>10+ years</span></label>
+        </div>
+      </fieldset>
+      <label class="lab" for="biz"><span class="qn">2</span>Business name and town</label>
+      <input class="field" id="biz" name="biz" autocomplete="organization" placeholder="Smith Roofing, Morton">
+      <p class="err" id="err" role="alert">Answer both questions, then send.</p>
+      <button class="btn btn-g" type="submit" style="margin-top:18px">Send to Nolan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="sent" id="sent" role="status">Your email app should be open with the message ready. If it didn't open, write to <a href="mailto:hanbackj1@gmail.com">hanbackj1@gmail.com</a>.</p>
+      <p class="after">Rather type it yourself? <a href="mailto:hanbackj1@gmail.com">hanbackj1@gmail.com</a></p>
+    </form>
+  </div>
+</section>
+
+<section class="wrap pr" id="prices" aria-labelledby="ph">
+  <div class="pr-head rv">
+    <div><p class="k">Prices</p><h2 id="ph">Printed here. <em class="g">Not on a call.</em></h2></div>
+    <p>Pick the site that fits. Every plan is built for phones, has your name on it, and goes live the same day you approve it.</p>
+  </div>
+  <div class="board rv">
+    <div class="row top-pick">
+      <h3>Starter <span class="pill">Easiest start</span><small>A one-page site for your business</small></h3>
+      <p class="amt">$0 down<small>then $99 a month, or $300 once</small></p>
+      <a class="see" href="/demos/essential/">See a sample →</a>
+    </div>
+    <div class="row">
+      <h3>Essential<small>Clean, fast, a call button that never hides</small></h3>
+      <p class="amt">$300<small>one time</small></p>
+      <a class="see" href="/demos/essential/">See a sample →</a>
+    </div>
+    <div class="row">
+      <h3>Signature<small>A richer site with a tool made for your trade</small></h3>
+      <p class="amt">$750<small>one time</small></p>
+      <a class="see" href="/demos/signature/">See a sample →</a>
+    </div>
+    <div class="row">
+      <h3>Immersive<small>A 3D site people scroll through like a story</small></h3>
+      <p class="amt">$1,250 to $1,500<small>one time</small></p>
+      <a class="see" href="/demos/immersive/">See a sample →</a>
+    </div>
+  </div>
+  <div class="ads rv">
+    <b>Facebook and Instagram ads</b>
+    <p><strong>Ads Starter $299/mo · Ads Growth $499/mo.</strong> We make and run the ads. The ad money itself you pay straight to Meta, from your own ad account.</p>
+  </div>
+</section>
+
+<section class="builds" id="builds" aria-labelledby="bh">
+  <div class="wrap">
+    <p class="k">Recent builds</p>
+    <h2 id="bh">Six shops, <em class="g">three plans each.</em></h2>
+    <p class="lede">These are sample sites Nolan built to show the work. They are not clients. Open any one and switch between its $300, $750 and $1,250 versions.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="wrap faq" aria-labelledby="fh">
+  <div class="faq-grid">
+    <div class="rv"><p class="k">Questions</p><h2 id="fh">What shops ask first.</h2><p class="side">Anything else, send it in your message.</p></div>
+    <div class="rv">
+      <details open><summary>How much does it cost?<i aria-hidden="true"></i></summary>
+        <div class="a">Starter is $0 down and $99 a month, or $300 once to own it. Essential is $300, Signature is $750, and Immersive is $1,250 to $1,500. You don't need a call to get a price. It's on this page.</div></details>
+      <details><summary>How fast can it be done?<i aria-hidden="true"></i></summary>
+        <div class="a">The same day. Nolan builds a preview first. Once you say yes, it goes live that day.</div></details>
+      <details><summary>I already have a website. Does that matter?<i aria-hidden="true"></i></summary>
+        <div class="a">No. Nolan builds the new one as a preview so you can put the two side by side. You decide which one stays.</div></details>
+      <details><summary>What does the $99 a month cover?<i aria-hidden="true"></i></summary>
+        <div class="a"><span class="draft" data-draft>DRAFT: answer waiting on Nolan. Remove this question or add the approved answer before this page goes live.</span></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="dark end" aria-labelledby="eh">
+  <div class="wrap">
+    <h2 id="eh" class="rv">See your site <em class="g">before you pay.</em></h2>
+    <p class="rv">One message to start. No phone call.</p>
+    <div class="ctas rv">
+      <a class="btn btn-g" href="#message" data-msg>Message Nolan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-o" href="#compare">Drag the before and after</a>
+    </div>
+    <div class="foot"><span>Nolan Day Studio · Morton, Illinois</span><a href="mailto:hanbackj1@gmail.com">hanbackj1@gmail.com</a></div>
+  </div>
+</section>
+</main>
+
+<div class="stick" id="stick"><a class="btn btn-g" href="#message" data-msg>Message Nolan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+
+<script>
+(()=>{
+const P='/p/2e8e4a/';
+const S=[
+ {k:'lake',n:'Lake Auto Repair',full:'Lake Auto Repair & Muffler',t:'Auto repair · Euclid, OH',s:'lake-auto-repair-muffler-euclid-oh'},
+ {k:'bbq',n:'Big Oak BBQ',full:'Big Oak BBQ',t:'Barbecue · Waynesboro, GA',s:'big-oak-bbq-waynesboro-ga'},
+ {k:'shear',c:'',cp:'$300',n:'Shear Design Salon',full:'Shear Design Salon',t:'Hair salon · Ocean Springs, MS',s:'shear-design-salon-ocean-springs-ms'},
+ {k:'garys',n:"Garys Engine Repair",full:'Garys Engine Repair',t:'Mower and engine repair · Keller, TX',s:'garys-engine-repair-keller-tx'},
+ {k:'fisher',c:'',cp:'$300',n:"Fisher's Restaurant",full:"Fisher's Restaurant",t:'Restaurant · Carroll, OH',s:'fisher-s-restaurant-carroll-oh'},
+ {k:'lanails',n:'La Nails',full:'La Nails',t:'Nail salon · Waukesha, WI',s:'la-nails-waukesha-wi'}
+];
+const $=id=>document.getElementById(id);
+
+/* compare slider */
+const stage=$('stage'),rng=$('rng');
+const setX=v=>stage.style.setProperty('--x',v+'%');
+rng.addEventListener('input',()=>setX(rng.value));
+const pick=s=>{
+  $('aD').src=`img/${s.k}-after-d.webp`;$('aM').srcset=`img/${s.k}-after-m.webp`;
+  $('bD').src=`img/${s.k}-before-d.webp`;$('bM').srcset=`img/${s.k}-before-m.webp`;
+  $('aD').alt=`Our $1,250 sample site for ${s.full}`;
+  $('url').textContent='nday27.github.io/p/'+s.s.split('-').slice(0,3).join('-');
+  $('capLink').href=P+s.s+'/1250/';$('capLink').textContent=`Open the ${s.n} sample`;
+  document.querySelectorAll('#shops button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===s.k));
+};
+const shops=$('shops'),grid=$('grid');
+S.forEach(s=>{
+  const b=document.createElement('button');b.type='button';b.dataset.k=s.k;b.textContent=s.n;b.setAttribute('aria-pressed','false');
+  b.addEventListener('click',()=>{pick(s);rng.value=50;setX(50)});shops.appendChild(b);
+  const c=document.createElement('article');c.className='b rv';
+  c.innerHTML=`<a class="shot" href="${P}${s.s}/${s.c??'1250/'}"><img src="img/${s.k}-card.webp" width="960" height="600" loading="lazy" alt="${s.cp||'$1,250'} sample site for ${s.full}"></a>
+  <h3>${s.full}</h3><p>${s.t}</p>
+  <div class="plans"><a href="${P}${s.s}/">$300</a><a href="${P}${s.s}/750/">$750</a><a href="${P}${s.s}/1250/">$1,250</a></div>
+  <span class="sample">Sample site, not a client · shown: ${s.cp||'$1,250'}</span>`;
+  grid.appendChild(c);
+});
+pick(S[0]);
+
+/* message form: compose an email, no server */
+const f=$('form');
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const y=(f.querySelector('input[name=yrs]:checked')||{}).value,b=$('biz').value.trim();
+  if(!y||!b){$('err').classList.add('on');(y?$('biz'):f.querySelector('input[name=yrs]')).focus();return}
+  $('err').classList.remove('on');
+  const body=`Hi Nolan,\n\nBusiness: ${b}\nIn business: ${y}\n\nI'd like to see a preview of a new website.\n`;
+  location.href='mailto:hanbackj1@gmail.com?subject='+encodeURIComponent('Website for '+b)+'&body='+encodeURIComponent(body);
+  $('sent').classList.add('on');
+});
+f.addEventListener('change',()=>$('err').classList.remove('on'));
+document.querySelectorAll('[data-msg]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>{const r=f.querySelector('input[name=yrs]');r&&r.focus({preventScroll:true})},450)));
+
+/* sticky button hides while the form or the last call to action is on screen */
+const stick=$('stick'),seen=new Set();
+const io=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?seen.add(x.target):seen.delete(x.target));stick.classList.toggle('hide',seen.size>0)},{threshold:.25});
+io.observe(f);io.observe(document.querySelector('.end'));
+
+/* reveal once */
+const rv=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');rv.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>rv.observe(el));
+})();
+</script>
+</body>
+</html>
