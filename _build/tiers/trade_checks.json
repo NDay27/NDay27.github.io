@@ -11703,5 +11703,245 @@
   "trade": "Thrift store",
   "src": "Google listing category",
   "on": "2026-12-11"
+ },
+ "blue-reef-carolina-beach-nc": {
+  "v": "boutique",
+  "trade": "Beach clothing store",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "ayala-s-panaderia-springdale-ar": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "waffle-pancake-house-paragould-ar": {
+  "v": "restaurant",
+  "trade": "Breakfast restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "charming-nails-orange-park-fl": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "89-nails-salon-orange-park-fl": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "all-star-pet-grooming-horsham-pa": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "yen-co-nails-orange-park-fl": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "d-d-powerwashing-and-gutter-cleaning-somerset-nj": {
+  "v": "pressurewash",
+  "trade": "Pressure washing service",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "andy-s-towing-sunnyside-wa": {
+  "v": "towing",
+  "trade": "Towing service",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "primos-auto-repair-lancaster-pa": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "nails-plus-forest-grove-or": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "jessi-s-tailors-sugar-land-tx": {
+  "v": "tailor",
+  "trade": "Tailor",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "capresso-coffee-bar-oneonta-ny": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "gentleman-s-barber-smithville-tn": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "triton-tattoo-santa-cruz-santa-cruz-ca": {
+  "v": "tattoo",
+  "trade": "Tattoo shop",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "bonvie-nails-spa-forest-grove-or": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "the-wobbly-penguin-watertown-sd": {
+  "v": "restaurant",
+  "trade": "Bar & grill",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "c-w-imports-llc-lancaster-pa": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "olive-branch-barber-shop-olive-branch-ms": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "salon-109-hair-salon-blytheville-ar": {
+  "v": "salon",
+  "trade": "Hair salon",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "carpency-s-auto-services-fountain-hill-pa": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "tsunami-pressure-washing-and-repair-woodstock-ga": {
+  "v": "pressurewash",
+  "trade": "Pressure washing service",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "rags-to-riches-upholstery-cottonwood-az": {
+  "v": "upholstery",
+  "trade": "Upholstery shop",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "tim-s-towing-recovery-labelle-fl": {
+  "v": "towing",
+  "trade": "Towing service",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "namasth-silks-stafford-tx": {
+  "v": "boutique",
+  "trade": "Clothing store",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "new-cut-olive-branch-ms": {
+  "v": "salon",
+  "trade": "Beauty salon",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "give-me-some-sugar-llc-klamath-falls-or": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "jennys-silk-sarees-stafford-tx": {
+  "v": "boutique",
+  "trade": "Clothing store",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "anderson-automotive-oakmont-pa": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "allure-nails-manistee-mi": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "sassy-hair-studio-17-fountain-valley-fountain-valley-ca": {
+  "v": "salon",
+  "trade": "Hair salon",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "debaker-auto-tinting-towing-oakmont-pa": {
+  "v": "autobody",
+  "trade": "Auto body shop",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "get-fresh-cafe-and-deli-oneonta-ny": {
+  "v": "restaurant",
+  "trade": "Restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "craig-plumbing-of-sedalia-llc-sedalia-mo": {
+  "v": "plumbing",
+  "trade": "Plumber",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "anna-s-alterations-sugar-land-tx": {
+  "v": "tailor",
+  "trade": "Clothing alteration service",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "pawprints-grooming-and-boarding-san-antonio-tx": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "the-consignors-club-kingwood-tx": {
+  "v": "thrift",
+  "trade": "Consignment shop",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "sweetwater-scrubs-sweetwater-tn": {
+  "v": "boutique",
+  "trade": "Clothing store",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "twilight-automotive-oakmont-pa": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-12"
+ },
+ "new-albany-towing-recovery-new-albany-ms": {
+  "v": "towing",
+  "trade": "Towing service",
+  "src": "Google listing category",
+  "on": "2026-12-12"
  }
 }
