@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop Ads · ads for local shops, made in two days · Nolan Day Studio</title>
+<meta name="description" content="Image ads, edits of your own clips and AI-made video ads for local and online shops. Six image ads for $149, done in two days. Your first ad is free.">
+<link rel="canonical" href="https://nday27.github.io/shopads/">
+<meta property="og:title" content="Shop Ads: ads for your shop, made in two days">
+<meta property="og:description" content="Six image ads for $149. Edits and video too. Your first ad is free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nday27.github.io/shopads/">
+<meta name="theme-color" content="#121210">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{--paper:#F4F1EA;--card:#FBF9F4;--ink:#121210;--ink2:#4B483F;--line:#D8D2C3;--go:#E8481C;--night:#121210;--night2:#1E1D19;--cream:#F4F1EA;
+  --disp:"Bricolage Grotesque","Figtree",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--gut:clamp(16px,4vw,40px);--max:1120px;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:1.02;letter-spacing:-.025em;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--go);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.kick{font:700 12.5px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:700 16.5px/1 var(--body);text-decoration:none;cursor:pointer;transition:transform .15s ease,background-color .15s ease,border-color .15s ease}
+.btn:hover{background:var(--go);border-color:var(--go);color:#fff}
+.btn:active{transform:scale(.97)}
+.btn.go{background:var(--go);border-color:var(--go);color:#fff}
+.btn.go:hover{background:var(--ink);border-color:var(--ink)}
+
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.logo{font:800 20px/1 var(--disp);letter-spacing:-.02em;text-decoration:none;display:flex;align-items:baseline;gap:9px}
+.logo small{font:500 12.5px/1 var(--body);letter-spacing:0;color:var(--ink2)}
+.top nav{display:flex;align-items:center;gap:22px;font:600 15px/1 var(--body)}
+.top nav a{text-decoration:none}
+.top nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
+.top .btn{min-height:40px;padding:0 16px;font-size:15px}
+@media(max-width:760px){.top nav a:not(.btn){display:none}.logo small{display:none}}
+
+/* hero: the ad maker is the page's one idea */
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(28px,5vw,72px);align-items:start}
+.hero h1{font-size:clamp(44px,7.2vw,92px);margin:16px 0 20px}
+.hero h1 span{color:var(--go)}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--ink2);max-width:33ch}
+.facts{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line);max-width:460px}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-weight:600}
+.facts li span{color:var(--ink2);font-weight:500}
+.maker{display:grid;gap:16px}
+.stage{background:var(--night);border-radius:20px;padding:clamp(16px,2.6vw,28px);display:grid;place-items:center}
+.ad{--a:#15130F;--b:#FBF7EE;--c:#F5B301;width:100%;max-width:400px;aspect-ratio:4/5;container-type:inline-size;background:var(--a);color:var(--b);border-radius:10px;display:flex;flex-direction:column;overflow:hidden;transition:aspect-ratio .25s ease,max-width .25s ease}
+.ad.story{aspect-ratio:9/16;max-width:300px}
+.ad-top{display:flex;justify-content:space-between;gap:10px;padding:6cqw 6cqw 0;font:700 2.7cqw/1.2 var(--body);letter-spacing:.13em;text-transform:uppercase}
+.ad-top span{min-width:0;overflow-wrap:anywhere}
+.ad-top span:last-child{opacity:.6;text-align:right;flex:none;max-width:45%}
+.ad-hook{padding:5cqw 6cqw 0;font:800 11.2cqw/.98 var(--disp);letter-spacing:-.03em;text-wrap:balance;overflow-wrap:anywhere}
+.ad-hook em{font-style:normal;color:var(--c)}
+.ad-art{flex:1;min-height:12cqw;margin:6cqw 0 0;background:repeating-linear-gradient(-9deg,var(--c) 0 3.2cqw,transparent 3.2cqw 9cqw);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 55%);mask-image:linear-gradient(to bottom,transparent,#000 55%)}
+.ad-foot{display:flex;align-items:center;justify-content:space-between;gap:3cqw;padding:5cqw 6cqw 6cqw}
+.ad-cta{background:var(--c);color:var(--a);font:800 4.4cqw/1 var(--disp);padding:3.4cqw 4.4cqw;border-radius:2cqw;white-space:nowrap}
+.ad-town{font:600 3cqw/1.25 var(--body);text-align:right;opacity:.75}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.controls label,.ask label{display:grid;gap:6px;font:600 14px/1.2 var(--body);color:var(--ink2)}
+input,select{font:500 17px/1.2 var(--body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;min-height:50px;padding:0 14px;width:100%}
+input:hover,select:hover{border-color:var(--ink2)}
+.hooks{grid-column:1/-1;border:0;margin:0;padding:0;display:grid;gap:8px}
+.hooks legend{font:600 14px/1.2 var(--body);color:var(--ink2);padding:0;margin-bottom:6px}
+.hooks button{font:600 15.5px/1.3 var(--body);text-align:left;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;min-height:48px}
+.hooks button:hover{border-color:var(--ink)}
+.hooks button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.sizes{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.sizes button{font:600 15px/1 var(--body);background:transparent;border:0;padding:0 16px;min-height:48px;cursor:pointer;color:var(--ink)}
+.sizes button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.fine{grid-column:1/-1;font-size:14px;color:var(--ink2)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.controls{grid-template-columns:1fr}}
+
+section{padding:clamp(48px,7vw,96px) 0}
+section h2{font-size:clamp(32px,4.6vw,56px);margin:14px 0 0}
+.sec-lede{color:var(--ink2);max-width:52ch;margin-top:16px;font-size:18px}
+
+/* what we make: a spec sheet, not cards */
+.kinds{border-top:2px solid var(--ink);margin-top:36px}
+.kind{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr) auto;gap:8px 32px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.kind h3{font-size:clamp(24px,2.6vw,32px)}
+.kind p{color:var(--ink2)}
+.kind b{font:800 20px/1 var(--disp);white-space:nowrap}
+@media(max-width:760px){.kind{grid-template-columns:1fr}}
+
+/* rate card */
+.rates{background:var(--night);color:var(--cream)}
+.rates .kick,.rates .sec-lede{color:rgba(244,241,234,.66)}
+.board{margin-top:36px;border-top:1px solid rgba(244,241,234,.28)}
+.rate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 96px 150px 96px;gap:8px 24px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(244,241,234,.16)}
+.rate h3{font-size:24px}
+.rate .gets{color:rgba(244,241,234,.72);font-size:16px}
+.rate .days{font:600 14px/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:rgba(244,241,234,.6)}
+.rate .price{font:800 30px/1 var(--disp);letter-spacing:-.02em;text-align:right}
+.rate .price small{font:600 14px/1 var(--body);letter-spacing:0;color:rgba(244,241,234,.6)}
+.rate a{font:700 15px/1 var(--body);text-align:right;text-underline-offset:5px;padding:14px 0}
+.rate a:hover{color:var(--go)}
+.rate.first h3::after{content:"Start here";font:700 11.5px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--night);background:var(--cream);padding:5px 8px;border-radius:5px;margin-left:10px;vertical-align:middle;white-space:nowrap}
+.terms{margin-top:22px;color:rgba(244,241,234,.66);font-size:15.5px;max-width:70ch}
+@media(max-width:900px){.rate{grid-template-columns:1fr auto}.rate .gets{grid-column:1/-1}.rate .days{order:3}.rate a{order:4}}
+
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.steps li{padding:22px 22px 0 0}
+.steps b{font:800 44px/1 var(--disp);letter-spacing:-.03em;color:var(--go);display:block}
+.steps h3{font-size:22px;margin:10px 0 8px}
+.steps p{color:var(--ink2);font-size:16px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+.straight{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.straight .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px)}
+.straight ul{list-style:none;margin:0;padding:0}
+.straight li{padding:16px 0;border-bottom:1px solid var(--line)}
+.straight li:first-child{border-top:1px solid var(--line)}
+.straight li b{display:block;font:700 18px/1.3 var(--body)}
+.straight li span{color:var(--ink2);font-size:16px}
+@media(max-width:820px){.straight .wrap{grid-template-columns:1fr}}
+
+.faq{max-width:760px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:2px solid var(--ink);margin-top:32px}
+.faq summary{cursor:pointer;list-style:none;padding:20px 36px 20px 0;font:700 19px/1.3 var(--body);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:14px;font:500 28px/1 var(--body);color:var(--go)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding:0 0 22px;color:var(--ink2);max-width:62ch}
+
+.ask{background:var(--night);color:var(--cream)}
+.ask .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.ask .sec-lede,.ask .kick,.ask label,.ask .or{color:rgba(244,241,234,.7)}
+.ask form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ask .wide,.ask .err,.ask .btn,.ask .or,.ask .picked{grid-column:1/-1}
+.ask input,.ask select{background:var(--night2);border-color:rgba(244,241,234,.24);color:var(--cream)}
+.ask .picked{font-size:15.5px;border:1px dashed rgba(244,241,234,.34);border-radius:10px;padding:12px 14px}
+.ask .err{color:#FFB199;font-weight:600;min-height:1.2em}
+.ask .or{font-size:15px}
+@media(max-width:820px){.ask .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){.ask form{grid-template-columns:1fr}}
+
+footer{padding:26px 0 96px;font-size:15px;color:var(--ink2)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+.bar{display:none}
+@media(max-width:760px){.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}.bar .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">Shop Ads <small>by Nolan Day Studio</small></a>
+    <nav aria-label="Page"><a href="#make">What we make</a><a href="#rates">Prices</a><a href="#faq">Questions</a><a class="btn" href="#ask">Free ad</a></nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kick">Ads for local and online shops</p>
+      <h1>Your shop's ads, made in <span>two days.</span></h1>
+      <p class="lede">Image ads, edits of clips you film, and AI-made video. Put your name on one right here. If you like it, we send it to you free.</p>
+      <ul class="facts">
+        <li>Six image ads <span>$149, in two days</span></li>
+        <li>Four edits of your clips <span>$249, in three days</span></li>
+        <li>Your first ad <span>free, before you pay anything</span></li>
+      </ul>
+    </div>
+    <div class="maker" aria-label="Try an ad with your shop's name">
+      <div class="stage">
+        <div class="ad" id="ad" role="img" aria-label="Preview of your ad">
+          <div class="ad-top"><span id="adName">Your shop</span><span id="adKind"></span></div>
+          <div class="ad-hook" id="adHook"></div>
+          <div class="ad-art"></div>
+          <div class="ad-foot"><div class="ad-cta" id="adCta"></div><div class="ad-town" id="adTown">Your town</div></div>
+        </div>
+      </div>
+      <div class="controls">
+        <label>Shop name<input id="mName" maxlength="28" placeholder="Your shop" autocomplete="organization"></label>
+        <label>Kind of shop<select id="mKind"></select></label>
+        <fieldset class="hooks" id="mHooks"><legend>Pick the first line</legend></fieldset>
+        <div class="row">
+          <div class="sizes" role="group" aria-label="Ad size"><button type="button" data-size="feed" aria-pressed="true">Feed</button><button type="button" data-size="story" aria-pressed="false">Story</button></div>
+          <a class="btn go" href="#ask" id="mSend">Send me this one, free</a>
+        </div>
+        <p class="fine">This is a quick preview. The real one uses your photos, your colors and words you approve.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="make">
+  <div class="wrap">
+    <p class="kick">What we make</p>
+    <h2>Three kinds of ad. You pick.</h2>
+    <div class="kinds">
+      <div class="kind"><h3>Image ads</h3><p>Your real photos and logo, laid out and written to stop a thumb. Sized for the feed and for stories. No AI people in them.</p><b>from $149</b></div>
+      <div class="kind"><h3>Edits</h3><p>Film a few clips on your phone: the shop, hands at work, the finished job. We cut them into short ads with a first line, captions and an end card.</p><b>from $249</b></div>
+      <div class="kind"><h3>AI video</h3><p>Short video ads made with AI from your photos. Always marked as AI-made. An AI person is a presenter and never plays your customer.</p><b>from $397</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="rates" id="rates">
+  <div class="wrap">
+    <p class="kick">Prices</p>
+    <h2>The rate card.</h2>
+    <p class="sec-lede">One price per pack. You get finished files with the words written, and they are yours to keep.</p>
+    <div class="board" id="board"></div>
+    <p class="terms">Paid by Venmo or Cash App before work starts. The Campaign Kit is half before and half on delivery. Monthly plans can be stopped any time before the next bill. We hand over files. Posting them or running them as paid ads is up to you, or we can run them on a separate plan.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="kick">How it goes</p>
+    <h2>Four steps, most of them ours.</h2>
+    <ol class="steps">
+      <li><b>1</b><h3>We send a free ad</h3><p>One image ad with your name on it. Keep it whether or not you buy.</p></li>
+      <li><b>2</b><h3>You send the basics</h3><p>A short form, your logo and a few photos or phone clips.</p></li>
+      <li><b>3</b><h3>We make the set</h3><p>Two angles, three first lines each, every size. Two to five days.</p></li>
+      <li><b>4</b><h3>You post them</h3><p>One round of changes is included. Then they are yours.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="straight">
+  <div class="wrap">
+    <div>
+      <p class="kick">Straight talk</p>
+      <h2>What we will not do.</h2>
+    </div>
+    <ul>
+      <li><b>No fake customers or reviews.</b><span>A real review is quoted word for word, with your OK. We never write one.</span></li>
+      <li><b>No hidden AI.</b><span>Anything made with AI is marked, and we show you how to switch on the app's AI label.</span></li>
+      <li><b>No claims you did not give us.</b><span>Prices, offers and guarantees come from you in writing.</span></li>
+      <li><b>No promised results.</b><span>An ad is a test. We make good ones fast. Nobody can honestly promise sales.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <p class="kick">Questions</p>
+    <h2>Fair things to ask.</h2>
+    <details><summary>What is the catch with the free ad?</summary><p>There is none. We make the first one free so you can see the work before you spend anything. If you do not want more, keep it and post it.</p></details>
+    <details><summary>I do not run paid ads. Is this still useful?</summary><p>Yes. Every file works as a normal post or story. If you later want them run as paid ads, you set a budget with the platform and we can manage it on a separate plan.</p></details>
+    <details><summary>What do I need to send?</summary><p>A ten-minute form, your logo and five to ten photos of your real work. For edits, a few upright phone clips of five to ten seconds each.</p></details>
+    <details><summary>Is it all AI?</summary><p>No. Image ads use your real photos with our design. Edits use clips you film. Only the video packs are AI-made, and those are always marked.</p></details>
+    <details><summary>What if I do not like them?</summary><p>One round of changes is included, two with the Campaign Kit. If we miss the delivery date by more than three working days, you can cancel for a full refund.</p></details>
+  </div>
+</section>
+
+<section class="ask" id="ask">
+  <div class="wrap">
+    <div>
+      <p class="kick">Free ad</p>
+      <h2>Tell us where to send it.</h2>
+      <p class="sec-lede">We make one ad with your shop's name and send it to you. No card, no call unless you want one.</p>
+    </div>
+    <form id="form" novalidate>
+      <p class="picked" id="picked" hidden></p>
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Shop name<input name="shop" autocomplete="organization" required></label>
+      <label>Town<input name="town" autocomplete="address-level2" required></label>
+      <label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      <label class="wide">Kind of shop<select name="kind" id="fKind"></select></label>
+      <input type="hidden" name="plan" value="">
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn go" type="submit">Ask for my free ad</button>
+      <p class="or">This opens your email app with the details filled in. Or write to <a href="mailto:hanbackj1@gmail.com?subject=Free%20ad%20for%20my%20shop">hanbackj1@gmail.com</a>.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>Shop Ads is part of <a href="/">Nolan Day Studio</a>, Morton, Illinois.</span><span>Want filming done for you? <a href="/shopreels/">See Shop Reels</a>.</span></div>
+</footer>
+<div class="bar"><a class="btn go" href="#ask">Get my free ad</a></div>
+
+<script>
+(function () {
+  "use strict";
+  /* Each kind of shop: ad colors (ground, text, accent), the button words and three first lines. "|" starts the accent line. */
+  var KINDS = [
+    ["Auto repair", "#15130F", "#FBF7EE", "#F5B301", "Call the shop", ["That noise|won't fix itself.", "Check engine light on?|We'll tell you why.", "Cold mornings.|Is your battery ready?"]],
+    ["Dent and body", "#101418", "#F2F5F7", "#FFD23F", "Call for a look", ["That door ding|doesn't need a body shop.", "Hail last night?|Keep your factory paint.", "Same panel.|No filler. No repaint."]],
+    ["Home services", "#0F2A3D", "#F3F7FA", "#6FD3FF", "Call today", ["Small leak.|Big bill if it waits.", "Furnace acting up?|Call before it quits.", "The job you keep|putting off."]],
+    ["Food and coffee", "#F7EFE2", "#2A1A12", "#D8432B", "See the menu", ["Made this morning.|Gone by two.", "Your new usual|is waiting.", "Lunch, sorted.|Five minutes away."]],
+    ["Hair and beauty", "#2B1730", "#FBF1F4", "#F4A7C0", "Book a chair", ["Overdue for a cut?|Chairs open this week.", "Walk in.|Walk out new.", "The cut you keep|meaning to book."]],
+    ["Retail and gifts", "#16302A", "#F5F1E6", "#F2C879", "Come by", ["New in|this week.", "Gifts that look|like you tried.", "Shop small.|Find something good."]],
+    ["Online store", "#0E0E10", "#F4F4F0", "#C8F560", "Shop now", ["Back|in stock.", "The one people|keep reordering.", "Packed by us.|Sent to your door."]]
+  ];
+  var RATES = [
+    ["Image Ad Pack", "6 image ads from your photos, in feed and story sizes, with the words written", "2 days", "$149", ""],
+    ["Edit Pack", "4 short edits of clips you film, each with two first lines", "3 days", "$249", ""],
+    ["Video Ad Pack", "3 AI-made video ads, about 15 seconds, each with a second opening", "4 days", "$397", ""],
+    ["Campaign Kit", "6 image ads, 2 edits, 2 AI videos, the words and a one-page launch plan", "5 days", "$697", ""],
+    ["Fresh Ads", "8 new image ads and 2 new edits every month", "monthly", "$397", "/mo"],
+    ["Fresh Ads + Video", "Fresh Ads plus 2 new AI video ads every month", "monthly", "$597", "/mo"]
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  var state = { kind: 0, hook: 0 };
+  var ad = $("ad"), form = $("form");
+
+  function drawHook(text) {
+    var parts = text.split("|"), box = $("adHook"); box.textContent = parts[0] + " ";
+    if (parts[1]) box.appendChild(el("em", "", parts[1]));
+  }
+  function draw() {
+    var k = KINDS[state.kind];
+    ad.style.setProperty("--a", k[1]); ad.style.setProperty("--b", k[2]); ad.style.setProperty("--c", k[3]);
+    $("adName").textContent = $("mName").value.trim() || "Your shop";
+    $("adKind").textContent = k[0]; $("adCta").textContent = k[4]; drawHook(k[5][state.hook]);
+    Array.prototype.forEach.call($("mHooks").querySelectorAll("button"), function (b, i) { b.setAttribute("aria-pressed", String(i === state.hook)); b.textContent = k[5][i].replace("|", " "); });
+  }
+  KINDS.forEach(function (k, i) { $("mKind").appendChild(new Option(k[0], i)); $("fKind").appendChild(new Option(k[0], k[0])); });
+  $("fKind").appendChild(new Option("Something else", "Something else"));
+  [0, 1, 2].forEach(function (i) { var b = el("button"); b.type = "button"; b.addEventListener("click", function () { state.hook = i; draw(); }); $("mHooks").appendChild(b); });
+  $("mName").addEventListener("input", draw);
+  $("mKind").addEventListener("change", function () { state.kind = Number(this.value); state.hook = 0; draw(); });
+  Array.prototype.forEach.call(document.querySelectorAll(".sizes button"), function (b) {
+    b.addEventListener("click", function () {
+      ad.classList.toggle("story", b.dataset.size === "story");
+      Array.prototype.forEach.call(document.querySelectorAll(".sizes button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    });
+  });
+  function pick(text) { var p = $("picked"); p.hidden = !text; p.textContent = text; }
+  $("mSend").addEventListener("click", function () {
+    var k = KINDS[state.kind], name = $("mName").value.trim();
+    if (name) form.shop.value = name;
+    form.kind.value = k[0]; form.plan.value = 'Free ad with the line "' + k[5][state.hook].replace("|", " ") + '"';
+    pick("You picked: " + k[5][state.hook].replace("|", " "));
+  });
+
+  RATES.forEach(function (r, i) {
+    var row = el("div", "rate" + (i === 0 ? " first" : ""));
+    row.appendChild(el("h3", "", r[0])); row.appendChild(el("p", "gets", r[1])); row.appendChild(el("span", "days", r[2]));
+    var price = el("span", "price", r[3]); if (r[4]) price.appendChild(el("small", "", r[4])); row.appendChild(price);
+    var a = el("a", "", "Ask for it"); a.href = "#ask"; a.setAttribute("aria-label", "Ask for the " + r[0]);
+    a.addEventListener("click", function () { form.plan.value = r[0] + " (" + r[3] + r[4] + ")"; pick("You picked: " + r[0] + ", " + r[3] + r[4]); });
+    row.appendChild(a); $("board").appendChild(row);
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var need = ["name", "shop", "town", "phone"].filter(function (n) { return !form[n].value.trim(); });
+    if (need.length) { $("err").textContent = "Please fill in: " + need.join(", ") + "."; form[need[0]].focus(); return; }
+    if (form.phone.value.replace(/\D/g, "").length < 10) { $("err").textContent = "That phone number looks short. Please include the area code."; form.phone.focus(); return; }
+    $("err").textContent = "";
+    var body = ["Name: " + form.name.value.trim(), "Shop: " + form.shop.value.trim(), "Town: " + form.town.value.trim(), "Phone: " + form.phone.value.trim(), "Kind of shop: " + form.kind.value,
+      form.plan.value ? "Picked: " + form.plan.value : "", "", "Please make a free ad for my shop."].filter(function (x, i, a) { return x !== "" || i === a.length - 2; }).join("\n");
+    window.location.href = "mailto:hanbackj1@gmail.com?subject=" + encodeURIComponent("Free ad for " + form.shop.value.trim()) + "&body=" + encodeURIComponent(body);
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
