@@ -52,7 +52,7 @@
 <div>
   <p class="eyebrow" id="eyebrow">Last step</p>
   <h1 id="h">Make your site live <em>today.</em></h1>
-  <p class="sub">Pick a plan and tap send. I reply the same day and finish your site. <b>You pay only after you approve it.</b></p>
+  <p class="sub">Pick a plan and text me your yes. I reply the same day and finish your site. <b>You pay only after you approve it.</b></p>
 
   <form id="yes" class="card" style="margin-top:22px" onsubmit="return false" novalidate>
     <label id="plan-l">Your plan</label>
@@ -62,7 +62,7 @@
       <div><label for="biz">Business name</label><input id="biz" autocomplete="organization" required></div>
       <div><label for="town">Town</label><input id="town" autocomplete="address-level2"></div>
       <div><label for="who">Your name</label><input id="who" autocomplete="name"></div>
-      <div><label for="phone">Best number to text you</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel"></div>
+      <div id="phoneRow"><label for="phone">Best number to text you <span class="hint">(optional)</span></label><input id="phone" type="tel" inputmode="tel" autocomplete="tel"></div>
     </div>
     <label for="pay">How you'd like to pay after you approve it</label>
     <select id="pay"><option>Venmo</option><option>Cash App</option><option>Check</option></select>
@@ -70,10 +70,12 @@
     <textarea id="notes" placeholder="New photos, hours, a service to add, a different phone number..."></textarea>
 
     <div class="send">
+      <a class="btn shop" id="text" href="sms:+13092167131" hidden>Text my yes to Nolan</a>
       <a class="btn shop" id="send" href="mailto:hanbackj1@gmail.com">Send my yes</a>
       <button class="btn ghost" id="copy" type="button">Copy message</button>
     </div>
-    <p class="fine" style="margin-top:12px">No email app on this phone? Send it with <a id="m-g" target="_blank" rel="noopener" href="https://mail.google.com/">Gmail</a>, <a id="m-o" target="_blank" rel="noopener" href="https://outlook.live.com/">Outlook</a> or <a id="m-y" target="_blank" rel="noopener" href="https://mail.yahoo.com/">Yahoo Mail</a>, or tap Copy message and text or email it to <b>hanbackj1@gmail.com</b>. Nothing is sent until you send it.</p>
+    <p class="fine" id="textFine" style="margin-top:12px" hidden>The button opens your Messages app with the text already written to <b id="textNum"></b>. You just hit send.</p>
+    <p class="fine" style="margin-top:12px"><span id="mailLead">No email app on this phone?</span> Send it with <a id="m-g" target="_blank" rel="noopener" href="https://mail.google.com/">Gmail</a>, <a id="m-o" target="_blank" rel="noopener" href="https://outlook.live.com/">Outlook</a> or <a id="m-y" target="_blank" rel="noopener" href="https://mail.yahoo.com/">Yahoo Mail</a>, or tap Copy message and text or email it to <b>hanbackj1@gmail.com</b>. Nothing is sent until you send it.</p>
     <div class="done" id="done" role="status" aria-live="polite" hidden></div>
   </form>
 </div>
@@ -123,17 +125,31 @@ function body(){
   lines.push("","NDS-YES "+JSON.stringify({s:shop.slug||"",plan:planId(),price:price,mo:mo,src:NDS.clean(q.get("src"),40),by:NDS.clean(q.get("by"),30)}));
   return lines.join("\n");
 }
+/* The text version is short enough to read on a lock screen. The last line files it under the right shop. */
+function textBody(){
+  var l=["Yes, make my site live. "+($("biz").value||"")+($("town").value?", "+$("town").value:"")+".","Plan: "+plan()+"."];
+  if($("who").value.trim())l.push("This is "+$("who").value.trim()+".");
+  l.push("I'll pay by "+$("pay").value+" after I approve it.");
+  if($("notes").value.trim())l.push("Changes: "+$("notes").value.trim());
+  if(shop.slug)l.push("(ref "+shop.slug+")");
+  return l.join(" ");
+}
 function subject(){return "Yes, make my site live: "+($("biz").value||"my business")}
-function refresh(){var c=NDS.composeLinks(subject(),body());$("send").href=c.mailto;$("m-g").href=c.gmail;$("m-o").href=c.outlook;$("m-y").href=c.yahoo;
+function refresh(){var c=NDS.composeLinks(subject(),body());$("send").href=c.mailto;if(SMS)$("text").href=NDS.smsLink(textBody());$("m-g").href=c.gmail;$("m-o").href=c.outlook;$("m-y").href=c.yahoo;
   $("startLink").href=NDS.link("/start/",{plan:planId()})}
 function afterSend(how){
   var d=$("done");d.hidden=false;d.textContent="";
-  var b=document.createElement("b");b.textContent=how==="copy"?"Copied.":"Your message is ready to send.";d.appendChild(b);
-  d.appendChild(document.createTextNode(how==="copy"?"Paste it into a text or an email to "+TO+". ":"Didn't open? Tap Copy message and send it to "+TO+". "));
+  var b=document.createElement("b");b.textContent=how==="copy"?"Copied.":how==="text"?"Your text is ready. Hit send in Messages.":"Your message is ready to send.";d.appendChild(b);
+  d.appendChild(document.createTextNode(how==="copy"?"Paste it into a text"+(SMS?" to "+NDS.STUDIO.phone:"")+" or an email to "+TO+". ":how==="text"?"Didn't open? Text "+NDS.STUDIO.phone+" yourself, or tap Email it instead. ":"Didn't open? Tap Copy message and send it to "+TO+". "));
   d.appendChild(document.createTextNode("Want to save a step? "));
   var a=document.createElement("a");a.href=NDS.link("/start/",{plan:planId()});a.textContent="Send your photos, hours and services now";d.appendChild(a);d.appendChild(document.createTextNode(", and your site can be finished today."));
 }
 $("yes").addEventListener("input",refresh);$("yes").addEventListener("change",refresh);
+/* Texting is the main road when a number is set: one tap, no mail app needed. Email stays as the second choice. */
+var SMS=!!NDS.smsLink("");
+if(SMS){$("text").hidden=false;$("textFine").hidden=false;$("textNum").textContent=NDS.STUDIO.phone;
+  $("send").className="btn ghost";$("send").textContent="Email it instead";$("mailLead").textContent="Rather email?";
+  $("text").addEventListener("click",function(e){if(!$("biz").value.trim()){e.preventDefault();$("biz").focus();return}NDS.count("yt-",shop.slug);afterSend("text")})}
 $("send").addEventListener("click",function(e){if(!$("biz").value.trim()){e.preventDefault();$("biz").focus();return}afterSend("mail")});
 $("copy").addEventListener("click",function(){NDS.copy("To: "+TO+"\nSubject: "+subject()+"\n\n"+body()).then(function(){afterSend("copy")})});
 
