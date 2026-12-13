@@ -1,0 +1,26 @@
+{
+  "_about": "Facts sheet for the R.W. Stoneworks Pro sample (build standard section 0). Every claim on the pages comes from here. 'checked' facts were read on a public source; 'confirm' items are reasonable but must be confirmed with Ryan before the site goes live as his.",
+  "business": "R.W. Stoneworks",
+  "owner": "Ryan Weiler",
+  "trade": "Hardscape and masonry (not lawn care)",
+  "town": "Morton, Illinois",
+  "phone": "(309) 642-8736",
+  "checked": {
+    "phone": "Morton Chamber member listing",
+    "services": ["Patios and outdoor living", "Fireplaces and fire pits", "Custom paver designs", "Retaining walls", "Stone and brick facades", "Excavation and landscaping"],
+    "service_area": "Morton, IL, and neighboring communities (Morton Chamber listing wording)",
+    "google_rating": "5.0 from 6 reviews (Google, read Dec 2026; recheck before launch)",
+    "facebook": "100% recommend (Facebook, recheck before launch)",
+    "review_quote": "Thomas V., Google: 'Amazing attention to detail, very knowledgeable, and great to work with.'",
+    "photos": "round night patio, ink drawing of it, paver patio with fire pit, sunken fire pit: R.W. Stoneworks Facebook. Herringbone patio: customer's Google review photo."
+  },
+  "confirm_with_ryan": [
+    "The same crew does the excavation and the stonework",
+    "How-we-work steps: call or text, walk the yard, agree on the plan before digging, build",
+    "Patio build layers described on the patios page (no depths are stated on purpose)",
+    "Whether the ink drawing was a design drawing or drawn after the build (the pages don't claim either)",
+    "Permission to use the customer's Google review photo, or swap it for one of his",
+    "Any towns he wants named"
+  ],
+  "never_use": ["street address", "years in business", "license or insurance claims", "prices", "free estimates", "service radius", "owner email", "warranty terms"]
+}
