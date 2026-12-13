@@ -11943,5 +11943,246 @@
   "trade": "Towing service",
   "src": "Google listing category",
   "on": "2026-12-12"
+ },
+ "judicke-s-bakery-bayonne-nj": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "myrna-peruvian-restaurant-north-arlington-nj": {
+  "v": "restaurant",
+  "trade": "Peruvian restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "158-nail-spa-smithtown-ny": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "west-village-bakery-dearborn-mi": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "italian-bakery-espresso-bar-raritan-nj": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "blue-pantry-donuts-yuba-city-ca": {
+  "v": "donut",
+  "trade": "Donut shop",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "lundeen-espresso-lake-stevens-wa": {
+  "v": "coffee",
+  "trade": "Espresso bar",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "holy-spirit-thrift-shop-gulf-shores-al": {
+  "v": "thrift",
+  "trade": "Thrift store",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "c-d-second-chance-sanford-fl": {
+  "v": "furniture",
+  "trade": "Used furniture store",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "lake-stevens-donuts-lake-stevens-wa": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "logan-street-hot-dogs-gaffney-sc": {
+  "v": "restaurant",
+  "trade": "Hot dog restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "island-thrift-orange-beach-al": {
+  "v": "thrift",
+  "trade": "Thrift store",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "pete-s-towing-autobody-westbury-ny": {
+  "v": "autobody",
+  "trade": "Auto body shop",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "two-sisters-barber-shop-rainsville-al": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "donut-kitchen-marysville-ca": {
+  "v": "donut",
+  "trade": "Donut shop",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "resale-heaven-thrift-store-gulf-shores-al": {
+  "v": "thrift",
+  "trade": "Thrift store",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "la-mexicana-bakery-lincoln-park-mi": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "on-time-rooter-and-plumbing-pico-rivera-ca": {
+  "v": "plumbing",
+  "trade": "Plumber",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "caffeine-corner-berlin-nj": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "revolve-reclaimed-clothing-exchange-sanford-sanford-fl": {
+  "v": "thrift",
+  "trade": "Thrift store",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "happy-mani-pedi-west-berlin-nj": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "heirloom-market-co-peachtree-city-ga": {
+  "v": "boutique",
+  "trade": "Boutique",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "altitude-plumbing-ltd-divide-co": {
+  "v": "plumbing",
+  "trade": "Plumber",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "c-m-tailoring-alteration-westerville-oh": {
+  "v": "tailor",
+  "trade": "Clothing alteration service",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "wagontire-towing-and-recovery-meacham-or": {
+  "v": "towing",
+  "trade": "Towing service",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "elegance-alterations-rochester-mi": {
+  "v": "tailor",
+  "trade": "Clothing alteration service",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "kim-bonny-pro-dressmaker-manhattan-ks": {
+  "v": "tailor",
+  "trade": "Tailor",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "car-beamer-auto-repair-houston-tx": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "queen-tailor-shop-tulsa-ok": {
+  "v": "tailor",
+  "trade": "Tailor",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "conway-canine-companions-conway-ar": {
+  "v": "dogtrain",
+  "trade": "Dog trainer",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "the-royal-bee-coffee-richland-hills-tx": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "new-you-salon-barber-shop-blackwood-nj": {
+  "v": "salon",
+  "trade": "Hair salon",
+  "src": "Google listing category",
+  "on": "2026-12-13",
+  "name_ok": true
+ },
+ "a-star-s-closet-jupiter-fl": {
+  "v": "thrift",
+  "trade": "Consignment shop",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "alterations-unlimited-manhattan-ks": {
+  "v": "tailor",
+  "trade": "Clothing alteration service",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "gilbert-plumbing-inc-hawthorne-ca": {
+  "v": "plumbing",
+  "trade": "Plumber",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "mae-antiques-and-collectibles-mandeville-la": {
+  "v": "furniture",
+  "trade": "Antique furniture store",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "mary-s-tailor-shop-tulsa-ok": {
+  "v": "tailor",
+  "trade": "Clothing alteration service",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "honeycutt-jewelers-southern-pines-nc": {
+  "v": "jewelry",
+  "trade": "Jewelry store",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "compagno-s-italian-eatery-lincoln-al": {
+  "v": "restaurant",
+  "trade": "Italian restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-13"
+ },
+ "twice-as-nice-carpinteria-ca": {
+  "v": "boutique",
+  "trade": "Clothing store",
+  "src": "Google listing category",
+  "on": "2026-12-13"
  }
 }
