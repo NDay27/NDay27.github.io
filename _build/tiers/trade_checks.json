@@ -12184,5 +12184,247 @@
   "trade": "Clothing store",
   "src": "Google listing category",
   "on": "2026-12-13"
+ },
+ "jo-jo-s-cafe-benton-ky": {
+  "v": "restaurant",
+  "trade": "American restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "lanza-nail-fort-worth-tx": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "chambers-electric-llc-cresskill-nj": {
+  "v": "electrical",
+  "trade": "Electrician",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "vp-nail-bar-fort-worth-tx": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "lindan-auto-mechanical-body-shop-merriam-ks": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "fresh-twist-metuchen-nj": {
+  "v": "restaurant",
+  "trade": "Latin American restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "le-petit-cafe-coffee-house-kenner-la": {
+  "v": "restaurant",
+  "trade": "Breakfast restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "tollie-s-cafe-espresso-shelton-wa": {
+  "v": "restaurant",
+  "trade": "Restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "patriot-cuts-barber-shop-san-antonio-tx": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "nail-design-iron-mountain-mi": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "turning-headz-barber-studio-walk-ins-welcome-san-antonio-tx": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "k-bar-cumberland-md": {
+  "v": "restaurant",
+  "trade": "Bar & grill",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "lucy-s-country-kitchen-and-catering-cove-city-nc": {
+  "v": "restaurant",
+  "trade": "Country food restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "jalape-o-s-mexican-grill-ward-ar": {
+  "v": "restaurant",
+  "trade": "Mexican restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "r-j-tree-services-llc-idaho-falls-id": {
+  "v": "tree",
+  "trade": "Tree service",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "happy-nails-iron-mountain-mi": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "gwinnett-mower-repair-inc-snellville-ga": {
+  "v": "smallengine",
+  "trade": "Lawn mower repair service",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "idol-nails-kenmore-wa": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "fade-factory-barbershop-lakewood-oh": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "prix-tattoo-studio-body-piercings-st-peters-mo": {
+  "v": "tattoo",
+  "trade": "Tattoo and piercing shop",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "modern-electric-tattoo-st-peters-mo": {
+  "v": "tattoo",
+  "trade": "Tattoo shop",
+  "src": "Google listing category",
+  "on": "2026-12-14",
+  "name_ok": true
+ },
+ "pretty-nails-kenmore-wa": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "mel-s-towing-llc-alliance-oh": {
+  "v": "towing",
+  "trade": "Towing service",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "cool-nails-fort-worth-tx": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "barkingham-acres-kennel-el-dorado-ar": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "noble-hair-and-nails-salon-kenmore-wa": {
+  "v": "salon",
+  "trade": "Beauty salon",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "jen-s-barber-shop-north-east-md": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "irene-s-tailoring-dayton-oh": {
+  "v": "tailor",
+  "trade": "Clothing alteration service",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "cook-s-appliance-services-inc-bainbridge-ga": {
+  "v": "appliance",
+  "trade": "Appliance repair service",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "tom-doby-mower-repair-mableton-ga": {
+  "v": "smallengine",
+  "trade": "Lawn mower repair service",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "j-b-appliance-service-tallahassee-fl": {
+  "v": "appliance",
+  "trade": "Appliance repair service",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "alirose-salon-nail-academy-mauston-wi": {
+  "v": "salon",
+  "trade": "Beauty salon",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "q-nails-spa-la-grange-tx": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "jr-s-paint-body-inc-milton-fl": {
+  "v": "towing",
+  "trade": "Towing service",
+  "src": "Google listing category",
+  "on": "2026-12-14",
+  "name_ok": true
+ },
+ "jess-nails-pelham-ny": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "krisel-s-automotive-waupaca-wi": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "main-street-creamery-washington-court-house-oh": {
+  "v": "icecream",
+  "trade": "Ice cream shop",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "loaded-solutions-towing-solo-auto-repair-pinellas-park-fl": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "anointed-cuts-barber-and-beauty-san-antonio-tx": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-14"
+ },
+ "golden-nail-kenmore-wa": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-14"
  }
 }
