@@ -12666,5 +12666,246 @@
   "trade": "Auto repair shop",
   "src": "Google listing category",
   "on": "2026-12-15"
+ },
+ "janie-s-cafe-weslaco-tx": {
+  "v": "restaurant",
+  "trade": "Mexican restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "barber-abu-saif-denver-co": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "pc-brick-oven-pizza-marion-in": {
+  "v": "restaurant",
+  "trade": "Pizza restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-16",
+  "name_ok": true
+ },
+ "wheat-ridge-vera-nails-denver-co": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "packanack-bakery-wayne-nj": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "parker-s-seafood-kitchen-marion-in": {
+  "v": "restaurant",
+  "trade": "Seafood restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "premier-automotive-greenville-tx": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "unique-nails-spa-wheat-ridge-co": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "bark-n-beauties-pet-grooming-banning-ca": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "gritten-wrecker-services-bellmead-tx": {
+  "v": "towing",
+  "trade": "Towing service",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "angel-paws-dog-grooming-san-bernardino-san-bernardino-ca": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "premier-piercing-tattooing-louisville-ky": {
+  "v": "tattoo",
+  "trade": "Body piercing shop",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "live-oak-donut-shop-live-oak-ca": {
+  "v": "donut",
+  "trade": "Donut shop",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "sakura-japanese-thai-and-spirits-chelsea-mi": {
+  "v": "restaurant",
+  "trade": "Asian restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "first-nails-maysville-ky": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "luxury-nail-and-spa-reading-pa": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "charito-bakery-pastry-fridley-mn": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "thrifty-pet-grooming-moreno-valley-ca": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "roy-s-muffler-shop-greenville-tx": {
+  "v": "muffler",
+  "trade": "Muffler shop",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "caf-bloom-villa-rica-ga": {
+  "v": "coffee",
+  "trade": "Cafe",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "alpha-dog-grooming-services-philadelphia-pa": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "fast-fix-tire-auto-greenville-mi": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "ruby-nails-wheat-ridge-co": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "ac-s-autotech-inc-duarte-ca": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "lv-nails-oroville-ca": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "sunnicutts-kelso-wa": {
+  "v": "salon",
+  "trade": "Hair salon",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "kit-down-motor-sports-mt-vernon-ny": {
+  "v": "autobody",
+  "trade": "Auto body shop",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "florita-s-bakery-scranton-pa": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "european-auto-services-palm-desert-ca": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "preferred-by-pets-san-diego-ca": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "darold-s-small-engine-lansing-mi": {
+  "v": "smallengine",
+  "trade": "Small engine repair service",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "pompton-lakes-bakery-pompton-lakes-nj": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "hairmasters-of-la-verne-la-verne-ca": {
+  "v": "salon",
+  "trade": "Hair salon",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "barber-elite-lounge-claremont-ca": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "vintage-alliance-ne": {
+  "v": "coffee",
+  "trade": "Cafe",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "speedwell-auto-services-morristown-nj": {
+  "v": "autobody",
+  "trade": "Auto body shop",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "all-performance-tires-auto-repair-palm-desert-ca": {
+  "v": "auto",
+  "trade": "Mechanic",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "sit-stay-spa-mobile-dog-grooming-media-pa": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "elly-nails-spa-maysville-ky": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-16"
+ },
+ "interstate-towing-recovery-llc-sunland-park-nm": {
+  "v": "towing",
+  "trade": "Towing service",
+  "src": "Google listing category",
+  "on": "2026-12-16"
  }
 }
