@@ -12907,5 +12907,245 @@
   "trade": "Towing service",
   "src": "Google listing category",
   "on": "2026-12-16"
+ },
+ "sugar-biscuits-restaurant-dallas-ga": {
+  "v": "restaurant",
+  "trade": "Southern restaurant (US)",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "the-local-doe-coffee-house-kennesaw-ga": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "junkerville-webb-city-mo": {
+  "v": "thrift",
+  "trade": "Antique store",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "sangster-s-cafe-powder-springs-ga": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "antiques-stuff-of-newton-inc-covington-ga": {
+  "v": "thrift",
+  "trade": "Antique store",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "lake-mary-automotive-lake-mary-fl": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "sam-s-tire-auto-services-smithville-tn": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "calypso-cafe-and-bakery-franklin-oh": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "buy-rite-grocery-and-grill-oxford-nc": {
+  "v": "restaurant",
+  "trade": "Bar & grill",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "rich-s-car-cool-longwood-fl": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "j-j-auto-performance-inc-pearl-river-ny": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "main-street-bakery-hugo-ok": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "the-barkery-llc-sparta-mi": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "garden-nails-2-north-arlington-nj": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "shawarma-zone-wv-south-charleston-wv": {
+  "v": "restaurant",
+  "trade": "Mediterranean restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "south-end-barbers-fernandina-beach-fl": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "harris-automotive-show-low-az": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "weber-auto-repair-sturgeon-bay-wi": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "la-mexicana-bakery-cake-shop-elsa-tx": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "miller-auto-repair-st-louis-mo": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "the-handy-geeks-redondo-beach-ca": {
+  "v": "handyman",
+  "trade": "Construction company",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "classy-sassy-consignments-union-ky": {
+  "v": "thrift",
+  "trade": "Consignment shop",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "susie-thai-alterations-san-diego-ca": {
+  "v": "tailor",
+  "trade": "Clothing alteration service",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "mr-c-appliances-collingdale-pa": {
+  "v": "appliance",
+  "trade": "Appliance store",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "de-row-sharma-sacramento-ca": {
+  "v": "boutique",
+  "trade": "Men's clothing store",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "bergenline-discount-furniture-union-city-nj": {
+  "v": "furniture",
+  "trade": "Furniture store",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "mc-claran-s-auto-services-inc-taylor-az": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "slims-auto-repair-debary-fl": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "performance-auto-watertown-ny": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "lena-s-alterations-dry-cleaning-la-mesa-ca": {
+  "v": "tailor",
+  "trade": "Clothing alteration service",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "manantial-beauty-salon-and-spa-kearny-nj": {
+  "v": "salon",
+  "trade": "Beauty salon",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "linda-lee-alterations-sacramento-ca": {
+  "v": "tailor",
+  "trade": "Clothing alteration service",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "midtown-classic-cuts-crumps-barber-shop-fernandina-beach-fl": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "indulgence-salon-miami-ok": {
+  "v": "salon",
+  "trade": "Beauty salon",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "fletcher-hills-alterations-el-cajon-ca": {
+  "v": "tailor",
+  "trade": "Tailor",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "the-luv-shak-oxford-ms": {
+  "v": "restaurant",
+  "trade": "Restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "meet-y-hair-salon-great-neck-ny": {
+  "v": "salon",
+  "trade": "Hair salon",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "patricio-s-tailor-shop-el-cajon-ca": {
+  "v": "tailor",
+  "trade": "Tailor",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "rachel-s-hair-salon-little-neck-ny": {
+  "v": "salon",
+  "trade": "Hair salon",
+  "src": "Google listing category",
+  "on": "2026-12-17"
+ },
+ "helping-hands-thrift-store-tyrone-pa": {
+  "v": "thrift",
+  "trade": "Thrift store",
+  "src": "Google listing category",
+  "on": "2026-12-17"
  }
 }
