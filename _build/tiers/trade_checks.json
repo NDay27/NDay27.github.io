@@ -13147,5 +13147,247 @@
   "trade": "Thrift store",
   "src": "Google listing category",
   "on": "2026-12-17"
+ },
+ "main-gate-restaurant-cleveland-oh": {
+  "v": "restaurant",
+  "trade": "Breakfast restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "granite-city-restaurant-elberton-ga": {
+  "v": "restaurant",
+  "trade": "American restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "nw-coffee-company-port-angeles-wa": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "il-dolce-hawthorne-nj": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "restoration-massage-spa-llc-lexington-nc": {
+  "v": "massage",
+  "trade": "Massage spa",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "summit-auto-service-tire-llc-holts-summit-mo": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "navarro-s-towing-monterey-park-ca": {
+  "v": "towing",
+  "trade": "Towing service",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "earl-s-mr-muffler-west-columbia-sc": {
+  "v": "muffler",
+  "trade": "Muffler shop",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "sansone-auto-body-deer-park-ny": {
+  "v": "autobody",
+  "trade": "Auto body shop",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "purity-foot-body-spa-marina-ca": {
+  "v": "massage",
+  "trade": "Massage spa",
+  "src": "Google listing category",
+  "on": "2026-12-18",
+  "name_ok": true
+ },
+ "dan-s-barber-shop-mankato-mn": {
+  "v": "barber",
+  "trade": "Barber shop",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "chalmers-plumbing-llc-hobart-in": {
+  "v": "plumbing",
+  "trade": "Plumber",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "et-cetera-shop-weatherford-ok": {
+  "v": "thrift",
+  "trade": "Thrift store",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "samson-delilah-s-hair-salon-gadsden-al": {
+  "v": "salon",
+  "trade": "Hair salon",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "alterations-by-frances-fort-thomas-ky": {
+  "v": "tailor",
+  "trade": "Clothing alteration service",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "hendersonville-alterations-hendersonville-tn": {
+  "v": "tailor",
+  "trade": "Tailor",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "lube-n-tune-angleton-tx": {
+  "v": "towing",
+  "trade": "Towing service",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "jimenez-brakes-alignments-inc-bell-ca": {
+  "v": "brake",
+  "trade": "Brake shop",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "17a-cafe-roslyn-heights-ny": {
+  "v": "coffee",
+  "trade": "Cafe",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "l-v-auto-repair-waco-tx": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "confident-barber-shop-oakland-nj": {
+  "v": "salon",
+  "trade": "Hair salon",
+  "src": "Google listing category",
+  "on": "2026-12-18",
+  "name_ok": true
+ },
+ "cloudy-bay-bakery-port-angeles-wa": {
+  "v": "bakery",
+  "trade": "Bakery",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "hogg-automotive-riesel-tx": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "new-orleans-po-boy-french-bakery-harrisburg-pa": {
+  "v": "restaurant",
+  "trade": "Sandwich shop",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "khepera-coffee-roastery-oswego-ny": {
+  "v": "coffee",
+  "trade": "Coffee shop",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "scissors-n-suds-collingswood-nj": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "speedway-towing-whitney-tx": {
+  "v": "towing",
+  "trade": "Towing service",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "b-t-coffee-co-port-angeles-wa": {
+  "v": "coffee",
+  "trade": "Coffee stand",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "color-match-auto-interiors-inc-bridgeton-mo": {
+  "v": "upholstery",
+  "trade": "Auto upholsterer",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "misguided-angel-tattoo-studio-north-branch-mn": {
+  "v": "tattoo",
+  "trade": "Tattoo shop",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "crandalls-quality-landscaping-llc-maumee-oh": {
+  "v": "landscape",
+  "trade": "Landscaper",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "blue-lotus-professional-piercing-and-body-art-petaluma-ca": {
+  "v": "tattoo",
+  "trade": "Body piercing shop",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "ace-nails-shop-mill-valley-ca": {
+  "v": "nails",
+  "trade": "Nail salon",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "bubba-s-boba-tea-albemarle-nc": {
+  "v": "coffee",
+  "trade": "Cafe",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "doggie-styles-mill-valley-ca": {
+  "v": "petgroom",
+  "trade": "Pet groomer",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "lalapop-s-coffee-and-ice-cream-shop-pittsburg-tx": {
+  "v": "icecream",
+  "trade": "Ice cream shop",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "skydine-services-sioux-falls-sd": {
+  "v": "restaurant",
+  "trade": "Fast food restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "j-j-auto-repair-body-bell-gardens-ca": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "brittney-s-oswego-ny": {
+  "v": "restaurant",
+  "trade": "Restaurant",
+  "src": "Google listing category",
+  "on": "2026-12-18"
+ },
+ "shealy-automotive-cayce-sc": {
+  "v": "auto",
+  "trade": "Auto repair shop",
+  "src": "Google listing category",
+  "on": "2026-12-18"
  }
 }
