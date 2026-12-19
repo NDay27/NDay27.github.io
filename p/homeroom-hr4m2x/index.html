@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homeroom waitlist</title>
+<meta name="claude:search" content="A waitlist landing page for a planned body care brand for teen guys and young men, built by its 18-year-old founder in public. Visitors vote on which product to make first (body wash and deodorant, focus gum, or electrolyte sticks), pick a price, and join the waitlist with their email. Bold locker-blue poster style with drawn concept product renders.">
+<meta name="robots" content="noindex">
+<meta name="description" content="I'm 18 and building a body care brand for guys our age, in public. Vote on what I make first and get on the list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--blue:#1d4ed8;--deep:#0f2a7a;--hot:#ff5a36;--paper:light-dark(#f6f4ef,#0c1430);--ink:light-dark(#0b1020,#f3f1ea);--card:light-dark(#ffffff,#16204a);--line:light-dark(#d9d5cb,#2b3770);--mute:light-dark(#4b5168,#b6bbd6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Archivo,system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--blue);color:#fff}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.logo{font-family:"Archivo Black";font-size:22px;letter-spacing:.02em}
+.logo b{color:var(--hot);font-weight:400}
+nav a.btn{padding:10px 16px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;padding:24px 0 56px}
+.hero h1{font-size:clamp(38px,6vw,64px)}
+.hero p{font-size:19px;max-width:34ch;color:#e6ebff}
+.stage{position:relative;aspect-ratio:5/4;background:var(--deep);border-radius:28px;overflow:hidden}
+.stage svg{width:100%;height:100%;display:block}
+.tag{position:absolute;left:16px;bottom:14px;font-size:13px;color:#c9d3ff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--hot);color:#fff;font-weight:800;text-decoration:none;border:0;font-size:17px;cursor:pointer;font-family:inherit}
+.btn:focus-visible,input:focus-visible,label.opt:focus-within{outline:3px solid var(--hot);outline-offset:3px}
+.btn.ghost{background:transparent;border:2px solid #fff}
+section{padding:64px 0}
+.k{color:var(--hot);font-weight:800;font-size:15px;margin:0 0 8px}
+h2{font-size:clamp(30px,4.4vw,46px);max-width:20ch}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.story p{margin:0 0 14px;max-width:62ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.steps span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-family:"Archivo Black"}
+.vote{background:var(--blue);color:#fff}
+.vote h2{color:#fff}
+.vote .sub{color:#dfe6ff;max-width:60ch}
+form{margin-top:28px;display:grid;gap:28px}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:800;font-size:19px;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+label.opt{position:relative;display:grid;grid-template-rows:auto 1fr;background:#fff;color:#0b1020;border-radius:22px;overflow:hidden;cursor:pointer;border:4px solid transparent}
+label.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+label.opt:has(input:checked){border-color:var(--hot)}
+label.opt .art{background:#e9edff;aspect-ratio:4/3}
+label.opt .art svg{width:100%;height:100%;display:block}
+label.opt .txt{padding:14px 52px 18px 16px}
+label.opt h3{font-size:21px;margin-bottom:6px}
+label.opt p{margin:0;font-size:15px;color:#3a4160}
+.chk{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:#fff;border:3px solid #0b1020;display:grid;place-items:center;font-weight:800}
+label.opt:has(input:checked) .chk{background:var(--hot);border-color:var(--hot);color:#fff}
+label.opt:has(input:checked) .chk::after{content:"✓"}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{position:relative}
+.pill input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pill span{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:999px;border:2px solid #fff;font-weight:600}
+.pill input:checked+span{background:#fff;color:var(--blue)}
+.pill input:focus-visible+span{outline:3px solid var(--hot);outline-offset:3px}
+.join{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;max-width:640px}
+.join input{min-height:52px;border-radius:999px;border:0;padding:0 20px;font:16px Archivo,system-ui,sans-serif;color:#0b1020;background:#fff}
+.fine{font-size:14px;color:#cdd6ff;margin:10px 0 0;max-width:60ch}
+.msg{min-height:1.5em;font-weight:800;margin:6px 0 0}
+.done{display:none;background:#fff;color:#0b1020;border-radius:24px;padding:28px;max-width:640px}
+.done h3{font-size:28px;margin-bottom:8px}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.faq div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.faq h3{font-size:19px;margin-bottom:8px;font-family:Archivo;font-weight:800}
+.faq p{margin:0;color:var(--mute)}
+footer{background:var(--deep);color:#c9d3ff;padding:28px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.preview{background:#ffd84a;color:#0b1020;text-align:center;font-size:14px;font-weight:600;padding:8px 16px;display:none}
+@media(max-width:860px){.hero,.story{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}label.opt{grid-template-columns:120px minmax(0,1fr);grid-template-rows:none}label.opt .art{aspect-ratio:auto;height:100%}.faq{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.join{grid-template-columns:minmax(0,1fr)}nav a.btn{display:none}label.opt{grid-template-columns:96px minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.float{animation:bob 5s ease-in-out infinite}.float.b{animation-delay:-1.6s}.float.c{animation-delay:-3.2s}@keyframes bob{50%{transform:translateY(-8px)}}}
+</style>
+</head>
+<body>
+<div class="preview" id="preview">Preview copy. Sign-ups on this copy are not saved.</div>
+<header>
+  <div class="wrap">
+    <nav><div class="logo">HOMEROOM<b>.</b></div><a class="btn" href="#vote">Vote and join</a></nav>
+    <div class="hero">
+      <div>
+        <h1>I'm 18 and building a body care brand for guys our age.</h1>
+        <p>Cheap enough for a student budget, made for practice, school and everything after. I'm building it in public. You pick what I make first.</p>
+        <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><a class="btn" href="#vote">Pick the first product</a><a class="btn ghost" href="#story">Why I'm doing this</a></p>
+      </div>
+      <div class="stage" id="stage"><span class="tag">Concept renders. Nothing is made yet.</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="story">
+  <div class="wrap story">
+    <div>
+      <p class="k">The story</p>
+      <h2>Small town, no investors, every step on camera.</h2>
+    </div>
+    <div>
+      <p>I'm Nolan, from Morton, Illinois. Right now guys our age get two choices: the same old drugstore brands our dads use, or fancy online soap that costs way too much for a 16-year-old.</p>
+      <p>I want something in between. It should smell good, work after a long practice, and cost about what you already pay. I'm going to build it from zero and post the whole thing, including the mistakes.</p>
+      <p>Nothing gets made until enough people say they want it. That's what this page is for.</p>
+      <ol class="steps">
+        <li><span>1</span><div>You vote on the first product and the price.</div></li>
+        <li><span>2</span><div>The winner gets samples, scent tests and your feedback.</div></li>
+        <li><span>3</span><div>People on the list hear first when it's ready.</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="vote" id="vote">
+  <div class="wrap">
+    <p class="k">The vote</p>
+    <h2>Which should I make first?</h2>
+    <p class="sub">Pick one, tell me what you'd pay, and drop your email. One email when it's real. No spam, no selling your info.</p>
+    <form id="f" novalidate>
+      <fieldset>
+        <legend>1. Pick the first product</legend>
+        <div class="opts" id="opts"></div>
+      </fieldset>
+      <fieldset>
+        <legend>2. What would you pay for it?</legend>
+        <div class="pills" id="prices"></div>
+      </fieldset>
+      <fieldset>
+        <legend>3. Get on the list</legend>
+        <div class="join">
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="your@email.com" aria-label="Email address" required>
+          <button class="btn" type="submit" id="go">Join the list</button>
+        </div>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        <p class="fine">You must be 13 or older to join. Your email is only used to tell you when Homeroom launches. Unsubscribe any time by replying "stop".</p>
+      </fieldset>
+    </form>
+    <div class="done" id="done" role="status">
+      <h3>You're on the list.</h3>
+      <p id="doneTxt">Thanks for voting. Follow along on TikTok to see what wins.</p>
+      <p style="margin-bottom:0"><button class="btn" type="button" id="copy">Copy link for a friend</button></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="k">Straight answers</p>
+    <h2>Questions people ask.</h2>
+    <div class="faq">
+      <div><h3>Can I buy it now?</h3><p>No. Nothing is made yet. These pictures are concept renders. If enough people join, I'll start with samples and real testing.</p></div>
+      <div><h3>How much will it cost?</h3><p>Not set. That's why there's a price question above. The goal is drugstore money, not premium money.</p></div>
+      <div><h3>Who's behind it?</h3><p>Me, Nolan Day, 18, from Morton, Illinois. I run a small web design business, and this is my next build.</p></div>
+      <div><h3>What happens to my email?</h3><p>It sits on the waitlist. You get an email when there's something real to try. That's it.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Homeroom (working name). Built in public by Nolan Day, Morton, Illinois.</span><span>Concept only. No products are for sale.</span></div></footer>
+
+<script>
+{
+/* Waitlist storage: paste a Google Form's ids here to go live. Leave url empty to run as a preview. */
+const FORM = {
+  url: "",            // https://docs.google.com/forms/d/e/FORM_ID/formResponse
+  email: "",          // entry.111
+  pick: "",           // entry.222
+  price: "",          // entry.333
+  src: ""             // entry.444  (which video sent them, from ?v= in the link)
+};
+
+const C = {blue:"#1d4ed8",deep:"#0f2a7a",hot:"#ff5a36",paper:"#f6f4ef",ink:"#0b1020",ice:"#9fd8ff",sun:"#ffd84a",mint:"#5fe0b7",berry:"#ff4f8b"};
+
+const label = (x,y,w,name,sub,fg) =>
+  `<text x="${x}" y="${y}" text-anchor="middle" font-family="Archivo Black,Arial Black,sans-serif" font-size="${w*0.125}" fill="${fg}">HOMEROOM</text>
+   <text x="${x}" y="${y+w*0.2}" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="${w*0.095}" fill="${fg}">${name}</text>
+   <text x="${x}" y="${y+w*0.34}" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="${w*0.08}" fill="${fg}" opacity=".8">${sub}</text>`;
+
+const bottle = (x,y,w,h,body,cap,name,sub,fg) =>
+  `<g class="float"><rect x="${x+w*0.3}" y="${y}" width="${w*0.4}" height="${h*0.1}" rx="${w*0.06}" fill="${cap}"/>
+   <rect x="${x}" y="${y+h*0.08}" width="${w}" height="${h*0.92}" rx="${w*0.22}" fill="${body}"/>
+   <rect x="${x+w*0.1}" y="${y+h*0.14}" width="${w*0.12}" height="${h*0.7}" rx="${w*0.06}" fill="#fff" opacity=".22"/>
+   ${label(x+w/2,y+h*0.46,w,name,sub,fg)}</g>`;
+
+const stick = (x,y,w,h,body,cap,name,sub,fg) =>
+  `<g class="float b"><rect x="${x}" y="${y}" width="${w}" height="${h*0.22}" rx="${w*0.16}" fill="${cap}"/>
+   <rect x="${x}" y="${y+h*0.2}" width="${w}" height="${h*0.8}" rx="${w*0.12}" fill="${body}"/>
+   <rect x="${x+w*0.08}" y="${y+h*0.26}" width="${w*0.1}" height="${h*0.66}" rx="${w*0.05}" fill="#fff" opacity=".22"/>
+   ${label(x+w/2,y+h*0.52,w,name,sub,fg)}</g>`;
+
+const tin = (x,y,w,h,body,lid,name,fg) =>
+  `<g class="float c"><rect x="${x}" y="${y+h*0.12}" width="${w}" height="${h*0.88}" rx="${h*0.16}" fill="${body}"/>
+   <rect x="${x}" y="${y}" width="${w}" height="${h*0.5}" rx="${h*0.16}" fill="${lid}"/>
+   <text x="${x+w/2}" y="${y+h*0.32}" text-anchor="middle" font-family="Archivo Black,Arial Black,sans-serif" font-size="${h*0.2}" fill="${fg}">HOMEROOM</text>
+   <text x="${x+w/2}" y="${y+h*0.78}" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="${h*0.16}" fill="${fg}">${name}</text></g>`;
+
+const packs = (x,y,w,h,cols) => cols.map((c,i)=>
+  `<g class="float ${i%2?'b':'c'}" transform="rotate(${(i-1)*8} ${x+i*w*0.36+w*0.15} ${y+h/2})">
+   <rect x="${x+i*w*0.36}" y="${y}" width="${w*0.3}" height="${h}" rx="${w*0.05}" fill="${c[0]}"/>
+   <rect x="${x+i*w*0.36}" y="${y}" width="${w*0.3}" height="${h*0.1}" fill="#000" opacity=".12"/>
+   <text transform="translate(${x+i*w*0.36+w*0.19} ${y+h*0.55}) rotate(-90)" text-anchor="middle" font-family="Archivo Black,Arial Black,sans-serif" font-size="${w*0.09}" fill="${C.ink}">${c[1]}</text></g>`).join('');
+
+const svg = (vb,inner,bg) => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Concept product render">${bg?`<rect width="100%" height="100%" fill="${bg}"/>`:''}${inner}</svg>`;
+
+/* hero lineup */
+const lineup =
+  `<circle cx="500" cy="420" r="300" fill="${C.blue}"/>
+   <rect x="0" y="640" width="1000" height="160" fill="#0a1f5c"/>
+   ${bottle(150,170,210,480,C.sun,C.ink,"STUDY HALL","citrus + cedar body wash",C.ink)}
+   ${bottle(395,120,230,530,C.hot,C.ink,"AWAY GAME","sea salt body wash","#fff")}
+   ${stick(665,300,170,350,"#fff",C.ink,"5TH PERIOD","deodorant",C.ink)}`;
+document.getElementById('stage').insertAdjacentHTML('afterbegin', svg("0 0 1000 800", lineup));
+
+const opts = [
+  {id:"body", t:"Body wash + deodorant", d:"Three scents. Fresh after practice. The main idea.",
+   art: svg("0 0 400 300", bottle(80,40,110,240,C.sun,C.ink,"STUDY HALL","body wash",C.ink)+stick(220,100,90,180,C.hot,C.ink,"AWAY","deodorant","#fff"), "#e9edff")},
+  {id:"gum", t:"Focus gum", d:"Mint gum for tests and long drives. No caffeine.",
+   art: svg("0 0 400 300", tin(70,90,260,130,"#fff",C.mint,"FOCUS MINT",C.ink), "#e9edff")},
+  {id:"hydrate", t:"Electrolyte sticks", d:"Drop in a water bottle before a game. Low sugar.",
+   art: svg("0 0 400 300", packs(70,40,300,220,[[C.berry,"BERRY"],[C.ice,"BLUE ICE"],[C.sun,"LEMON"]]), "#e9edff")}
+];
+document.getElementById('opts').innerHTML = opts.map(o =>
+  `<label class="opt"><input type="radio" name="pick" value="${o.id}" id="pick-${o.id}"><div class="art">${o.art}</div><div class="txt"><h3>${o.t}</h3><p>${o.d}</p></div><span class="chk" aria-hidden="true"></span></label>`).join('');
+
+const prices = ["Under $5","$5 to $7","$8 to $10","$11+"];
+document.getElementById('prices').innerHTML = prices.map((p,i) =>
+  `<label class="pill"><input type="radio" name="price" value="${p}" id="price-${i}"><span>${p}</span></label>`).join('');
+
+const live = !!FORM.url;
+if (!live) document.getElementById('preview').style.display = 'block';
+
+const qs = new URLSearchParams(location.search);
+const src = (qs.get('v') || qs.get('utm_source') || 'direct').slice(0,40);
+
+const f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const pick = f.querySelector('input[name=pick]:checked');
+  const price = f.querySelector('input[name=price]:checked');
+  const email = document.getElementById('email').value.trim();
+  if (!pick) { msg.textContent = "Pick a product first."; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "That email doesn't look right."; return; }
+  msg.textContent = ""; go.disabled = true; go.textContent = "Joining...";
+  let ok = !live;
+  if (live) {
+    const body = new FormData();
+    body.append(FORM.email, email);
+    body.append(FORM.pick, pick.value);
+    if (price) body.append(FORM.price, price.value);
+    if (FORM.src) body.append(FORM.src, src);
+    try { await fetch(FORM.url, {method:"POST", mode:"no-cors", body}); ok = true; }
+    catch { ok = false; }
+  }
+  go.disabled = false; go.textContent = "Join the list";
+  if (!ok) { msg.textContent = "That didn't go through. Check your connection and try again."; return; }
+  const name = opts.find(o => o.id === pick.value).t;
+  document.getElementById('doneTxt').textContent = (live ? "" : "Preview only, nothing was saved. ") + `You voted for ${name.toLowerCase()}. Follow along on TikTok to see what wins.`;
+  f.style.display = 'none';
+  document.getElementById('done').style.display = 'block';
+  f.reset();
+});
+
+document.getElementById('copy').addEventListener('click', async e => {
+  const url = location.href.split('#')[0].split('?')[0] + '?v=friend';
+  try { await navigator.clipboard.writeText(url); e.target.textContent = "Copied"; }
+  catch { e.target.textContent = url; }
+});
+}
+</script>
+</body>
+</html>
