@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rabbit's Sports Cards and Collectibles · Main Street, Morton IL</title>
+<meta name="claude:search" content="Custom sample website for a small-town sports card shop. The hero shows the shop's glass case as a tilting graded-card slab, then you tap to rip a foil pack that deals six cards of the store's corners. Also has a sell-your-collection helper, grading help, reviews and live hours.">
+<meta name="description" content="Morton's card shop on Main Street. Sealed wax, singles, binders, Pokémon and supplies. Buy, sell, trade, and help sending cards to PSA. 142 S Main St, Morton IL. (309) 202-5673.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f1ebe0">
+<meta property="og:title" content="Rabbit's Sports Cards · Morton, IL">
+<meta property="og:description" content="Buy, sell, trade. Sealed wax, singles, Pokémon and PSA help on Main Street.">
+<meta property="og:image" content="https://nday27.github.io/rabbits/img/counter-1200.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c8202a'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-style='italic' font-weight='700' font-size='20' text-anchor='middle' fill='%23fff'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Yellowtail&display=swap">
+<link rel="preload" as="image" href="img/counter-1200.webp" fetchpriority="high">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Rabbit's Sports Cards and Collectibles","telephone":"+1-309-202-5673","address":{"@type":"PostalAddress","streetAddress":"142 S Main St","addressLocality":"Morton","addressRegion":"IL","postalCode":"61550","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":40.6095853,"longitude":-89.4620591},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"22"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Friday"],"opens":"14:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"17:00"}]}</script>
+<style>
+:root{
+  --stock:#f1ebe0;--stock2:#e7dfd0;--ink:#151312;--ink2:#2a2522;--mute:#6f665d;--line:rgba(21,19,18,.14);
+  --red:#c8202a;--red-d:#9e1820;
+  --disp:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;--sans:"Inter Tight",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;--script:"Yellowtail","Brush Script MT",cursive;
+  --g:clamp(18px,5vw,64px);--max:1220px;--ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--stock);color:var(--ink);font:400 17px/1.55 var(--sans);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,header,footer{position:relative;z-index:1}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--g)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* sample bar */
+.sample{background:var(--ink);color:#d9d2c6;font:500 13px/1.3 var(--sans);text-align:center;padding:8px 40px 8px 14px;position:relative;z-index:5}
+.sample a{color:#fff;font-weight:700}
+.sample button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#d9d2c6;font-size:20px;cursor:pointer;width:32px;height:32px}
+.embed .sample{display:none}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--stock) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:baseline;gap:9px;text-decoration:none}
+.logo b{font:400 32px/1 var(--script);color:var(--red);letter-spacing:.01em}
+.logo small{font:700 10px/1.15 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.nav nav{margin-left:auto;display:flex;gap:22px}
+.nav nav a{text-decoration:none;font:600 14px var(--sans)}
+.nav nav a:hover{color:var(--red)}
+.status{display:inline-flex;align-items:center;gap:8px;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.status i{width:8px;height:8px;border-radius:50%;background:#9a928a}
+.status.open i{background:#1d9a4b;box-shadow:0 0 0 4px rgba(29,154,75,.18)}
+.callbtn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;text-decoration:none;font:700 14px var(--sans);padding:11px 16px;border-radius:999px}
+.callbtn:hover{background:var(--red-d)}
+@media(max-width:860px){.nav nav{display:none}.nav .status{margin-left:auto}}
+@media(max-width:420px){.logo small{display:none}}
+
+/* hero */
+.hero{padding:clamp(28px,6vw,80px) 0 clamp(40px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center}
+.kicker{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:18px}
+.kicker .tag{background:var(--ink);color:var(--stock);padding:6px 10px;border-radius:3px}
+h1{font:900 clamp(58px,11.5vw,148px)/.84 var(--disp);letter-spacing:-.01em;text-transform:uppercase;margin:0}
+h1 .script{display:block;font:400 clamp(48px,8.4vw,108px)/.9 var(--script);color:var(--red);text-transform:none;letter-spacing:0;margin:.06em 0 .02em -.02em;transform:rotate(-4deg);transform-origin:left}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:33ch;color:var(--ink2);margin:22px 0 26px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font:700 16px var(--sans);text-decoration:none;border:2px solid var(--ink);cursor:pointer;transition:transform .2s var(--ease),background .2s}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:var(--red-d);border-color:var(--red-d)}
+.btn.ghost{background:transparent}
+.btn.ghost:hover{background:var(--ink);color:var(--stock)}
+.btn:active{transform:scale(.97)}
+.facts{display:flex;gap:28px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+.facts div b{display:block;font:800 30px/1 var(--disp)}
+.facts div span{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+
+/* the slab */
+.slabzone{perspective:1400px;display:flex;flex-direction:column;align-items:center}
+.slab{--rx:0deg;--ry:0deg;--mx:50%;--my:30%;position:relative;width:min(100%,410px);border-radius:18px;padding:12px;
+  background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(225,230,236,.45));
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(0,0,0,.12),0 40px 60px -30px rgba(40,25,15,.55),0 12px 24px -12px rgba(40,25,15,.4);
+  transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .5s var(--ease);will-change:transform}
+.slab.live{transition:transform .08s linear}
+.label{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;background:#fff;border:2px solid var(--red);border-radius:7px;padding:9px 12px 10px;margin-bottom:10px;font-family:var(--mono);color:var(--ink)}
+.label .l1{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.label .l2{font-size:10px;letter-spacing:.06em;color:#5c544c;text-transform:uppercase}
+.label .grade{grid-row:1/3;grid-column:2;text-align:right;line-height:1}
+.label .grade b{display:block;font:900 34px/0.9 var(--disp);color:var(--red)}
+.label .grade span{font-size:9px;letter-spacing:.1em;font-weight:700}
+.card{position:relative;border-radius:8px;overflow:hidden;background:#111;aspect-ratio:3/4;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .plate{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;align-items:end;gap:10px;background:var(--ink);color:#fff;border-radius:5px;padding:8px 10px}
+.card .plate b{font:400 24px/1 var(--script);color:#ff4a52}
+.card .plate span{font:700 9.5px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-align:right}
+.glare{position:absolute;inset:0;border-radius:18px;pointer-events:none;
+  background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.55),rgba(255,255,255,0) 42%);mix-blend-mode:soft-light}
+.slab .card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.09;mix-blend-mode:color-dodge;
+  background:linear-gradient(115deg,transparent 30%,#ff6b9a 40%,#ffd36b 47%,#6bffd2 54%,#6bb6ff 61%,transparent 70%);background-size:250% 250%;background-position:var(--mx) var(--my)}
+.slabhint{margin-top:16px;color:var(--mute)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:0}.htext{display:contents}.kicker{order:1}h1{order:2}.slabzone{order:3;margin:26px 0 6px}.lede{order:4}.ctas{order:5}.facts{order:6;gap:20px}.slab{width:min(78vw,330px)}.facts div b{font-size:26px}}
+
+/* ticker */
+.tickclip{overflow:hidden;padding:14px 0}
+.tick{background:var(--red);color:#fff;overflow:hidden;border-block:3px solid var(--ink);transform:rotate(-1.2deg);margin:0 -10px}
+.tick .row{display:flex;gap:34px;width:max-content;padding:12px 0;animation:tick 32s linear infinite}
+.tick span{font:800 clamp(22px,3vw,34px)/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;display:flex;align-items:center;gap:34px}
+.tick span::after{content:"";width:12px;height:12px;background:#fff;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* section heads */
+section{padding:clamp(64px,10vw,130px) 0}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:clamp(26px,4vw,48px);flex-wrap:wrap}
+.sh h2{font:900 clamp(44px,7vw,92px)/.86 var(--disp);text-transform:uppercase;margin:0;max-width:13ch}
+.sh h2 em{font:400 .82em/1 var(--script);color:var(--red);text-transform:none;font-style:normal}
+.sh p{max-width:36ch;margin:0;color:var(--ink2)}
+.eyebrow{display:block;margin-bottom:12px;color:var(--red)}
+
+/* pack */
+.packsec{background:var(--ink);color:var(--stock);overflow:hidden}
+.packsec .sh p{color:#c9c1b4}
+.stage{position:relative;min-height:600px;display:grid;place-items:center}
+.pack{position:relative;width:250px;height:360px;cursor:pointer;border:0;padding:0;background:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));transition:transform .4s var(--ease)}
+.pack:hover{transform:translateY(-6px) rotate(-1deg)}
+.pack .foilbag{position:absolute;inset:0;border-radius:8px;overflow:hidden;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 2px,transparent 2px 7px),linear-gradient(140deg,#e03039,#8f1118 55%,#d52830);}
+.pack .crimp{position:absolute;left:0;right:0;height:22px;background:repeating-linear-gradient(90deg,#7a0f15 0 4px,#b31c24 4px 8px)}
+.pack .crimp.t{top:0}.pack .crimp.b{bottom:0}
+.pack .top{position:absolute;left:0;right:0;top:0;height:52px;z-index:2;transition:transform .7s var(--ease),opacity .7s}
+.pack .top .crimp{top:0}
+.pack .top::after{content:"";position:absolute;left:8px;right:8px;bottom:6px;border-bottom:2px dashed rgba(255,255,255,.55)}
+.pack .face{position:absolute;inset:60px 18px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff}
+.pack .face b{font:400 64px/1 var(--script);text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.pack .face strong{font:900 30px/1 var(--disp);text-transform:uppercase;letter-spacing:.03em;margin-top:6px}
+.pack .face span{margin-top:14px;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.pack .face .tap{margin-top:26px;background:#fff;color:var(--red);padding:8px 14px;border-radius:999px;font:800 12px var(--mono);letter-spacing:.1em}
+.pack .sheen{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 48%,transparent 60%);background-size:300% 100%;animation:sheen 3.6s ease-in-out infinite}
+@keyframes sheen{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+.stage.opened .pack .top{transform:translate(70px,-90px) rotate(18deg);opacity:0}
+.stage.opened .pack{transform:translateY(120px) scale(.92);opacity:0;transition:transform .7s .35s var(--ease),opacity .5s .55s;pointer-events:none}
+.pulls{position:absolute;inset:0;display:none}
+.stage.opened .pulls{display:block}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px calc(50% - 140px) 30px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.pull{flex:0 0 280px;scroll-snap-align:center;background:#fbf8f2;color:var(--ink);border-radius:12px;padding:10px;box-shadow:0 30px 50px -20px rgba(0,0,0,.7);
+  opacity:0;transform:translateY(160px) rotate(var(--r,0deg)) scale(.9)}
+.stage.opened .pull{animation:deal .8s var(--ease) forwards;animation-delay:calc(.55s + var(--i)*.11s)}
+@keyframes deal{to{opacity:1;transform:none}}
+.pull .ph{position:relative;aspect-ratio:3/4;border-radius:7px;overflow:hidden;background:#222}
+.pull .ph img{width:100%;height:100%;object-fit:cover}
+.pull .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pull .ph .pos,.pull .ph .no{z-index:1}
+.packsec .ai{margin:14px 0 0;font:600 11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.pull .no{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.75);color:#fff;padding:4px 7px;border-radius:4px;font:700 10px var(--mono)}
+.pull .ph .pos{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;padding:4px 7px;border-radius:4px;font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.pull h3{font:900 30px/1 var(--disp);text-transform:uppercase;margin:12px 4px 4px}
+.pull p{margin:0 4px 8px;font-size:15px;line-height:1.4;color:var(--ink2)}
+.pull.hit .ph::after{content:"";position:absolute;inset:0;mix-blend-mode:soft-light;opacity:.55;background:linear-gradient(115deg,transparent 25%,#ff6b9a 38%,#ffd36b 46%,#6bffd2 54%,#6bb6ff 62%,transparent 75%);background-size:250% 100%;animation:holo 4s ease-in-out infinite alternate}
+@keyframes holo{from{background-position:0 0}to{background-position:100% 0}}
+.pullnav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:6px}
+.pullnav button{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(241,235,224,.4);background:none;color:var(--stock);font-size:20px;cursor:pointer}
+.pullnav button:hover{background:var(--stock);color:var(--ink)}
+.pullnav .count{min-width:70px;text-align:center;color:#c9c1b4}
+.again{display:block;margin:18px auto 0;background:none;border:0;color:#c9c1b4;text-decoration:underline;cursor:pointer;font:600 14px var(--sans)}
+
+/* what's inside board */
+.board{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.tile{position:relative;border-radius:10px;overflow:hidden;background:#222;color:#fff;min-height:220px;text-decoration:none}
+.tile img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.tile:hover img{transform:scale(1.04)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.78))}
+.tile div{position:absolute;left:16px;right:16px;bottom:14px;z-index:1}
+.tile b{display:block;font:900 30px/1 var(--disp);text-transform:uppercase}
+.tile span{font-size:14px;opacity:.9}
+.t1{grid-column:span 7;min-height:420px}.t2{grid-column:span 5}.t3{grid-column:span 5}.t4{grid-column:span 4}.t5{grid-column:span 3}
+.t6{grid-column:span 5}
+.t2,.t3{min-height:203px}
+.bsub{grid-column:span 5;display:grid;gap:14px}
+@media(max-width:860px){.board{grid-template-columns:1fr 1fr}.t1{grid-column:span 2;min-height:360px}.bsub{grid-column:span 2;grid-template-columns:1fr 1fr}.t4,.t5{grid-column:span 1;min-height:240px}.t6{grid-column:span 2;min-height:240px}}
+.quote{margin-top:22px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.quote q{font:800 clamp(26px,3.4vw,40px)/1.05 var(--disp);text-transform:uppercase}
+.quote span{color:var(--mute)}
+
+/* sell */
+.sell{background:var(--stock2)}
+.sellgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:start}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:14px;padding:20px 0;border-top:1.5px solid var(--ink)}
+.steps li::before{content:counter(s,decimal-leading-zero);font:900 40px/1 var(--disp);color:var(--red)}
+.steps b{display:block;font:800 24px/1.05 var(--disp);text-transform:uppercase;margin-bottom:4px}
+.steps p{margin:0;color:var(--ink2)}
+.picker{background:#fbf8f2;border:1.5px solid var(--ink);border-radius:14px;padding:clamp(18px,3vw,28px);box-shadow:8px 8px 0 var(--ink)}
+.picker h3{font:900 32px/1 var(--disp);text-transform:uppercase;margin:0 0 6px}
+.picker .q{margin:18px 0 8px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--ink);background:none;border-radius:999px;padding:9px 14px;font:600 15px var(--sans);cursor:pointer;min-height:42px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--stock)}
+.advice{margin:20px 0 16px;padding:14px 16px;border-left:4px solid var(--red);background:var(--stock);font-size:16px;min-height:76px}
+.advice b{display:block;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+
+/* grading */
+.grade-sec .gwrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.minislab{position:relative;max-width:330px;margin:0 auto;border-radius:16px;padding:10px;background:linear-gradient(160deg,#fff,#dfe3e8);box-shadow:0 0 0 1px rgba(0,0,0,.15),0 30px 50px -25px rgba(40,25,15,.6);transform:rotate(-3deg)}
+.minislab .label{margin-bottom:8px}
+.minislab .card{aspect-ratio:3/4}
+.raw{position:absolute;right:-26px;bottom:-24px;width:46%;aspect-ratio:3/4;border-radius:6px;overflow:hidden;transform:rotate(9deg);box-shadow:0 18px 30px -12px rgba(0,0,0,.55);border:5px solid #fff}
+.raw img{width:100%;height:100%;object-fit:cover}
+.gsteps{display:grid;gap:12px;margin-top:26px}
+.gsteps div{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:10px;background:#fbf8f2;border:1px solid var(--line)}
+.gsteps i{flex:0 0 34px;height:34px;border-radius:50%;background:var(--ink);color:var(--stock);display:grid;place-items:center;font:700 13px var(--mono);font-style:normal}
+.gsteps b{display:block}
+.fine{font-size:14px;color:var(--mute);margin-top:14px}
+@media(max-width:860px){.sellgrid,.grade-sec .gwrap{grid-template-columns:1fr}.raw{right:0}}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev{background:#fbf8f2;border:1px solid var(--line);border-radius:12px;padding:22px}
+.rev .stars{color:var(--red);letter-spacing:2px;font-size:15px}
+.rev p{font:700 clamp(22px,2.3vw,28px)/1.1 var(--disp);text-transform:uppercase;margin:10px 0 12px}
+.rev span{color:var(--mute);font-size:14px}
+.big{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+.big b{font:900 clamp(80px,12vw,150px)/.8 var(--disp);color:var(--red)}
+.big span{max-width:24ch;color:var(--ink2)}
+@media(max-width:860px){.revs{grid-template-columns:1fr}}
+
+/* visit */
+.visit{background:var(--ink);color:var(--stock)}
+.visit .sh p{color:#c9c1b4}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px)}
+.hours{list-style:none;margin:0;padding:0}
+.hours li{display:flex;justify-content:space-between;padding:13px 4px;border-bottom:1px solid rgba(241,235,224,.15);font-size:17px}
+.hours li.today{background:var(--red);color:#fff;border-radius:6px;padding-inline:12px;border-color:transparent}
+.hours li .d{font-weight:700}
+.hours li.closed span:last-child{opacity:.6}
+.today-note{margin:14px 0 0;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#c9c1b4}
+.addr{font:900 clamp(36px,5vw,60px)/.9 var(--disp);text-transform:uppercase;margin:0 0 10px}
+.map{border-radius:12px;overflow:hidden;aspect-ratio:16/11;background:#2a2522;margin:18px 0}
+.map{position:relative;display:block;text-decoration:none;color:#f4ede2}.map img{width:100%;height:100%;object-fit:cover;object-position:30% 55%;display:block;transition:transform .6s ease}.map:hover img{transform:scale(1.03)}.map:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,12,11,.92) 0%,rgba(15,12,11,.35) 45%,rgba(15,12,11,0) 70%)}.map .mcap{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.map .mcap b{display:block;font-size:20px;line-height:1.15}.map .mcap small{display:block;font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-top:4px}.map .mgo{flex:none;background:#d21f2b;color:#fff;border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;white-space:nowrap}.map:focus-visible{outline:3px solid #d21f2b;outline-offset:3px}
+.decal{display:flex;gap:16px;align-items:center;margin-top:18px}
+.decal img{width:140px;border-radius:8px}
+.decal p{margin:0;color:#c9c1b4;font-size:15px}
+.vbtns{display:flex;gap:10px;flex-wrap:wrap}
+.visit .btn.ghost{border-color:var(--stock);color:var(--stock)}
+.visit .btn.ghost:hover{background:var(--stock);color:var(--ink)}
+@media(max-width:860px){.vgrid{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:#9d958a;border-top:1px solid rgba(241,235,224,.12);padding:28px 0 110px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{font:400 28px/1 var(--script);color:#ff4a52}
+
+/* phone bar */
+.pbar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:30;display:none;gap:8px;padding:8px;background:var(--ink);border-radius:999px;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);transition:transform .35s var(--ease)}
+.pbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:999px;text-decoration:none;font:700 15px var(--sans);color:var(--stock)}
+.pbar a.r{background:var(--red);color:#fff}
+.pbar.hide{transform:translateY(140%)}
+@media(max-width:860px){.pbar{display:flex}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .tick .row,.pack .sheen,.pull.hit .ph::after{animation:none}
+  .slab{transition:none}
+  .stage.opened .pull{animation:none;opacity:1;transform:none}
+}
+
+/* walk-in film: real shop photos with camera moves */
+.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--ease)}
+.card video.on{opacity:1}
+.walk{background:#0d0b0a;color:#f4efe8;overflow:hidden}
+.walk .sh h2{color:#fff}.walk .sh p{color:#cbbfb2}
+.reel{list-style:none;margin:0;padding:6px 0 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.reel li{background:linear-gradient(160deg,#f3f1ec,#d9d6cf);border-radius:14px;padding:9px;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotate(var(--r,0deg));transition:transform .5s var(--ease)}
+.reel li:hover{transform:rotate(0) translateY(-6px)}
+.reel .lb{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:2px solid var(--red);border-radius:6px;padding:6px 9px;margin-bottom:8px;color:#111}
+.reel .lb b{font:900 15px/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.reel .lb span{font:700 11px/1 ui-monospace,Menlo,monospace;color:var(--red)}
+.reel .fr{position:relative;aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:#111}
+.reel .fr img,.reel .fr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel p{margin:9px 2px 2px;color:#333;font-size:14px;line-height:1.35}
+.walk .ai{margin:22px 0 0;font:600 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:#a89a8c}
+@media(max-width:860px){.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:6px 6vw 14px;margin:0 -6vw}.reel li{flex:0 0 64vw;scroll-snap-align:center}}
+@media(prefers-reduced-motion:reduce){.card video{display:none}.reel li{transform:none}}
+</style>
+</head>
+<body>
+<div class="sample" id="sample">Sample website by <a href="https://nday27.github.io/">Nolan Day Studio</a> for Rabbit's. Real shop photos, real hours. <button aria-label="Hide sample note" onclick="this.parentNode.remove()">×</button></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Rabbit's Sports Cards home"><b>Rabbit's</b><small>Sports cards<br>&amp; collectibles</small></a>
+    <nav aria-label="Sections"><a href="#pack">Inside</a><a href="#sell">Sell &amp; trade</a><a href="#grading">Grading</a><a href="#visit">Visit</a></nav>
+    <span class="status" data-status><i></i><span>Checking hours</span></span>
+    <a class="callbtn" href="tel:+13092025673" aria-label="Call Rabbit's at (309) 202-5673"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding-top:clamp(28px,6vw,80px)">
+    <div class="wrap">
+      <div class="htext">
+        <div class="kicker"><span class="tag mono">142 S Main St · Morton</span><span class="mono" style="color:var(--mute)">Buy · Sell · Trade</span></div>
+        <h1>Main Street's <span class="script">card shop.</span>Come rip one.</h1>
+        <p class="lede">Sealed wax on the wall, slabs in the case, binders to dig through and a table to open your packs at. Football, basketball, baseball and Pokémon.</p>
+        <div class="ctas">
+          <a class="btn red" href="#visit">Plan a visit</a>
+          <a class="btn ghost" href="#sell">Sell your cards</a>
+        </div>
+        <div class="facts">
+          <div><b>4.8★</b><span>22 Google reviews</span></div>
+          <div><b>$5–$1K</b><span>On the shelves</span></div>
+          <div><b>PSA</b><span>Grading help</span></div>
+        </div>
+      </div>
+      <div class="slabzone">
+        <div class="slab" id="slab" role="img" aria-label="The shop's glass case shown as a graded card slab">
+          <div class="label">
+            <span class="l1">Rabbit's · Morton, IL</span>
+            <span class="l2">142 S Main St · Est. on Main</span>
+            <span class="grade"><b>4.8</b><span>GEM SHOP</span></span>
+          </div>
+          <div class="card">
+            <img src="img/counter-1200.webp" srcset="img/counter-600.webp 600w,img/counter-1200.webp 1200w" sizes="(max-width:860px) 84vw,410px" width="1200" height="1600" alt="Rabbit's glass display case of graded cards under a signed Butkus 51 jersey" fetchpriority="high">
+            <video id="heroclip" muted loop playsinline preload="none" aria-hidden="true" data-src="m/case.mp4"></video>
+            <div class="plate"><b>The Case</b><span>Slabs &amp; singles<br>Ask to see any card</span></div>
+          </div>
+          <div class="glare"></div>
+        </div>
+        <span class="slabhint mono">Tilt the slab</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="tickclip"><div class="tick" aria-hidden="true"><div class="row">
+    <span>Sealed wax</span><span>Singles</span><span>Graded slabs</span><span>Pokémon</span><span>Supplies</span><span>PSA help</span><span>Buy · Sell · Trade</span>
+    <span>Sealed wax</span><span>Singles</span><span>Graded slabs</span><span>Pokémon</span><span>Supplies</span><span>PSA help</span><span>Buy · Sell · Trade</span>
+  </div></div></div>
+
+  <section class="packsec" id="pack">
+    <div class="wrap">
+      <div class="sh">
+        <h2>Open the <em>shop pack</em></h2>
+        <p>Six cards, six corners of the store. Every photo is the real shop on Main Street.</p>
+      </div>
+      <div class="stage" id="stage">
+        <button class="pack" id="pack-btn" aria-label="Rip open the shop pack to see inside Rabbit's">
+          <span class="foilbag"></span><span class="sheen"></span>
+          <span class="top"><span class="crimp t"></span></span>
+          <span class="crimp b"></span>
+          <span class="face"><b>Rabbit's</b><strong>Shop Pack</strong><span>Main St series · 6 cards</span><span class="tap">Tap to rip</span></span>
+        </button>
+        <div class="pulls" id="pulls" aria-live="polite">
+          <div class="track" id="track" tabindex="0" aria-label="Your pulls, swipe through">
+            <article class="pull hit" style="--i:0;--r:-6deg"><div class="ph"><img src="img/boxes-600.webp" width="600" height="800" alt="Shelves of sealed hobby boxes and blasters with yellow price tags" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/p-boxes.webp" aria-hidden="true"><source src="m/p-boxes.mp4" type="video/mp4"></video><span class="pos">Hit</span><span class="no">01/06</span></div><h3>The Wall of Wax</h3><p>Hobby boxes and blasters, priced and on the shelf. Rip one at the table.</p></article>
+            <article class="pull" style="--i:1;--r:4deg"><div class="ph"><img src="img/binders-600.webp" width="600" height="800" alt="Binders and boxes of singles on dark wood shelves" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/p-binders.webp" aria-hidden="true"><source src="m/p-binders.mp4" type="video/mp4"></video><span class="pos">Base</span><span class="no">02/06</span></div><h3>The Binders</h3><p>Binders and boxes of singles to dig through. Bring your want list.</p></article>
+            <article class="pull" style="--i:2;--r:-3deg"><div class="ph"><img src="img/table-600.webp" width="600" height="800" alt="Card-collage table with stools in the corner of the shop" loading="lazy"><span class="pos">Insert</span><span class="no">03/06</span></div><h3>The Table</h3><p>Pull up a stool, open your packs, trade with whoever's there.</p></article>
+            <article class="pull" style="--i:3;--r:5deg"><div class="ph"><img src="img/pegboard-600.webp" width="600" height="800" alt="Pegboard of hanging packs and supplies" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/p-pegboard.webp" aria-hidden="true"><source src="m/p-pegboard.mp4" type="video/mp4"></video><span class="pos">Base</span><span class="no">04/06</span></div><h3>The Pegboard</h3><p>Hanging packs and grab-and-go supplies for the ride home.</p></article>
+            <article class="pull" style="--i:4;--r:-4deg"><div class="ph"><img src="img/supplies-600.webp" width="600" height="800" alt="Shelves of card storage boxes and supplies" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/p-supplies.webp" aria-hidden="true"><source src="m/p-supplies.mp4" type="video/mp4"></video><span class="pos">Base</span><span class="no">05/06</span></div><h3>Supplies</h3><p>Storage boxes and the gear to keep your cards safe.</p></article>
+            <article class="pull hit" style="--i:5;--r:3deg"><div class="ph"><img src="img/register-600.webp" width="600" height="800" alt="The front counter and register with a Life Is Better With Football sign" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/p-register.webp" aria-hidden="true"><source src="m/p-register.mp4" type="video/mp4"></video><span class="pos">Hit</span><span class="no">06/06</span></div><h3>The Counter</h3><p>Buy, sell or trade right here. Life is better with football.</p></article>
+          </div>
+          <div class="pullnav"><button type="button" data-dir="-1" aria-label="Previous card">←</button><span class="count mono" id="count">1 / 6</span><button type="button" data-dir="1" aria-label="Next card">→</button></div>
+          <button class="again" type="button" id="again">Rip it again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="walk" id="walk" aria-labelledby="h-walk">
+    <div class="wrap">
+      <div class="sh rv">
+        <h2 id="h-walk">Walk in <em>with us</em></h2>
+        <p>Four spots you'll see the second you step through the door on Main Street.</p>
+      </div>
+      <ul class="reel" aria-label="The shop in motion">
+          <li style="--r:-2deg"><div class="lb"><b>Main Street</b><span>01/04</span></div><div class="fr"><img src="m/front.webp" width="720" height="1280" alt="The storefront and bunny sign on Main Street" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/front.webp" aria-hidden="true"><source src="m/front.mp4" type="video/mp4"></video></div><p>Find the bunny in the window.</p></li>
+          <li style="--r:1.5deg"><div class="lb"><b>The Wall</b><span>02/04</span></div><div class="fr"><img src="m/wall.webp" width="720" height="1280" alt="The wall of sealed boxes under Chicago sports gear" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/wall.webp" aria-hidden="true"><source src="m/wall.mp4" type="video/mp4"></video></div><p>Bears and Cubs up high, wax down low.</p></li>
+          <li style="--r:-1deg"><div class="lb"><b>The Case</b><span>03/04</span></div><div class="fr"><img src="m/case.webp" width="720" height="1280" alt="The glass case of graded cards" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/case.webp" aria-hidden="true"><source src="m/case.mp4" type="video/mp4"></video></div><p>Slabs and singles. Ask to see any card.</p></li>
+          <li style="--r:2deg"><div class="lb"><b>The Table</b><span>04/04</span></div><div class="fr"><img src="m/tables.webp" width="720" height="1280" alt="The card table and stools inside the shop" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/tables.webp" aria-hidden="true"><source src="m/tables.mp4" type="video/mp4"></video></div><p>Pull up a stool and rip one.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="inside">
+    <div class="wrap">
+      <div class="sh rv">
+        <h2>Something for <em>every budget</em></h2>
+        <p>A kid with five bucks and a collector chasing a grail both leave happy. That is the whole idea.</p>
+      </div>
+      <div class="board rv">
+        <a class="tile t1" href="#visit"><img src="img/boxes-1200.webp" srcset="img/boxes-600.webp 600w,img/boxes-1200.webp 1200w" sizes="(max-width:860px) 100vw,60vw" width="1200" height="1600" alt="Wall of sealed boxes" loading="lazy"><div><b>Sealed wax</b><span>Football, basketball, baseball, Pokémon</span></div></a>
+        <div class="bsub">
+          <a class="tile t2" href="#visit"><img src="img/corner-600.webp" width="600" height="800" alt="Corner shelves of boxes and collectibles" loading="lazy"><video data-film muted loop playsinline preload="none" poster="m/p-corner.webp" aria-hidden="true"><source src="m/p-corner.mp4" type="video/mp4"></video><div><b>Collectibles</b><span>On the top shelves</span></div></a>
+          <a class="tile t3" href="#grading"><img src="img/counter-600.webp" width="600" height="800" alt="Glass case of graded cards" loading="lazy"><div><b>Slabs</b><span>In the glass case</span></div></a>
+        </div>
+        <a class="tile t4" href="#pack"><img src="img/table-600.webp" width="600" height="800" alt="Table and stools" loading="lazy"><div><b>Rip here</b><span>The card table</span></div></a>
+        <a class="tile t5" href="#visit"><img src="img/supplies-600.webp" width="600" height="800" alt="Supplies wall" loading="lazy"><div><b>Supplies</b><span>Boxes and storage</span></div></a>
+        <a class="tile t6" href="#visit"><img src="img/binders-600.webp" width="600" height="800" alt="Binders" loading="lazy"><div><b>Singles</b><span>Binders to dig through</span></div></a>
+      </div>
+      <div class="quote rv"><q>A good selection between $5 and $1000</q><span>— Google review</span></div>
+    </div>
+  </section>
+
+  <section class="sell" id="sell">
+    <div class="wrap sellgrid">
+      <div class="rv">
+        <span class="eyebrow mono">Buy · Sell · Trade</span>
+        <div class="sh" style="margin-bottom:24px"><h2>Got a <em>collection?</em></h2></div>
+        <p style="max-width:42ch;margin:0 0 20px;color:var(--ink2)">Rabbit's buys football, basketball, baseball and Pokémon. A shoebox from the attic or a binder you built yourself: bring it in and talk to a person, not an app.</p>
+        <ol class="steps">
+          <li><div><b>Bring it in</b><p>Any open day. For a big collection, call first so there's time to go through it.</p></div></li>
+          <li><div><b>Look it over together</b><p>Cards get sorted and checked right at the counter, with you there.</p></div></li>
+          <li><div><b>Cash or trade</b><p>Take an offer, or trade toward something off the wall.</p></div></li>
+        </ol>
+      </div>
+      <div class="picker rv" id="picker">
+        <h3>What are you bringing?</h3>
+        <p style="margin:0;color:var(--mute);font-size:15px">Tap what fits. You'll get the best way to bring it in.</p>
+        <p class="q" id="q1">What's in it?</p>
+        <div class="chips" role="group" aria-labelledby="q1" data-group="kind">
+          <button class="chip" type="button" aria-pressed="false" data-v="Football">Football</button>
+          <button class="chip" type="button" aria-pressed="false" data-v="Basketball">Basketball</button>
+          <button class="chip" type="button" aria-pressed="false" data-v="Baseball">Baseball</button>
+          <button class="chip" type="button" aria-pressed="false" data-v="Pokémon">Pokémon</button>
+        </div>
+        <p class="q" id="q2">How much?</p>
+        <div class="chips" role="group" aria-labelledby="q2" data-group="size" data-single>
+          <button class="chip" type="button" aria-pressed="false" data-v="few">A few cards</button>
+          <button class="chip" type="button" aria-pressed="false" data-v="binder">A binder or box</button>
+          <button class="chip" type="button" aria-pressed="false" data-v="big">A whole collection</button>
+        </div>
+        <p class="q" id="q3">Any graded?</p>
+        <div class="chips" role="group" aria-labelledby="q3" data-group="graded" data-single>
+          <button class="chip" type="button" aria-pressed="false" data-v="raw">All raw</button>
+          <button class="chip" type="button" aria-pressed="false" data-v="some">Some slabs</button>
+          <button class="chip" type="button" aria-pressed="false" data-v="unsure">Not sure</button>
+        </div>
+        <div class="advice" id="advice" aria-live="polite"><b>Your plan</b>Pick what you're bringing and we'll tell you the easiest way in.</div>
+        <div class="ctas"><a class="btn red" href="tel:+13092025673">Call (309) 202-5673</a><a class="btn ghost" href="#visit">See hours</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grade-sec" id="grading">
+    <div class="wrap gwrap">
+      <div class="rv" style="position:relative;padding:10px 30px 30px 0">
+        <div class="minislab">
+          <div class="label"><span class="l1">Your card here</span><span class="l2">Sent in with help from Rabbit's</span><span class="grade"><b>?</b><span>PSA</span></span></div>
+          <div class="card"><img src="img/counter-600.webp" width="600" height="800" alt="Graded cards in the glass case" loading="lazy" style="object-position:50% 78%"></div>
+        </div>
+        <div class="raw"><img src="img/table-600.webp" width="600" height="800" alt="Raw cards on the collage table" loading="lazy" style="object-position:40% 85%"></div>
+      </div>
+      <div class="rv">
+        <span class="eyebrow mono">PSA submissions</span>
+        <div class="sh" style="margin-bottom:10px"><h2>Get it <em>graded</em></h2></div>
+        <p style="max-width:44ch;color:var(--ink2);margin:0">Think you pulled something? Rabbit's helps with PSA submissions, so you don't have to figure out the forms and shipping alone.</p>
+        <div class="gsteps">
+          <div><i>1</i><span><b>Show the card</b>Bring it in sleeved and in a toploader.</span></div>
+          <div><i>2</i><span><b>Talk it through</b>Is it worth grading? You'll get a straight answer.</span></div>
+          <div><i>3</i><span><b>Send it off</b>Help with the PSA paperwork, then you wait for the slab.</span></div>
+        </div>
+        <p class="fine">PSA sets its own fees and wait times. Ask at the counter for today's options.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" style="padding-top:0">
+    <div class="wrap">
+      <div class="big rv"><b>4.8</b><span><strong>From 22 Google reviews.</strong> What people keep saying: fair prices, friendly people, a real community feel.</span></div>
+      <div class="revs">
+        <div class="rev rv"><div class="stars" aria-label="5 stars">★★★★★</div><p>“My grandsons could spend the day in here”</p><span>Google review</span></div>
+        <div class="rev rv"><div class="stars" aria-label="5 stars">★★★★★</div><p>“They also do PSA subs here as well!”</p><span>Google review</span></div>
+        <div class="rev rv"><div class="stars" aria-label="5 stars">★★★★★</div><p>“A good selection between $5 – $1000”</p><span>Google review</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="sh rv"><h2>Find the <em>bunny</em></h2><p>Downtown Morton on Main Street. Look for the bunny in the window.</p></div>
+      <div class="vgrid">
+        <div class="rv">
+          <p class="addr">142 S Main St<br>Morton, IL 61550</p>
+          <div class="vbtns">
+            <a class="btn red" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rabbit%27s+Sports+Cards+and+Collectibles%2C+142+S+Main+St%2C+Morton%2C+IL+61550" target="_blank" rel="noopener">Directions</a>
+            <a class="btn ghost" href="tel:+13092025673">(309) 202-5673</a>
+          </div>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Rabbit%27s+Sports+Cards+and+Collectibles%2C+142+S+Main+St%2C+Morton%2C+IL+61550" target="_blank" rel="noopener" aria-label="Open Rabbit's on Google Maps"><img src="v2/f/000.webp" alt="Rabbit's front window on Main Street, with the bunny decal" loading="lazy" width="540" height="720"><span class="mcap"><span><b>The window with the bunny</b><small>142 S Main St · Downtown Morton</small></span><span class="mgo">Open in Maps</span></span></a>
+          <div class="decal"><img src="img/decal-476.webp" width="476" height="290" alt="Rabbit's window decal, a running bunny in sunglasses with a football" loading="lazy"><p>Spot this in the front window and you're there.</p></div>
+        </div>
+        <div class="rv">
+          <ul class="hours" id="hours">
+            <li data-d="1"><span class="d">Monday</span><span>2 – 6 PM</span></li>
+            <li data-d="2"><span class="d">Tuesday</span><span>2 – 6 PM</span></li>
+            <li data-d="3"><span class="d">Wednesday</span><span>2 – 6 PM</span></li>
+            <li data-d="4" class="closed"><span class="d">Thursday</span><span>Closed</span></li>
+            <li data-d="5"><span class="d">Friday</span><span>2 – 6 PM</span></li>
+            <li data-d="6"><span class="d">Saturday</span><span>10 AM – 5 PM</span></li>
+            <li data-d="0" class="closed"><span class="d">Sunday</span><span>Closed</span></li>
+          </ul>
+          <p class="today-note" data-status-long>Morton time</p>
+          <p style="color:#c9c1b4;margin-top:26px;font-size:15px">Holiday hours and new arrivals go up on Facebook and Instagram first. Call before a long drive.</p>
+          <div class="vbtns" style="margin-top:12px"><a class="btn ghost" href="https://www.instagram.com/rabbits_sportscards/" target="_blank" rel="noopener">Instagram</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Rabbit's</b><br>Sports Cards &amp; Collectibles · 142 S Main St, Morton, IL · (309) 202-5673</div>
+    <div>Family friendly. Buy · Sell · Trade.</div>
+  </div>
+</footer>
+
+<div class="pbar" id="pbar"><a class="r" href="tel:+13092025673">Call</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Rabbit%27s+Sports+Cards+and+Collectibles%2C+142+S+Main+St%2C+Morton%2C+IL+61550" target="_blank" rel="noopener">Directions</a><a href="#sell">Sell cards</a></div>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embed');
+
+/* hours in Chicago time, not the visitor's clock */
+const H={0:null,1:[14,18],2:[14,18],3:[14,18],4:null,5:[14,18],6:[10,17]};
+const NAMES=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const fmt=h=>h===12?'12 PM':h>12?(h-12)+' PM':h+' AM';
+function chicago(){
+  const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());
+  const g=t=>p.find(x=>x.type===t).value;
+  return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),m:(+g('hour'))*60+(+g('minute'))};
+}
+function status(){
+  const {d,m}=chicago(),t=H[d];
+  if(t&&m>=t[0]*60&&m<t[1]*60)return{open:true,s:'Open now',l:'Open now · until '+fmt(t[1])};
+  if(t&&m<t[0]*60)return{open:false,s:'Opens '+fmt(t[0]),l:'Closed now · opens today at '+fmt(t[0])};
+  for(let i=1;i<=7;i++){const n=(d+i)%7;if(H[n])return{open:false,s:'Closed now',l:'Closed now · opens '+(i===1?'tomorrow':NAMES[n])+' at '+fmt(H[n][0])};}
+}
+function paint(){
+  const st=status(),{d}=chicago();
+  $$('[data-status]').forEach(e=>{e.classList.toggle('open',st.open);e.lastElementChild.textContent=st.s});
+  $$('[data-status-long]').forEach(e=>e.textContent=st.l+' (Morton time)');
+  $$('#hours li').forEach(li=>li.classList.toggle('today',+li.dataset.d===d));
+}
+paint();setInterval(paint,60000);
+
+/* slab tilt */
+const slab=$('#slab');
+if(slab&&!RM){
+  const set=(x,y)=>{slab.style.setProperty('--ry',(x-.5)*22+'deg');slab.style.setProperty('--rx',(.5-y)*18+'deg');slab.style.setProperty('--mx',x*100+'%');slab.style.setProperty('--my',y*100+'%');};
+  if(matchMedia('(pointer:fine)').matches){
+    const zone=slab.parentNode;
+    zone.addEventListener('pointermove',e=>{const r=slab.getBoundingClientRect();slab.classList.add('live');set(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)));});
+    zone.addEventListener('pointerleave',()=>{slab.classList.remove('live');set(.5,.35)});
+  }else{
+    let t0=performance.now(),vis=true;
+    new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(slab);
+    slab.addEventListener('pointermove',e=>{const r=slab.getBoundingClientRect();set((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)});
+    (function sway(t){if(vis){const k=(t-t0)/1000;set(.5+Math.sin(k*.8)*.32,.4+Math.cos(k*.6)*.18);}requestAnimationFrame(sway)})(t0);
+  }
+}
+
+/* pack rip */
+const stage=$('#stage'),track=$('#track'),count=$('#count');
+$('#pack-btn').addEventListener('click',()=>{stage.classList.add('opened');setTimeout(()=>{track.scrollLeft=0;track.focus({preventScroll:true})},RM?0:900)});
+$('#again').addEventListener('click',()=>{stage.classList.remove('opened');void stage.offsetWidth;setTimeout(()=>$('#pack-btn').focus(),50)});
+const cards=$$('.pull',track);
+const cur=()=>{const c=track.scrollLeft+track.clientWidth/2;let b=0,bd=1e9;cards.forEach((k,i)=>{const d=Math.abs(k.offsetLeft+k.offsetWidth/2-c);if(d<bd){bd=d;b=i}});return b};
+track.addEventListener('scroll',()=>{count.textContent=(cur()+1)+' / '+cards.length},{passive:true});
+const go=dir=>{const i=Math.max(0,Math.min(cards.length-1,cur()+dir)),k=cards[i];track.scrollTo({left:k.offsetLeft+k.offsetWidth/2-track.clientWidth/2,behavior:RM?'auto':'smooth'})};
+$$('.pullnav button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.dir)));
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+
+/* sell picker */
+const pick={kind:new Set(),size:null,graded:null};
+$$('#picker [data-group]').forEach(g=>{
+  const single=g.hasAttribute('data-single'),name=g.dataset.group;
+  g.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+    if(single){$$('.chip',g).forEach(x=>x.setAttribute('aria-pressed',x===b&&b.getAttribute('aria-pressed')!=='true'?'true':'false'));pick[name]=b.getAttribute('aria-pressed')==='true'?b.dataset.v:null;}
+    else{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);on?pick.kind.add(b.dataset.v):pick.kind.delete(b.dataset.v);}
+    advise();});
+});
+function advise(){
+  const a=$('#advice'),k=[...pick.kind];let t='';
+  if(!k.length&&!pick.size&&!pick.graded){a.innerHTML='<b>Your plan</b>Pick what you\'re bringing and we\'ll tell you the easiest way in.';return}
+  const what=k.length?k.join(', ').replace(/, ([^,]*)$/,' and $1'):'your cards';
+  if(pick.size==='big')t='A whole collection of '+what+' takes time to go through. Call (309) 202-5673 first and set a time, so you are not rushed at the counter.';
+  else if(pick.size==='binder')t='Bring the binder or box of '+what+' in during open hours. Saturday mornings give you the most time.';
+  else if(pick.size==='few')t='Just walk in with your '+what+' any open day. Sleeves help keep them safe on the way.';
+  else t='Rabbit\'s buys and trades '+what+'. Tell us how much you have to get the best plan.';
+  if(pick.graded==='some')t+=' Keep slabs separate so they can be checked first.';
+  if(pick.graded==='unsure')t+=' Not sure if anything is worth grading? Ask, that is part of the visit.';
+  a.innerHTML='<b>Your plan</b>'+t;
+}
+
+/* reveals */
+if(!RM&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});$$('.rv').forEach(e=>io.observe(e));}
+else $$('.rv').forEach(e=>e.classList.add('in'));
+
+/* hide phone bar near the visit section */
+const pbar=$('#pbar');
+new IntersectionObserver(es=>pbar.classList.toggle('hide',es[0].isIntersecting),{threshold:.15}).observe($('#visit'));
+})();
+</script>
+<script>(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;
+var h=document.getElementById("heroclip");if(h){var go=function(){h.src=h.dataset.src;h.preload="auto";h.addEventListener("playing",function(){h.classList.add("on")},{once:true});var p=h.play();if(p&&p.catch)p.catch(function(){})};if(document.readyState==="complete")setTimeout(go,600);else addEventListener("load",function(){setTimeout(go,600)})}
+var v=document.querySelectorAll("video[data-film]");var io=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){if(x.preload!=="auto"){x.preload="auto";x.load()}var p=x.play();if(p&&p.catch)p.catch(function(){})}else x.pause()})},{rootMargin:"200px 0px"});v.forEach(function(x){io.observe(x)})})();</script>
+</body>
+</html>
