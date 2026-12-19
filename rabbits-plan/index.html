@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rabbit's Sports Cards: the ads + website plan</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="A plan for Rabbit's Sports Cards in Morton: custom Meta ads, a custom website, and simple prices. Prepared by Nolan Day Studio.">
+<style>
+@font-face{font-family:Anton;font-display:swap;src:url(f/anton-400.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400 900;font-display:swap;src:url(f/inter-400.woff2) format('woff2')}
+@font-face{font-family:Yellowtail;font-display:swap;src:url(f/yellowtail-400.woff2) format('woff2')}
+:root{--paper:#f3ede2;--paper2:#e9e1d2;--ink:#141414;--mute:#5b564e;--red:#c8202a;--line:#d6ccbb;--dark:#0f0f10;--tag:#e8f53a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.h{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.95;letter-spacing:.005em;font-weight:400}
+.script{font-family:Yellowtail,cursive;color:var(--red);text-transform:none;letter-spacing:0}
+.eyebrow{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.eyebrow b{background:var(--ink);color:var(--paper);padding:6px 9px;font-weight:600;white-space:nowrap}
+section{padding:96px 0;border-top:1px solid var(--line)}
+section.dark{background:var(--dark);color:#f4f1ea;border-top:0}
+section.dark .eyebrow{color:#a9a39a}
+section.dark .eyebrow b{background:var(--red);color:#fff}
+h2.h{font-size:clamp(44px,7vw,96px);margin:18px 0 20px}
+.lead{font-size:clamp(18px,2vw,22px);max-width:720px;color:var(--mute)}
+.dark .lead{color:#c9c3b8}
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(243,237,226,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:20px;height:58px}
+.bar .logo{font-family:Yellowtail;color:var(--red);font-size:28px;text-decoration:none;white-space:nowrap}
+.bar nav{display:flex;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{font-size:14px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap;color:var(--mute)}
+.bar nav a.on{background:var(--ink);color:var(--paper)}
+/* hero */
+.hero{padding:64px 0 80px;border:0}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(58px,10vw,148px);margin:22px 0 18px}
+.hero h1 .script{font-size:.78em;display:block;margin:4px 0 -2px;line-height:1.05}
+.hero p{font-size:clamp(18px,2vw,22px);max-width:560px}
+.hero .stack{position:relative;height:540px}
+.hero .stack img{position:absolute;width:56%;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.hero .stack img:nth-child(1){left:0;top:40px;transform:rotate(-6deg)}
+.hero .stack img:nth-child(2){right:0;top:0;transform:rotate(5deg);z-index:2}
+.hero .stack .decal{position:absolute;z-index:3;left:18%;bottom:0;width:46%;transform:rotate(-2deg);border:5px solid #fff;border-radius:10px;box-shadow:0 20px 40px -12px rgba(0,0,0,.5)}
+.meta-line{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+/* big three */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.three .c{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+.three .n{font-family:Anton;font-size:64px;line-height:1;color:var(--red)}
+.three h3{font-size:22px;margin:10px 0 6px}
+.three p{color:var(--mute);font-size:16px}
+/* ad gallery */
+.toggle{display:inline-flex;background:#26262a;border-radius:999px;padding:4px;margin:8px 0 34px}
+.toggle button{border:0;background:none;color:#cfc9bf;font:600 15px Inter;padding:10px 18px;border-radius:999px;cursor:pointer}
+.toggle button.on{background:#fff;color:#111}
+.ads{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.post{background:#fff;color:#111;border-radius:14px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(0,0,0,.7);display:flex;flex-direction:column}
+.post .top{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.post .top img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.post .top b{font-size:14px;display:block;line-height:1.2}
+.post .top small{font-size:12px;color:#65676b}
+.post .txt{font-size:14px;line-height:1.4;padding:0 12px 10px}
+.post .pic{aspect-ratio:4/5;background:#111}
+.post .pic img{width:100%;height:100%;object-fit:cover}
+.post .bot{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#f0f2f5;font-size:13px}
+.post .bot span{font-weight:700}
+.post .bot i{font-style:normal;background:#e4e6eb;padding:7px 12px;border-radius:6px;font-weight:700}
+.why{padding:14px 2px 0;font-size:15px;color:#d7d1c6}
+.why b{display:inline-block;background:var(--tag);color:#111;font:400 13px/1 Anton;letter-spacing:.06em;text-transform:uppercase;padding:6px 8px 5px;margin-bottom:8px}
+.stories{display:none;grid-template-columns:repeat(4,1fr);gap:18px}
+.stories figure{border-radius:16px;overflow:hidden;aspect-ratio:9/16;background:#111;box-shadow:0 24px 50px -24px rgba(0,0,0,.7)}
+.stories img{width:100%;height:100%;object-fit:cover}
+.videos{display:none;grid-template-columns:repeat(3,minmax(0,300px));gap:28px;justify-content:center}
+.videos figure{border-radius:18px;overflow:hidden;background:#111;aspect-ratio:9/16}
+.videos video{width:100%;height:100%;object-fit:cover}
+.videos figcaption{font-size:15px;color:#d7d1c6;margin-top:12px}
+.note{margin-top:40px;border:1px solid #3a3a3f;border-radius:16px;padding:22px 24px;font-size:15px;color:#c9c3b8;max-width:860px}
+.note b{color:#fff}
+/* how */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border:1.5px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff}
+.steps div{padding:28px 24px;border-right:1.5px solid var(--ink)}
+.steps div:last-child{border-right:0}
+.steps .k{font-family:Anton;font-size:20px;color:var(--red);letter-spacing:.06em}
+.steps h3{font-size:22px;line-height:1.2;margin:10px 0 8px}
+.steps p{font-size:16px;color:var(--mute)}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.who div{border-radius:16px;padding:22px 24px;background:var(--paper2)}
+.who h4{font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.who li{margin-left:18px;font-size:16px}
+/* calculator */
+.calc{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;margin-top:40px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px}
+.dark .panel{background:#1b1b1e;border-color:#333}
+label.row{display:block;margin-bottom:28px}
+label.row span{display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px}
+label.row output{font-family:Anton;font-size:30px;color:var(--red);font-weight:400}
+input[type=range]{width:100%;accent-color:var(--red);height:28px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.big div{border-radius:16px;padding:20px;background:var(--paper)}
+.dark .big div{background:#26262a}
+.big div.hl{background:var(--ink);color:#fff}
+.big small{display:block;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
+.big strong{display:block;font-family:Anton;font-weight:400;font-size:clamp(30px,4vw,46px);line-height:1.1;margin-top:6px}
+.fine{font-size:13px;color:var(--mute);margin-top:16px;line-height:1.5}
+/* prices */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.plan{position:relative;background:#fff;border:2px solid var(--line);border-radius:22px;padding:28px;cursor:pointer;transition:border-color .15s,transform .15s}
+.plan:hover{transform:translateY(-2px)}
+.plan.on{border-color:var(--ink);box-shadow:0 20px 40px -22px rgba(0,0,0,.45)}
+.plan .pop{position:absolute;top:-13px;left:24px;background:var(--red);color:#fff;font:600 12px/1 Inter;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:999px}
+.plan h3{font-size:16px;text-transform:uppercase;letter-spacing:.1em}
+.plan .p{font-family:Anton;font-size:64px;line-height:1;margin:12px 0 4px}
+.plan .p small{font-family:Inter;font-size:16px;color:var(--mute)}
+.plan ul{margin:16px 0 0 18px;font-size:16px}
+.plan li{margin:6px 0}
+.plan .box{position:absolute;top:24px;right:24px;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center}
+.plan.on .box{background:var(--ink)}
+.plan.on .box:after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.receipt{margin-top:28px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.receipt table{width:100%;border-collapse:collapse;font-size:17px}
+.receipt td{padding:12px 0;border-bottom:1px dashed var(--line)}
+.receipt td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.receipt tr.tot td{border-bottom:0;border-top:2px solid var(--ink);font-size:20px;padding-top:16px}
+.receipt .who-pays{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.06em;display:block}
+/* site */
+.site{display:grid;grid-template-columns:1.5fr .5fr;gap:24px;align-items:end;margin-top:40px}
+.site .desk{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.site .desk .chrome{height:30px;background:#e6e1d8;display:flex;align-items:center;gap:6px;padding:0 12px}
+.site .desk .chrome i{width:10px;height:10px;border-radius:50%;background:#c9c2b6}
+.site .phone{border:10px solid #111;border-radius:34px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:16px 24px;border-radius:999px;font-size:17px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.dark .btn.ghost{color:#fff;border-color:#fff}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.feat div{font-size:16px;border-top:2px solid var(--ink);padding-top:12px}
+.feat b{display:block;font-size:17px}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{font-weight:700;font-size:19px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";font-family:Anton;font-size:28px;line-height:1;color:var(--red)}
+details[open] summary::after{content:"−"}
+details p{margin-top:10px;color:var(--mute);max-width:760px}
+.close{text-align:center}
+.close h2{font-size:clamp(52px,9vw,128px)}
+.yes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px;margin:36px auto 0;text-align:left}
+.yes div{background:#1b1b1e;border-radius:16px;padding:20px}
+.yes b{font-family:Anton;color:var(--tag);font-size:22px;font-weight:400;letter-spacing:.04em}
+footer{padding:36px 0 60px;font-size:13px;color:var(--mute)}
+@media (max-width:980px){
+ .hero .grid,.calc,.receipt,.site{grid-template-columns:1fr}
+ .hero .stack{height:420px;max-width:520px}
+ .ads{grid-template-columns:repeat(2,1fr)}
+ .stories{grid-template-columns:repeat(3,1fr)}
+ .steps{grid-template-columns:1fr 1fr}.steps div:nth-child(2){border-right:0}.steps div:nth-child(-n+2){border-bottom:1.5px solid var(--ink)}
+ .plans,.three,.feat,.yes{grid-template-columns:1fr}
+ .site .phone{max-width:260px}
+}
+@media (max-width:560px){
+ section{padding:72px 0}
+ .wrap{padding:0 18px}
+ .ads{grid-template-columns:1fr;gap:34px}
+ .stories{grid-template-columns:repeat(2,1fr)}
+ .videos{grid-template-columns:1fr}
+ .steps,.who{grid-template-columns:1fr}.steps div{border-right:0;border-bottom:1.5px solid var(--ink)}.steps div:last-child{border-bottom:0}
+ .big{grid-template-columns:1fr}
+ .bar .logo{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.proof{display:grid;grid-template-columns:1fr .78fr .78fr;gap:22px;margin-top:40px;align-items:end}
+.proof figure{margin:0}.proof img,.proof video{width:100%;border-radius:16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.proof figcaption{font-size:15px;color:#c9c3b8;margin-top:12px}.proof figcaption b{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.stats div{border:1px solid #2e2e33;border-radius:16px;padding:20px}.stats strong{display:block;font-family:Anton,Impact,sans-serif;font-size:40px;font-weight:400;color:#ffd84a;line-height:1}.stats span{color:#c9c3b8;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.pick{margin:40px auto 0;max-width:560px;text-align:left;background:#1c1c1f;border-radius:18px;padding:24px}
+.pick ul{list-style:none;margin-top:12px}.pick li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #2e2e33}.pick li i{font-style:normal}
+.pick li.t{border:0;font-size:20px;font-weight:800}.pick li.t b{color:#ffd84a}
+@media(max-width:820px){.proof{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+
+/* customer jump */
+.jump .ba{display:grid;grid-template-columns:1fr 70px 1.35fr;gap:18px;align-items:stretch;margin-top:44px}
+.jump .col{border-radius:22px;padding:28px}
+.jump .before{background:#1b1b1d;border:1px solid #2c2c2f;color:#bdb7ad}
+.jump .after{background:#f4f1ea;color:var(--ink);box-shadow:0 30px 80px -30px rgba(200,32,42,.55);border:2px solid var(--red)}
+.jump .col h3{font:600 13px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px}
+.jump .after h3{color:var(--red)}
+.jump .before li{list-style:none;padding:14px 0;border-top:1px solid #2c2c2f;display:flex;gap:12px}
+.jump .before li i{font-style:normal;color:#6d6860}
+.jump .arrow{display:flex;align-items:center;justify-content:center;font:400 64px/1 Anton,Impact,sans-serif;color:var(--red)}
+.jump .nums{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.jump .nums div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.jump .nums small{display:block;font-size:13px;color:var(--mute);line-height:1.3}
+.jump .nums strong{display:block;font:400 clamp(30px,3.6vw,46px)/1.05 Anton,Impact,sans-serif;margin-top:6px}
+.jump .nums .hot{background:var(--red);border-color:var(--red);color:#fff}
+.jump .nums .hot small{color:#ffe3e3}
+.jump .nums .wide{grid-column:1/-1}
+.jump .days{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.jump .days button{font:700 15px Inter,sans-serif;border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:8px 14px;cursor:pointer;color:var(--ink)}
+.jump .days button.on{background:var(--ink);color:#fff}
+.jump .src{margin-top:22px;font-size:14px;color:#a9a39a;max-width:900px}
+.jump .src b{color:#f4f1ea}
+@media(max-width:520px){.jump .nums{grid-template-columns:1fr}.jump .col{padding:20px}}
+@media(max-width:860px){.jump .ba{grid-template-columns:1fr}.jump .arrow{transform:rotate(90deg);font-size:48px;height:40px}}
+
+/* present mode */
+.pbtn{margin-left:8px;flex:none;background:var(--red);color:#fff;border:0;border-radius:999px;font:700 14px Inter,sans-serif;padding:9px 16px;cursor:pointer;white-space:nowrap}
+#pv{position:fixed;inset:0;z-index:100;background:#0b0b0d;color:#f4f1ea;display:none;overflow:hidden}
+#pv.on{display:block}
+body.pv-on{overflow:hidden}
+#pv .sl{position:absolute;inset:0;padding:6vh 6vw 11vh;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transform:translateX(30px);transition:opacity .45s,transform .45s,visibility .45s}
+#pv .sl.cur{opacity:1;visibility:visible;transform:none}
+#pv .k{font:600 clamp(11px,1.4vh,15px)/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#a9a39a;display:flex;gap:10px;align-items:center}
+#pv .k b{background:var(--red);color:#fff;padding:6px 9px;font-weight:600}
+#pv h2{font:400 clamp(34px,8vh,96px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;margin:2vh 0 1.5vh}
+#pv h2 em{font-style:normal;color:#ffd84a}
+#pv p.l{font-size:clamp(15px,2.3vh,22px);color:#c9c3b8;max-width:820px}
+#pv .row{display:flex;gap:2vw;align-items:center;justify-content:center;min-height:0;flex:1;margin-top:3vh}
+#pv .row img,#pv .row video{max-height:100%;width:auto;min-width:0;border-radius:14px;box-shadow:0 30px 70px -25px rgba(0,0,0,.8)}
+#pv .row.ads img{max-width:23%;object-fit:contain}
+#pv .row.st img{max-width:20%}
+#pv .desk{flex:3;min-width:0;max-height:100%;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid #2c2c2f;background:#e6e1d8}
+#pv .desk i{display:block;height:3vh;min-height:16px;background:#e6e1d8}
+#pv .desk img{border-radius:0;box-shadow:none;width:100%;height:auto;max-height:none;min-height:0;object-fit:cover;object-position:top}
+#pv .ph{flex:1;max-width:22%;border:8px solid #111;border-radius:28px;overflow:hidden;align-self:center}
+#pv .ph img{border-radius:0;box-shadow:none;width:100%;max-height:none}
+#pv .title{align-items:flex-start}
+#pv .title .y{font:400 clamp(60px,16vh,180px)/1 Yellowtail,cursive;color:var(--red)}
+#pv .title h2{font-size:clamp(44px,11vh,140px)}
+#pv .jn{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vw;margin-top:4vh}
+#pv .jn div{background:#1b1b1d;border:1px solid #2c2c2f;border-radius:18px;padding:3vh 1.6vw}
+#pv .jn .hot{background:var(--red);border-color:var(--red)}
+#pv .jn small{display:block;font-size:clamp(12px,1.8vh,17px);color:#d8d2c7}
+#pv .jn strong{display:block;font:400 clamp(30px,7vh,84px)/1 Anton,Impact,sans-serif;margin-top:1.2vh}
+#pv .fine{font-size:clamp(11px,1.6vh,14px);color:#8f897f;margin-top:3vh;max-width:900px}
+#pv .pr{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;margin-top:4vh}
+#pv .pr div{background:#f4f1ea;color:#141414;border-radius:18px;padding:3.5vh 1.8vw}
+#pv .pr .best{outline:3px solid var(--red)}
+#pv .pr h3{font-size:clamp(15px,2.4vh,22px)}
+#pv .pr strong{display:block;font:400 clamp(36px,8vh,90px)/1 Anton,Impact,sans-serif;margin:1vh 0}
+#pv .pr span{color:#5b564e;font-size:clamp(12px,1.8vh,16px)}
+#pv .st3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;margin-top:4vh}
+#pv .st3 div{border-top:3px solid var(--red);padding-top:2vh;font-size:clamp(14px,2.2vh,20px);color:#d8d2c7}
+#pv .st3 b{display:block;font:400 clamp(26px,5vh,54px)/1 Anton,Impact,sans-serif;color:#fff;text-transform:uppercase;margin-bottom:1vh}
+#pv .ctl{position:absolute;left:0;right:0;bottom:0;height:8vh;min-height:52px;display:flex;align-items:center;gap:14px;padding:0 3vw;z-index:2}
+#pv .ctl button{background:#1f1f22;color:#fff;border:1px solid #333;border-radius:999px;font:700 14px Inter,sans-serif;padding:9px 14px;cursor:pointer}
+#pv .dots{display:flex;gap:6px;flex:1;justify-content:center}
+#pv .dots i{width:8px;height:8px;border-radius:50%;background:#3a3a3d}
+#pv .dots i.on{background:var(--red);width:22px;border-radius:6px}
+#pv .cnt{font:600 13px ui-monospace,Menlo,monospace;color:#8f897f;min-width:52px;text-align:right}
+@media(max-width:760px){
+ #pv .sl{padding:5vh 5vw 10vh}
+ #pv .row{flex-wrap:wrap;align-content:center;gap:3vw}
+ #pv .row.ads img{max-width:46%;max-height:30vh}
+ #pv .row.st img{max-width:46%;max-height:34vh}
+ #pv .desk{flex:none;width:100%}
+ #pv .ph{max-width:42%}
+ #pv .jn,#pv .pr,#pv .st3{grid-template-columns:1fr 1fr}
+ #pv .st3{grid-template-columns:1fr}
+ #pv .pr div{padding:2vh 4vw}
+ #pv .ctl .x{display:none}
+ #pv h2{font-size:clamp(28px,5.2vh,42px)}
+ #pv .title .y{font-size:64px}#pv .title h2{font-size:44px}
+ #pv .fine{display:none}
+ #pv .jn strong{font-size:30px}
+ #pv .row.ads img{max-height:27vh}
+ #pv .row.st img{max-height:50vh}#pv .row.st img:nth-child(n+3){display:none}
+ #pv .pr{grid-template-columns:1fr;gap:1.2vh;margin-top:2vh}#pv .pr strong{font-size:34px;margin:.4vh 0}#pv .pr span{font-size:13px}
+ #pv .row video{max-height:58vh}
+}
+
+/* present mode: motion layer */
+#pv{background:#0b0b0d radial-gradient(1200px 700px at 110% -10%,rgba(210,31,43,.28),transparent 60%) no-repeat}
+#pv .glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none;z-index:0}
+#pv .glow.a{width:46vw;height:46vw;background:#d21f2b;left:-14vw;bottom:-22vw;animation:pvDrift 18s ease-in-out infinite alternate}
+#pv .glow.b{width:30vw;height:30vw;background:#ffd84a;right:-8vw;top:-12vw;opacity:.18;animation:pvDrift 22s ease-in-out infinite alternate-reverse}
+#pv .grain{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#pv .bar{position:absolute;top:0;left:0;height:4px;background:linear-gradient(90deg,#d21f2b,#ffd84a);z-index:4;transition:width .7s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 18px rgba(255,216,74,.6)}
+#pv .brand{position:absolute;top:2.6vh;right:3vw;z-index:4;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:#8f897f}
+#pv .brand b{color:#f4f1ea}
+#pv .wipe{position:absolute;top:-10%;bottom:-10%;left:0;width:38vw;z-index:5;pointer-events:none;background:linear-gradient(90deg,transparent,#d21f2b 30%,#ffd84a 50%,#d21f2b 70%,transparent);transform:translateX(-60vw) skewX(-14deg);opacity:0}
+#pv .wipe.go{animation:pvWipe .75s cubic-bezier(.6,0,.3,1)}
+#pv .sl{z-index:2;transform:scale(1.03);transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1),visibility .5s}
+#pv .sl.cur{transform:none}
+#pv .sl::after{content:attr(data-n);position:absolute;right:3vw;bottom:9vh;font:400 clamp(90px,26vh,300px)/.8 Anton,Impact,sans-serif;color:transparent;-webkit-text-stroke:1px rgba(244,241,234,.12);pointer-events:none;z-index:-1}
+#pv .sl.cur::after{animation:pvNum 1.2s cubic-bezier(.2,.8,.2,1) both .15s}
+#pv .sl.cur>*{animation:pvUp .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.28s + var(--i,0)*.11s)}
+#pv .sl.cur h2 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+#pv .sl.cur h2 .w>span{display:inline-block;animation:pvWord .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.35s + var(--w,0)*.06s)}
+#pv .sl.cur .k b{position:relative;overflow:hidden}
+#pv .sl.cur .k b::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);animation:pvShine 1.4s ease .9s both}
+/* title */
+#pv .title{overflow:hidden}
+#pv .title .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.42;animation:pvKen 24s ease-in-out infinite alternate}
+#pv .title::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b0b0d 18%,rgba(11,11,13,.72) 55%,rgba(11,11,13,.35)),linear-gradient(0deg,#0b0b0d,transparent 40%)}
+#pv .title .y{position:relative;background:linear-gradient(100deg,#d21f2b 40%,#ff8a7a 50%,#d21f2b 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pvUp .9s cubic-bezier(.2,.8,.2,1) both .3s,pvGleam 4s ease-in-out infinite 1.6s}
+#pv .tick{position:absolute;left:0;right:0;bottom:9vh;overflow:hidden;border-top:1px solid #2c2c2f;border-bottom:1px solid #2c2c2f;padding:1.2vh 0;white-space:nowrap;font:400 clamp(16px,2.6vh,26px)/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#bdb7ad}
+#pv .tick span{display:inline-block;animation:pvTick 28s linear infinite;padding-right:2em}
+#pv .tick i{font-style:normal;color:#d21f2b;padding:0 .7em}
+/* jump */
+#pv .jn div{position:relative;overflow:hidden;transform-origin:50% 100%}
+#pv .sl.cur .jn div{animation:pvPop .8s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(.55s + var(--i,0)*.12s)}
+#pv .jn .hot{box-shadow:0 0 0 0 rgba(210,31,43,.6)}
+#pv .sl.cur .jn .hot{animation:pvPop .8s cubic-bezier(.2,1.3,.4,1) both calc(.55s + var(--i,0)*.12s),pvPulse 2.6s ease-out infinite 2s}
+#pv .jn div::before{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:#ffd84a}
+#pv .sl.cur .jn div::before{animation:pvFill 1.6s cubic-bezier(.2,.8,.2,1) both calc(.8s + var(--i,0)*.12s)}
+#pv .jn strong{font-variant-numeric:tabular-nums}
+/* website */
+#pv .row{perspective:1600px}
+#pv .sl.cur .desk{animation:pvTilt 1.3s cubic-bezier(.2,.8,.2,1) both .45s;transform:rotateY(-7deg) rotateX(3deg);transform-origin:100% 50%;box-shadow:0 50px 100px -30px rgba(0,0,0,.9),0 0 0 1px #2c2c2f}
+#pv .sl.cur .desk img{animation:pvKen 14s ease-in-out infinite alternate 1.4s}
+#pv .sl.cur .ph{animation:pvPhone 1.1s cubic-bezier(.2,.8,.2,1) both .8s,pvBob 5s ease-in-out infinite 2s;box-shadow:0 40px 80px -20px rgba(0,0,0,.9)}
+/* ads fan */
+#pv .row.ads img{--r:0deg;--x:0px;transform:translateX(var(--x)) rotate(var(--r))}
+#pv .row.ads img:nth-child(1){--r:-6deg;--x:2vw;--cx:34vw}
+#pv .row.ads img:nth-child(2){--r:-2deg;--x:.6vw;--cx:11vw}
+#pv .row.ads img:nth-child(3){--r:2deg;--x:-.6vw;--cx:-11vw}
+#pv .row.ads img:nth-child(4){--r:6deg;--x:-2vw;--cx:-34vw}
+#pv .sl.cur .row.ads img{animation:pvFan 1.1s cubic-bezier(.2,.9,.25,1) both calc(.55s + var(--i,0)*.09s),pvFloat 6s ease-in-out infinite calc(1.8s + var(--i,0)*.4s)}
+#pv .row.ads img:hover{transform:translateX(var(--x)) rotate(0) scale(1.06);z-index:3;animation-play-state:paused}
+#pv .row.st img{border:6px solid #141414;border-radius:22px}
+#pv .sl.cur .row.st img{animation:pvRise 1s cubic-bezier(.2,.9,.25,1) both calc(.5s + var(--i,0)*.12s),pvFloat 6s ease-in-out infinite calc(1.6s + var(--i,0)*.5s)}
+/* reel */
+#pv .reel{position:relative;display:flex;gap:3vw;align-items:center;justify-content:center;flex:1;min-height:0;margin-top:3vh}
+#pv .pv-ph{height:100%;max-height:62vh;aspect-ratio:9/16;border:9px solid #141414;border-radius:30px;overflow:hidden;box-shadow:0 0 0 1px #333,0 0 80px -10px rgba(210,31,43,.65)}
+#pv .pv-ph video{width:100%;height:100%;object-fit:cover;display:block;border-radius:0;box-shadow:none;max-height:none}
+#pv .sl.cur .pv-ph{animation:pvRise 1.1s cubic-bezier(.2,.9,.25,1) both .5s}
+#pv .chips{display:flex;flex-direction:column;gap:2vh;max-width:30vw}
+#pv .chips span{background:#1b1b1d;border:1px solid #2c2c2f;border-left:4px solid #d21f2b;border-radius:12px;padding:1.6vh 1.4vw;font-size:clamp(13px,2.1vh,20px);color:#e6e1d8}
+#pv .chips span b{display:block;font:400 clamp(20px,3.6vh,36px)/1 Anton,Impact,sans-serif;color:#fff;text-transform:uppercase;margin-bottom:.4vh}
+#pv .sl.cur .chips span{animation:pvSide .9s cubic-bezier(.2,.8,.2,1) both calc(.9s + var(--i,0)*.18s)}
+/* what you get */
+#pv .wg{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4vw;margin-top:4vh}
+#pv .wg div{position:relative;background:linear-gradient(160deg,#1f1f22,#141416);border:1px solid #2c2c2f;border-radius:18px;padding:3vh 1.4vw;font-size:clamp(12px,1.9vh,17px);color:#bdb7ad;overflow:hidden}
+#pv .wg span{display:block;font:400 clamp(40px,8vh,90px)/1 Anton,Impact,sans-serif;color:transparent;-webkit-text-stroke:1.5px #d21f2b;margin-bottom:1.4vh}
+#pv .wg b{display:block;font:400 clamp(18px,3.2vh,32px)/1.05 Anton,Impact,sans-serif;color:#fff;text-transform:uppercase;margin-bottom:1vh}
+#pv .sl.cur .wg div{animation:pvFlip .9s cubic-bezier(.2,.9,.25,1) both calc(.5s + var(--i,0)*.13s)}
+/* price */
+#pv .pr{perspective:1400px}
+#pv .pr div{position:relative}
+#pv .sl.cur .pr div{animation:pvFlip .9s cubic-bezier(.2,.9,.25,1) both calc(.5s + var(--i,0)*.14s)}
+#pv .pr .best{box-shadow:0 0 0 3px #d21f2b,0 30px 80px -20px rgba(210,31,43,.7)}
+#pv .pr .best::before{content:"Recommended";position:absolute;top:-1.4vh;left:1.6vw;background:#d21f2b;color:#fff;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;padding:7px 10px;border-radius:999px}
+#pv .pr strong{background:linear-gradient(180deg,#141414 55%,#d21f2b 55%) 0 100%/100% 0 no-repeat}
+/* start */
+#pv .st3{position:relative}
+#pv .st3 div{border-top-color:transparent;background:linear-gradient(90deg,#d21f2b,#d21f2b) 0 0/0 3px no-repeat}
+#pv .sl.cur .st3 div{animation:pvUp .9s cubic-bezier(.2,.8,.2,1) both calc(.5s + var(--i,0)*.25s),pvLine 1s cubic-bezier(.2,.8,.2,1) both calc(.7s + var(--i,0)*.25s)}
+#pv .cta{display:inline-flex;align-items:center;gap:14px;margin-top:5vh;background:#d21f2b;color:#fff;font:400 clamp(20px,3.6vh,34px)/1 Anton,Impact,sans-serif;text-transform:uppercase;padding:2vh 2.4vw;border-radius:999px;align-self:flex-start;box-shadow:0 0 0 0 rgba(210,31,43,.6)}
+#pv .sl.cur .cta{animation:pvUp .9s cubic-bezier(.2,.8,.2,1) both 1.4s,pvPulse 2.4s ease-out infinite 2.4s}
+@keyframes pvUp{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}
+@keyframes pvWord{from{transform:translateY(110%) rotate(4deg)}to{transform:none}}
+@keyframes pvShine{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+@keyframes pvWipe{0%{opacity:1;transform:translateX(-60vw) skewX(-14deg)}100%{opacity:1;transform:translateX(130vw) skewX(-14deg)}}
+@keyframes pvNum{from{opacity:0;transform:translateY(12vh)}to{opacity:1;transform:none}}
+@keyframes pvDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(8vw,-6vh) scale(1.15)}}
+@keyframes pvKen{from{transform:scale(1) translate(0,0)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
+@keyframes pvGleam{0%,60%{background-position:100% 0}100%{background-position:-50% 0}}
+@keyframes pvTick{to{transform:translateX(-100%)}}
+@keyframes pvPop{from{opacity:0;transform:translateY(50px) scale(.85)}to{opacity:1;transform:none}}
+@keyframes pvPulse{0%{box-shadow:0 0 0 0 rgba(210,31,43,.65)}100%{box-shadow:0 0 0 22px rgba(210,31,43,0)}}
+@keyframes pvFill{to{width:100%}}
+@keyframes pvTilt{from{opacity:0;transform:rotateY(32deg) rotateX(10deg) translateX(-8vw) scale(.9)}to{opacity:1;transform:rotateY(-7deg) rotateX(3deg)}}
+@keyframes pvPhone{from{opacity:0;transform:translateY(18vh) rotate(10deg)}to{opacity:1;transform:rotate(-3deg)}}
+@keyframes pvBob{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-12px)}}
+@keyframes pvFan{from{opacity:0;transform:translateX(var(--cx)) translateY(8vh) rotate(0) scale(.75)}to{opacity:1;transform:translateX(var(--x)) rotate(var(--r))}}
+@keyframes pvFloat{0%,100%{transform:translateX(var(--x,0)) rotate(var(--r,0deg)) translateY(0)}50%{transform:translateX(var(--x,0)) rotate(var(--r,0deg)) translateY(-14px)}}
+@keyframes pvRise{from{opacity:0;transform:translateY(30vh) rotate(6deg)}to{opacity:1;transform:none}}
+@keyframes pvSide{from{opacity:0;transform:translateX(8vw)}to{opacity:1;transform:none}}
+@keyframes pvFlip{from{opacity:0;transform:rotateX(-75deg) translateY(40px)}to{opacity:1;transform:none}}
+@keyframes pvLine{to{background-size:100% 3px}}
+@media(max-width:760px){
+ #pv .row.ads img{--x:0px!important}
+ #pv .row.ads img:nth-child(odd){--r:-3deg}
+ #pv .row.ads img:nth-child(even){--r:3deg}
+ #pv .wg{grid-template-columns:1fr 1fr;gap:3vw;margin-top:2vh}
+ #pv .wg div{padding:1.6vh 3vw;font-size:12px}
+ #pv .wg span{font-size:30px;margin-bottom:.6vh}
+ #pv .wg b{font-size:17px}
+ #pv .reel{flex-direction:column;gap:2vh}
+ #pv .pv-ph{max-height:44vh}
+ #pv .chips{max-width:none;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:2vw}
+ #pv .chips span{padding:1vh 3vw;font-size:12px}
+ #pv .chips span b{font-size:16px}
+ #pv .tick{bottom:10vh}
+ #pv .brand{display:none}
+ #pv .sl::after{font-size:80px;bottom:10vh}
+ #pv .pr .best::before{top:-10px}
+ #pv .cta{margin-top:3vh;font-size:18px;padding:14px 18px}
+}
+
+/* present mode: interaction layer */
+#pv .spot{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(520px circle at var(--mx,50%) var(--my,40%),rgba(255,216,74,.10),transparent 60%)}
+#pv button.ib{font:700 clamp(13px,1.8vh,16px) Inter,sans-serif;border:1.5px solid #f4f1ea;background:transparent;color:#f4f1ea;border-radius:999px;padding:1.1vh 1.4vw;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+#pv button.ib:hover{transform:translateY(-2px)}
+#pv button.ib.on{background:#ffd84a;border-color:#ffd84a;color:#141414}
+#pv .pvdays{display:flex;gap:10px;align-items:center;margin-top:1vh;flex-wrap:wrap}
+#pv .pvdays small{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#a9a39a;margin-right:6px}
+#pv .vc{display:flex;gap:10px;align-items:center;margin-top:1.6vh;justify-content:center}
+#pv .vc input[type=range]{width:min(160px,30vw);accent-color:#ffd84a}
+#pv .vc button.ib{padding:8px 14px}
+#pv .reel .stack{display:flex;flex-direction:column;align-items:center;height:100%;min-height:0}
+#pv .row.ads img{cursor:zoom-in}
+#pv .lb{position:absolute;inset:0;z-index:6;background:rgba(8,8,10,.92);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;gap:2vw}
+#pv .lb.on{display:flex;animation:pvFade .3s both}
+#pv .lb img{max-height:84vh;max-width:78vw;border-radius:16px;box-shadow:0 40px 100px -20px #000;animation:pvZoom .45s cubic-bezier(.2,.9,.25,1) both}
+#pv .lb button{background:#1f1f22;color:#fff;border:1px solid #333;border-radius:50%;width:52px;height:52px;font-size:20px;cursor:pointer;flex:none}
+#pv .lb .lx{position:absolute;top:3vh;right:3vw;width:auto;border-radius:999px;padding:0 18px;font:700 14px Inter,sans-serif}
+#pv .lb p{position:absolute;bottom:4vh;left:0;right:0;text-align:center;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#a9a39a}
+#pv .pr div[data-pick]{cursor:pointer;transition:transform .25s,box-shadow .25s}
+#pv .pr div[data-pick]:hover{transform:translateY(-6px)}
+#pv .pr div.sel{box-shadow:0 0 0 4px #ffd84a,0 30px 80px -20px rgba(255,216,74,.45)}
+#pv .pr div.sel::after{content:"\2713  Picked";position:absolute;top:2vh;right:1.4vw;background:#ffd84a;color:#141414;font:700 12px Inter,sans-serif;padding:6px 10px;border-radius:999px}
+#pv .tot{margin-top:3vh;font-size:clamp(15px,2.4vh,22px);color:#d8d2c7}
+#pv .tot b{font:400 clamp(24px,4.2vh,42px)/1 Anton,Impact,sans-serif;color:#ffd84a;margin:0 4px}
+#pv .tot span{display:block;font-size:clamp(11px,1.6vh,14px);color:#8f897f;margin-top:.6vh}
+@keyframes pvFade{from{opacity:0}to{opacity:1}}
+@keyframes pvZoom{from{opacity:0;transform:scale(.85) translateY(30px)}to{opacity:1;transform:none}}
+@media(max-width:760px){#pv .lb img{max-width:74vw;max-height:70vh}#pv .lb button{width:40px;height:40px}#pv .pr div.sel::after{top:10px;right:10px}#pv .vc{flex-wrap:wrap}#pv .pr{gap:10px;margin-top:2vh}#pv .pr div{padding:12px 16px}#pv .pr strong{font-size:28px;margin:2px 0}#pv .pr span{font-size:11px}#pv .tot{margin-top:1.4vh;font-size:14px}#pv .tot b{font-size:22px}#pv .tot span{display:none}}
+
+/* present mode: cinematic layer */
+#pv .sl.hasbg{overflow:hidden}
+#pv .sl.hasbg .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.5;animation:pvKen 22s ease-in-out infinite alternate}
+#pv .sl.hasbg::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,11,13,.92) 25%,rgba(11,11,13,.6) 65%,rgba(11,11,13,.35)),linear-gradient(0deg,#0b0b0d 2%,transparent 45%)}
+#pv .intro{position:absolute;inset:0;z-index:7;display:none;align-items:center;justify-content:center;flex-direction:column;background:#000;cursor:pointer}
+#pv .intro.on{display:flex}
+#pv .intro .lbx{position:absolute;left:0;right:0;height:50%;background:#000;z-index:2}
+#pv .intro .lbx.t{top:0}#pv .intro .lbx.b{bottom:0}
+#pv .intro.go .lbx.t{animation:pvBarT 1.1s cubic-bezier(.7,0,.2,1) both 2.6s}
+#pv .intro.go .lbx.b{animation:pvBarB 1.1s cubic-bezier(.7,0,.2,1) both 2.6s}
+#pv .intro p{position:relative;z-index:3;font:600 clamp(11px,1.6vh,14px)/1 ui-monospace,Menlo,monospace;letter-spacing:.4em;text-transform:uppercase;color:#a9a39a;opacity:0}
+#pv .intro h3{position:relative;z-index:3;font:400 clamp(40px,10vh,120px)/1 Yellowtail,cursive;color:#d21f2b;opacity:0;margin-top:2vh;text-shadow:0 0 40px rgba(210,31,43,.6)}
+#pv .intro.go p{animation:pvIntro 2.4s ease both .2s}
+#pv .intro.go h3{animation:pvIntro 2.2s ease both .7s}
+#pv .intro i{position:absolute;z-index:3;left:50%;top:50%;width:0;height:1px;background:linear-gradient(90deg,transparent,#ffd84a,transparent);transform:translate(-50%,-50%)}
+#pv .intro.go i{animation:pvSlit 1.2s cubic-bezier(.7,0,.2,1) both 2.2s}
+#pv .intro small{position:absolute;bottom:4vh;z-index:3;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:#555}
+@keyframes pvIntro{0%{opacity:0;transform:translateY(12px);letter-spacing:.6em}30%,75%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes pvBarT{to{transform:translateY(-100%)}}
+@keyframes pvBarB{to{transform:translateY(100%)}}
+@keyframes pvSlit{0%{width:0;opacity:1}60%{width:100vw;opacity:1}100%{width:100vw;opacity:0}}
+
+/* present mode: touch + shared budget */
+#pv button.ib{min-height:48px;min-width:48px;padding:12px 22px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#pv .ctl button{min-height:48px;min-width:56px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#pv button.ib:active,#pv .ctl button:active{transform:scale(.94)}
+#pv .pr div[data-pick]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#pv .pr div[data-pick]:active{transform:scale(.97)}
+#pv .prdays{justify-content:center;margin-top:2.4vh}
+#pv .tot .fee,#pv .tot .adm{display:block}
+#pv .tot .adm{margin-top:.8vh;font-size:clamp(13px,2vh,18px)}
+#pv .tot .adm b{color:#f4f1ea;font-size:clamp(18px,3vh,30px)}
+@media(max-width:760px){#pv .prdays{margin-top:1.2vh}#pv .prdays small{display:none}#pv button.ib{padding:10px 16px}#pv .tot .adm{font-size:13px}#pv .tot .adm b{font-size:18px}}
+@media(max-width:520px){#pv .ctl{gap:6px;padding:0 8px}#pv .ctl .cnt{display:none}#pv .dots{gap:4px}#pv .dots i{width:6px;height:6px}#pv .dots i.on{width:16px}}
+@media(prefers-reduced-motion:reduce){#pv *,#pv *::before,#pv *::after{animation:none!important;transition:none!important}#pv .st3 div{background-size:100% 3px}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <a class="logo" href="#top">Rabbit's</a>
+  <nav id="nav">
+    <a href="#jump">The jump</a><a href="#site">Website</a><a href="#proof">Ads</a><a href="#how">How it works</a><a href="#reach">Numbers</a><a href="#price">Price</a><a href="#faq">Questions</a><a href="#start">Start</a>
+  </nav>
+  <button class="pbtn" id="pvOpen" type="button" title="Full-screen preview (P)">&#9654; Present</button>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap grid">
+  <div>
+    <p class="eyebrow"><b>For Rabbit's Sports Cards</b>Prepared Dec 7, 2026</p>
+    <h1 class="h">Get Morton<span class="script">talking about</span>your shop.</h1>
+    <p>Ads on Facebook and Instagram that make people stop, comment and come in. Built from your own shop photos. Plus a website that's actually yours. Simple monthly price, cancel any month.</p>
+    <div class="meta-line">
+      <span class="chip">📍 142 S Main St, Morton</span>
+      <span class="chip">⭐ 4.8 on Google (22 reviews)</span>
+      <span class="chip">By Nolan Day Studio</span>
+    </div>
+    <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#jump">See the customer jump</a><a class="btn ghost" href="#start">How to start</a><a class="btn ghost" href="https://nday27.github.io/rabbits/v2/" target="_blank" rel="noopener">See your website ↗</a></p>
+  </div>
+  <div class="stack" aria-hidden="true">
+    <img src="ads/rip-feed.webp" alt="" width="720" height="900">
+    <img src="ads/twenty-feed.webp" alt="" width="720" height="900">
+    <img class="decal" src="img/decal.webp" alt="" width="476" height="290">
+  </div>
+</div></header>
+
+<section class="dark jump" id="jump"><div class="wrap">
+  <p class="eyebrow"><b>The customer jump</b>Estimates, not promises</p>
+  <h2 class="h">Today vs. with<br><span style="color:#ffd84a">ads + a website.</span></h2>
+  <p class="lead" style="color:#c9c3b8">What a small daily ad budget could add each month, on top of the customers you already get. Tap a budget to see it change.</p>
+  <div class="ba">
+    <div class="col before">
+      <h3>Rabbit's today</h3>
+      <ul>
+        <li><i>01</i>Google shows "Add website" on your listing</li>
+        <li><i>02</i>No ads running on Facebook or Instagram</li>
+        <li><i>03</i>New faces mostly from walk-by and word of mouth</li>
+        <li><i>04</i>No easy way to see what brings people in</li>
+      </ul>
+    </div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="col after">
+      <h3>With ads + your website, extra each month</h3>
+      <div class="days" role="group" aria-label="Daily ad money">
+        <button type="button" data-d="10" class="on">$10/day</button><button type="button" data-d="15">$15/day</button><button type="button" data-d="25">$25/day</button>
+      </div>
+      <div class="nums">
+        <div><small>Times people nearby see Rabbit's</small><strong id="j-views">32K&ndash;38K</strong></div>
+        <div><small>Taps to your website or messages</small><strong id="j-clicks">640&ndash;1,320</strong></div>
+        <div class="hot"><small>New people in the door</small><strong id="j-walk">13&ndash;66</strong></div>
+        <div class="hot"><small id="j-salelab">Example first-visit sales ($30 each)</small><strong id="j-sales">$390&ndash;$1,980</strong></div>
+        <div class="wide"><small>Over 12 months, new people in the door</small><strong id="j-year">156&ndash;792</strong></div>
+      </div>
+    </div>
+  </div>
+  <p class="src"><b>How we got these.</b> Facebook traffic ads average about 34&cent; to 70&cent; a click, and 1.7% to 4.1% of people who see an ad click it (WordStream 2025 averages). We assume only 2 to 5 of every 100 people who tap actually come in, and a $30 first sale. Ad money is paid by you to Meta. Real numbers replace these in your weekly text after week one, and your shop could do better or worse.</p>
+  <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#site">See the website</a><a class="btn ghost" href="#proof">See the ads</a></p>
+</div></section>
+
+<section id="site"><div class="wrap">
+  <p class="eyebrow"><b>Your website</b>Live preview, built for Rabbit's</p>
+  <h2 class="h">Walk into Rabbit's<br>from the couch.</h2>
+  <p class="lead">As people scroll, the site walks them through your real shop: Main Street, the case, the binders, the table. Hours, directions, one-tap call, and a page that says you buy collections and help with grading. Every ad points here.</p>
+  <div class="site">
+    <div class="desk"><div class="chrome"><i></i><i></i><i></i></div><img src="img/site-v2-desk.webp" alt="The Rabbit's Sports Cards website on a computer, first stop: Main Street" width="1400" height="875"></div>
+    <div class="phone"><img src="img/site-v2-phone.webp" alt="The Rabbit's Sports Cards website on a phone" width="520" height="1067"></div>
+  </div>
+  <div class="feat">
+    <div><b>Shows up on Google</b>Linked from your Google listing, so searches land on your page, not "Add website".</div>
+    <div><b>Made for phones</b>Most people will open it from an ad on their phone. Call and directions are one tap.</div>
+    <div><b>Yours to keep</b>The address is in your name. We set it up, you own it.</div>
+  </div>
+  <p style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="https://nday27.github.io/rabbits/v2/" target="_blank" rel="noopener">Open the full website ↗</a><a class="btn ghost" href="https://nday27.github.io/rabbits/" target="_blank" rel="noopener">Or see the simpler version ↗</a></p>
+</div></section>
+
+
+<section class="dark" id="proof"><div class="wrap">
+  <p class="eyebrow"><b>Proof</b>Made for Rabbit's, from your own shop</p>
+  <h2 class="h">This is what<br>Morton would see.</h2>
+  <p class="lead">Three of the samples, built from your own shop photos. Nothing has been posted or paid for.</p>
+  <div class="proof">
+    <figure><img src="ads/guess-feed.webp" alt="Sample feed ad: which box would you rip first" width="864" height="1080"><figcaption><b>Feed ad.</b> A guessing game. Comments push the ad to more people for the same money.</figcaption></figure>
+    <figure><video src="ads/walkin-reel.mp4" poster="ads/walkin-reel.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>Reel, 18 seconds.</b> Your shop, with slow camera moves through the aisles.</figcaption></figure>
+    <figure><img src="ads/giveaway-story.webp" alt="Sample story ad: win something off this shelf" width="720" height="1280"><figcaption><b>Story ad.</b> A giveaway. You pick the prize and the rules.</figcaption></figure>
+  </div>
+  <div class="stats">
+    <div><strong>8 + 8 + 3</strong><span>feed ads, story ads and videos ready to OK</span></div>
+    <div><strong>3 days</strong><span>from partner access to the first ads at Meta</span></div>
+    <div><strong>Every week</strong><span>a short text with what you spent and what it did</span></div>
+  </div>
+</div></section>
+
+<section id="plan"><div class="wrap">
+  <p class="eyebrow"><b>01</b>The plan in 10 seconds</p>
+  <h2 class="h">Three things.</h2>
+  <div class="three">
+    <div class="c"><div class="n">1</div><h3>Ads people answer</h3><p>Guessing games, giveaways and "rip it or keep it sealed?" posts. Comments make Meta show the ad to more people for the same money.</p></div>
+    <div class="c"><div class="n">2</div><h3>We run it every week</h3><p>New ads, answer comments, cut what flops, push what works. You get a short text every week with the numbers.</p></div>
+    <div class="c"><div class="n">3</div><h3>A website that's yours</h3><p>Right now Google shows "Add website" on your listing. Ads and Google searches need somewhere to land.</p></div>
+  </div>
+</div></section>
+
+<section class="dark" id="ads"><div class="wrap">
+  <p class="eyebrow"><b>02</b>The ads</p>
+  <h2 class="h">Made to stop<br>the scroll.</h2>
+  <p class="lead">Every ad starts with a question collectors can't help answering. Real photos of your shop, no stock pictures. These are samples: nothing has been posted or paid for.</p>
+  <div class="toggle" role="tablist">
+    <button class="on" data-v="feed" role="tab" aria-selected="true">Feed (8)</button>
+    <button data-v="story" role="tab" aria-selected="false">Stories (8)</button>
+    <button data-v="video" role="tab" aria-selected="false">Videos (2)</button>
+  </div>
+  <div class="ads" id="v-feed"></div>
+  <div class="stories" id="v-story"></div>
+  <div class="videos" id="v-video">
+    <figure><video src="ads/walkin-reel.mp4" poster="ads/walkin-reel.jpg" controls playsinline preload="none"></video><figcaption><b>Walk-in reel, 18 seconds.</b> Slow camera moves through your shop, ending on a comment question.</figcaption></figure>
+    <figure><video src="ads/hook-reel.mp4" poster="ads/hook-reel.jpg" controls playsinline preload="none"></video><figcaption><b>17-second reel.</b> Your photos, quick cuts, ends on "What's your grail card? Comment it."</figcaption></figure>
+    
+  </div>
+  <div class="note"><b>Playing by Meta's rules.</b> Comment games and giveaways are allowed on a business Page. We never ask people to tag friends or share to enter (Meta doesn't allow that), and every giveaway says it isn't run by Meta. You pick the prize and the rules before anything goes up.</div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <p class="eyebrow"><b>03</b>How it works</p>
+  <h2 class="h">You run the shop.<br>We run the ads.</h2>
+  <div class="steps">
+    <div><span class="k">Step 1</span><h3>You say yes and add us</h3><p>Add Nolan Day Studio as a partner on your Facebook Page and ad account. You still own both. Takes about 10 minutes.</p></div>
+    <div><span class="k">Step 2</span><h3>We make the ads</h3><p>From your photos and what's new in the shop. You OK every ad before it runs.</p></div>
+    <div><span class="k">Step 3</span><h3>Meta shows them nearby</h3><p>To people within about 25 miles of Morton who like sports cards, Pokémon and local teams.</p></div>
+    <div><span class="k">Step 4</span><h3>We tune it weekly</h3><p>Answer comments, turn off the weak ads, make new ones. A short text every week: spent, clicks, messages, best ad.</p></div>
+  </div>
+  <p class="fine" style="margin:22px 0 0;color:var(--mute)">How the visuals are made: we start from real photos of your shop and use AI tools to fix light and color and add slow camera motion. Nothing in the shop is made up.</p>
+  <div class="who">
+    <div><h4>You do</h4><ul><li>Pick a daily ad budget (you pay Meta directly)</li><li>OK the ads</li><li>Send a photo when something cool comes in</li></ul></div>
+    <div><h4>We do</h4><ul><li>All the design, writing and video</li><li>Setup, targeting and the weekly check-ins</li><li>Reply to comments and messages within a day, if you want</li></ul></div>
+  </div>
+</div></section>
+
+<section class="dark" id="reach"><div class="wrap">
+  <p class="eyebrow"><b>04</b>What your ad money gets you</p>
+  <h2 class="h">Thousands of eyes.<br>Real people walking in.</h2>
+  <p class="lead">Slide to pick a daily ad budget. These are estimates from public averages for Facebook ads, not a promise. Your real numbers show up in the weekly text after week one.</p>
+  <div class="calc">
+    <div class="panel">
+      <label class="row"><span>Daily ad money <output id="o-day">$10</output></span><input id="day" type="range" min="5" max="50" step="1" value="10" aria-label="Daily ad money"></label>
+      <label class="row"><span>Average sale in the shop <output id="o-sale">$30</output></span><input id="sale" type="range" min="10" max="150" step="5" value="30" aria-label="Average sale"></label>
+      <p class="fine" style="color:#a9a39a">How we got these: Facebook traffic ads average about 34¢ to 70¢ a click and 1.7% to 4.1% of viewers click (WordStream 2025 averages, all businesses and collectibles shops). We assume only 2 to 5 of every 100 clickers come in. Your shop could do better or worse.</p>
+    </div>
+    <div class="panel">
+      <div class="big">
+        <div><small>Ad money a month</small><strong id="r-money">$300</strong></div>
+        <div><small>Times people see an ad</small><strong id="r-views">32K–38K</strong></div>
+        <div class="hl"><small>Clicks a month</small><strong id="r-clicks">640–1,320</strong></div>
+        <div class="hl"><small>New people in the door</small><strong id="r-walk">13–66</strong></div>
+      </div>
+      <div class="big" style="margin-top:14px;grid-template-columns:1fr">
+        <div style="background:var(--red);color:#fff"><small>Example sales from them, first visit only</small><strong id="r-sales">$390–$1,980</strong></div>
+      </div>
+      <p class="fine" style="color:#a9a39a">Collectors come back. One new regular is worth a lot more than their first visit.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+  <p class="eyebrow"><b>06</b>The price</p>
+  <h2 class="h">Simple. No contract.</h2>
+  <p class="lead">Pick an ads plan. Add the website if you want it. Your ad money goes straight to Meta on your own card, so you always see where every dollar went.</p>
+  <div class="plans" role="radiogroup" aria-label="Ads plan">
+    <div class="plan" data-plan="starter" data-price="299" role="radio" tabindex="0" aria-checked="false"><span class="box"></span><h3>Ads Starter</h3><div class="p">$299<small> /month</small></div><p style="color:var(--mute);font-size:15px">Good with about $10 a day of ad money.</p><ul><li>Up to 4 new ads a month</li><li>One campaign, set up and tuned</li><li>Weekly text with the numbers</li></ul></div>
+    <div class="plan on" data-plan="growth" data-price="499" role="radio" tabindex="0" aria-checked="true"><span class="pop">Best fit for you</span><span class="box"></span><h3>Ads Growth</h3><div class="p">$499<small> /month</small></div><p style="color:var(--mute);font-size:15px">Good with about $20 a day of ad money.</p><ul><li>Up to 8 new ads a month, video included</li><li>Giveaway and comment-game posts run for you</li><li>We answer comments and messages</li><li>Weekly text plus a monthly check-in</li></ul></div>
+    <div class="plan" data-site="1" role="checkbox" tabindex="0" aria-checked="true" id="siteBox"><span class="box"></span><h3>Website add-on</h3><div class="p">$800<small> once</small></div><p style="color:var(--mute);font-size:15px">On top of your ads plan.</p><ul><li>The custom Rabbit's site you just saw</li><li>Set up on your own address</li><li>Hooked to your Google listing</li><li>Ready about a week after you send photos and hours</li></ul></div>
+  </div>
+  <div class="receipt">
+    <div class="panel">
+      <table>
+        <tr><td>Ads plan <span class="who-pays">to Nolan Day Studio, monthly</span></td><td id="t-plan">$499</td></tr>
+        <tr id="row-site"><td>Website <span class="who-pays">to Nolan Day Studio, one time</span></td><td>$800</td></tr>
+        <tr><td>Ad money (<span id="t-dayl">$10</span> a day) <span class="who-pays">to Meta, on your card</span></td><td id="t-ads">$300</td></tr>
+        <tr class="tot"><td>First month</td><td id="t-first">$1,749</td></tr>
+        <tr><td>Each month after</td><td id="t-after">$949</td></tr>
+      </table>
+      <p class="fine">Daily ad money is set in section 04. Domain name for the website is about $12 to $25 a year, paid to the domain company in your name. Stop any month: tell us and we switch the ads off the same day.</p>
+    </div>
+    <div class="panel" style="background:var(--ink);color:#fff;border:0">
+      <p class="eyebrow" style="color:#a9a39a">Paid the way you like</p>
+      <p style="font-size:20px;font-weight:700;margin:12px 0 8px">Venmo or Cash App.</p>
+      <p style="color:#cfc9bf;font-size:16px">The ads plan is due when the first ads go to Meta for review. The website is paid when you OK the finished site.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <p class="eyebrow"><b>07</b>Fair questions</p>
+  <h2 class="h">Before you ask.</h2>
+  <details><summary>Do you promise more customers?</summary><p>No one honest can. We promise the work, fresh ads, and real numbers every week. If it isn't working by day 30, we change it or you stop.</p></details>
+  <details><summary>How much ad money do I need?</summary><p>About $10 to $20 a day is enough to learn what works around Morton. You set it and can lower it any day.</p></details>
+  <details><summary>I boosted a post once and nothing happened.</summary><p>A boost shows one post to whoever. This picks who sees it, tests several ads, keeps the winners and gives people a reason to comment and come in.</p></details>
+  <details><summary>Who owns the Facebook Page, ad account and website?</summary><p>You do. We're added as a partner and you can remove us any time. The website address is in your name.</p></details>
+  <details><summary>What about the giveaway?</summary><p>Only if you want one. You pick the prize (like one box off the wall), the date and the rules. We write the post and the official rules. No tagging or sharing to enter.</p></details>
+  <details><summary>How fast does this start?</summary><p>First ads ready within 3 working days of getting partner access. Meta reviews new ads, usually within a day.</p></details>
+</div></section>
+
+<section class="dark close" id="start"><div class="wrap">
+  <p class="eyebrow"><b>08</b>Next step</p>
+  <h2 class="h">Let's make<br>the first ad.</h2>
+  <div class="yes">
+    <div><b>Today</b><p>Tell Nolan which plan and a daily budget. Pick a giveaway prize if you want one.</p></div>
+    <div><b>This week</b><p>Add us as a partner on Facebook. You OK the first ads. They go to Meta, with Meta's AI disclosure turned on in Ads Manager where it applies.</p></div>
+    <div><b>Week 1</b><p>First text with real numbers. Website goes live once you OK it.</p></div>
+  </div>
+  <div class="pick">
+    <p class="eyebrow" style="color:#a9a39a">Your pick so far</p>
+    <ul><li><span id="p-plan">Ads Growth</span><b id="p-planp">$499/mo</b></li><li id="p-siterow"><span>Website add-on</span><b>$800 once</b></li><li><span>Ad money to Meta, <i id="p-day">$10</i> a day</span><b id="p-ads">$300/mo</b></li><li class="t"><span>First month</span><b id="p-first">$1,749</b></li></ul>
+    <p class="fine" style="color:#a9a39a">Change it in the price section above. No contract: stop any month.</p>
+  </div>
+  <p style="margin-top:32px;font-size:22px;font-weight:700">Say "let's do it" and the first ads are made this week.</p>
+  <p style="margin-top:10px;font-size:18px">Nolan Day · Nolan Day Studio · Morton, IL</p>
+</div></section>
+
+
+<div id="pv" role="dialog" aria-modal="true" aria-label="Full-screen preview">
+ <i class="glow a"></i><i class="glow b"></i><i class="grain"></i><i class="bar" id="pvBar"></i><i class="wipe" id="pvW"></i><i class="spot"></i>
+ <div class="intro" id="pvIntro" aria-hidden="true"><i class="lbx t"></i><i class="lbx b"></i><p>Nolan Day Studio presents</p><h3>Rabbit's</h3><i></i><small>Click to skip</small></div>
+ <p class="brand"><b>Rabbit's</b> &times; Nolan Day Studio</p>
+ <div class="sl title">
+  <video class="bgv" data-pv src="ads/pv-tbl.mp4" poster="ads/pv-tbl.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <p class="k"><b>For Rabbit's Sports Cards</b>142 S Main St, Morton</p>
+  <div class="y">Rabbit's</div>
+  <h2>Get Morton talking<br>about <em>your shop.</em></h2>
+  <p class="l">Ads people answer, a website that walks them in, and a simple monthly price. Prepared by Nolan Day Studio.</p>
+  <div class="tick" aria-hidden="true"><span>Sports cards<i>&#9670;</i>Collectibles<i>&#9670;</i>We buy collections<i>&#9670;</i>Grading help<i>&#9670;</i>142 S Main St, Morton<i>&#9670;</i></span><span>Sports cards<i>&#9670;</i>Collectibles<i>&#9670;</i>We buy collections<i>&#9670;</i>Grading help<i>&#9670;</i>142 S Main St, Morton<i>&#9670;</i></span></div>
+ </div>
+ <div class="sl hasbg">
+  <video class="bgv" data-pv src="ads/pv-cnt.mp4" poster="ads/pv-cnt.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <p class="k"><b>The customer jump</b>Estimates, not promises</p>
+  <h2>What <em>$<span data-j="day">10</span> a day</em> could add each month</h2>
+  <div class="jn">
+   <div><small>Times people nearby see Rabbit's</small><strong data-j="views"></strong></div>
+   <div><small>Taps to your website or messages</small><strong data-j="clicks"></strong></div>
+   <div class="hot"><small>New people in the door</small><strong data-j="walk"></strong></div>
+   <div class="hot"><small>Over 12 months</small><strong data-j="year"></strong></div>
+  </div>
+  <div class="pvdays" role="group" aria-label="Daily ad money"><small>Try a budget</small><button type="button" class="ib" data-pd="10">$10/day</button><button type="button" class="ib" data-pd="15">$15/day</button><button type="button" class="ib" data-pd="25">$25/day</button></div>
+  <p class="fine">Based on WordStream 2025 Facebook ad averages (34&cent; to 70&cent; a click, 1.7% to 4.1% click rate), assuming 2 to 5 of every 100 people who tap come in. Real numbers arrive in your weekly text.</p>
+ </div>
+ <div class="sl">
+  <p class="k"><b>Your website</b>Built for Rabbit's</p>
+  <h2>Walk in from <em>the couch.</em></h2>
+  <div class="row"><div class="desk"><i></i><img src="img/site-v2-desk.webp" alt="Rabbit's website on a computer"></div><div class="ph"><img src="img/site-v2-phone.webp" alt="Rabbit's website on a phone"></div></div>
+ </div>
+ <div class="sl">
+  <p class="k"><b>The ads</b>Feed posts</p>
+  <h2>Made to stop <em>the scroll.</em></h2>
+  <div class="row ads"><img src="ads/guess-feed.webp" alt="Which box would you rip first"><img src="ads/rip-feed.webp" alt="Rip it or keep it sealed"><img src="ads/twenty-feed.webp" alt="The $20 challenge"><img src="ads/attic-feed.webp" alt="We buy collections"></div>
+ </div>
+ <div class="sl">
+  <p class="k"><b>The ads</b>Stories</p>
+  <h2>Full screen on <em>every phone.</em></h2>
+  <div class="row ads st"><img src="ads/giveaway-story.webp" alt="Giveaway story"><img src="ads/bears-story.webp" alt="Bears fans story"><img src="ads/psa-story.webp" alt="PSA grading story"><img src="ads/rate-story.webp" alt="Rate our card table story"></div>
+ </div>
+ <div class="sl">
+  <p class="k"><b>The ads</b>Reel, 18 seconds</p>
+  <h2>Your shop, <em>in motion.</em></h2>
+  <div class="reel"><div class="stack"><div class="pv-ph"><video id="pvReel" data-pv src="ads/walkin-reel.mp4" poster="ads/walkin-reel.jpg" muted loop playsinline preload="none"></video></div>
+   <div class="vc"><button type="button" class="ib" id="pvPlay" aria-label="Pause reel">&#10074;&#10074; Pause</button><button type="button" class="ib" id="pvSnd" aria-label="Turn sound on">&#128263; Sound off</button><input type="range" id="pvVol" min="0" max="1" step="0.05" value="0.8" aria-label="Reel volume"><button type="button" class="ib" id="pvRe" aria-label="Restart reel">&#8635;</button></div></div>
+   <div class="chips"><span><b>18 seconds</b>Short enough to watch to the end.</span><span><b>Your real shop</b>Main Street, the case, the binders, the table.</span><span><b>Ends on a question</b>So people stop, comment and tag a friend who collects.</span></div></div>
+ </div>
+ <div class="sl hasbg">
+  <video class="bgv" data-pv src="ads/pv-bnd.mp4" poster="ads/pv-bnd.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <p class="k"><b>What you get</b>Done for you, every month</p>
+  <h2>You run the shop. <em>We handle the rest.</em></h2>
+  <div class="wg">
+   <div><span>01</span><b>A website that walks them in</b>Hours, directions, one-tap call, and your real shop on every screen.</div>
+   <div><span>02</span><b>New ads every month</b>Questions collectors can't help answering, made from your own photos.</div>
+   <div><span>03</span><b>We run them for you</b>Set up, watched and tuned on Facebook and Instagram.</div>
+   <div><span>04</span><b>A weekly text</b>Real numbers in plain words, so you see what works.</div>
+  </div>
+ </div>
+ <div class="sl hasbg">
+  <video class="bgv" data-pv src="ads/pv-reg.mp4" poster="ads/pv-reg.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <p class="k"><b>The price</b>No contract, stop any month</p>
+  <h2>Simple. <em>No surprises.</em></h2>
+  <div class="pr">
+   <div data-pick="299" role="button" tabindex="0"><h3>Ads Starter</h3><strong>$299</strong><span>a month. Up to 4 new ads a month, set up and tuned, weekly text.</span></div>
+   <div class="best" data-pick="499" role="button" tabindex="0"><h3>Ads Growth</h3><strong>$499</strong><span>a month. Up to 8 new ads with video, giveaways run for you, comments answered.</span></div>
+   <div data-pick="site" role="button" tabindex="0"><h3>Website add-on</h3><strong>$800</strong><span>once. The custom Rabbit's site, on your own address, linked to Google.</span></div>
+  </div>
+  <div class="pvdays prdays" role="group" aria-label="Daily ad money"><small>Ad budget</small><button type="button" class="ib" data-pd="10">$10/day</button><button type="button" class="ib" data-pd="15">$15/day</button><button type="button" class="ib" data-pd="25">$25/day</button></div>
+  <p class="tot" id="pvTot"></p>
+ </div>
+ <div class="sl hasbg">
+  <video class="bgv" data-pv src="ads/pv-wall.mp4" poster="ads/pv-wall.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <p class="k"><b>Start</b>Three steps</p>
+  <h2>Say <em>"let's do it."</em></h2>
+  <div class="st3">
+   <div><b>Today</b>Pick a plan and a daily budget.</div>
+   <div><b>This week</b>Add us as a partner on Facebook. You OK the first ads.</div>
+   <div><b>Week 1</b>First text with real numbers. Website goes live once you OK it.</div>
+  </div>
+  <div class="cta">Let's get Morton talking &rarr;</div>
+ </div>
+ <div class="lb" id="pvLb" role="dialog" aria-label="Ad close-up"><button type="button" class="lx" id="pvLbX">&#10005; Close</button><button type="button" id="pvLbP" aria-label="Previous ad">&#8592;</button><img id="pvLbI" alt=""><button type="button" id="pvLbN" aria-label="Next ad">&#8594;</button><p id="pvLbC"></p></div>
+ <div class="ctl"><button type="button" id="pvX" aria-label="Exit preview">&#10005; Exit</button><button type="button" id="pvP" aria-label="Previous slide">&#8592;</button><div class="dots" id="pvD"></div><button type="button" id="pvN" aria-label="Next slide">&#8594;</button><span class="cnt" id="pvC"></span></div>
+</div>
+
+<footer><div class="wrap">Sample plan prepared for Rabbit's Sports Cards and Collectibles by Nolan Day Studio. Ad samples use the shop's own photos. Estimates use WordStream's 2025 Facebook ad averages (<a href="https://www.wordstream.com/blog/facebook-ads-benchmarks-2025" rel="noopener">source</a>) and are not a promise.</div></footer>
+
+<script>
+const ADS=[
+ ['guess','Guessing game','Pop quiz, Morton 🃏 Three boxes on our wall. Which one would you rip first: 1, 2 or 3? Most votes gets opened live in the shop. 142 S Main St.','Everyone has a guess. Guessing games pull hundreds of comments, and comments make Meta show the ad to more people.'],
+ ['giveaway','Giveaway','Giveaway 🎁 Win something off this shelf. Comment the item you want. Winner drawn in the shop. Rules in the comments. Not sponsored by or associated with Meta.','The strongest comment pull there is. Winner has to come in to pick it up.'],
+ ['rip','Debate','You pull a hobby box off our wall. Be honest: rip it on the spot or keep it sealed? Tell us in the comments.','Collectors argue about this for fun. Arguments are free reach.'],
+ ['attic','We buy collections','That shoebox in the closet? We buy football, basketball, baseball and Pokémon collections. Bring it by Rabbit\'s for an offer.','Reaches people who aren\'t collectors yet, and brings in inventory.'],
+ ['psa','Grading help','Before you sell that card raw, find out if it could grade. We help with PSA submissions at Rabbit\'s on Main St.','Gives people a reason to walk in with a card in hand.'],
+ ['rate','Rate it','Morton has a real card shop. Wax wall, singles, binders and a table to open packs. Rate our card table 1–10.','People love to score things. Easy comment, shows off the shop.'],
+ ['bears','Local pride','Bears fans only. Name a better 51. We\'ll wait. Then come argue about it at the counter.','Bears country. Everyone has an answer, and half of them are wrong.'],
+ ['twenty','Budget question','$20 and 10 minutes in a card shop. Packs, singles or supplies? What are you grabbing?','Tells new people they don\'t need big money to come in.']
+];
+const feed=document.getElementById('v-feed');
+feed.innerHTML=ADS.map(([id,k,t,w])=>`<div><article class="post"><div class="top"><img src="img/decal.webp" alt=""><div><b>Rabbit's Sports Cards</b><small>Sponsored · 🌐</small></div></div><p class="txt">${t}</p><div class="pic"><img src="ads/${id}-feed.webp" alt="Sample ad: ${k}" width="720" height="900" loading="lazy"></div><div class="bot"><span>Morton, IL</span><i>Send message</i></div></article><p class="why"><b>${k}</b><br>${w}</p></div>`).join('');
+document.getElementById('v-story').innerHTML=['guess','giveaway','rip','bears','twenty','attic','psa','rate'].map(id=>`<figure><img src="ads/${id}-story.webp" alt="Sample story ad" width="540" height="960" loading="lazy"></figure>`).join('');
+const views={feed:'v-feed',story:'v-story',video:'v-video'};
+document.querySelectorAll('.toggle button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.toggle button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
+ for(const [k,v] of Object.entries(views)) document.getElementById(v).style.display=k===b.dataset.v?'grid':'none';
+ if(b.dataset.v!=='video') document.querySelectorAll('#v-video video').forEach(v=>v.pause());
+});
+// calculator
+const $=id=>document.getElementById(id), fmt=n=>'$'+Math.round(n).toLocaleString('en-US'), num=n=>Math.round(n).toLocaleString('en-US');
+const k=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.0','')+'K':num(n);
+let plan=499, site=true;
+function calc(){
+ const d=+$('day').value, s=+$('sale').value, m=d*30;
+ const cLo=m/0.70, cHi=m/0.34;           // clicks: CPC 70¢ (all) to 34¢ (collectibles)
+ const vLo=cHi/0.0413, vHi=cLo/0.0171;   // views = clicks / CTR
+ const wLo=cLo*0.02, wHi=cHi*0.05;
+ $('o-day').textContent='$'+d; $('o-sale').textContent='$'+s;
+ $('r-money').textContent=fmt(m);
+ $('r-views').textContent=k(Math.min(vLo,vHi))+'–'+k(Math.max(vLo,vHi));
+ $('r-clicks').textContent=num(cLo)+'–'+num(cHi);
+ $('r-walk').textContent=num(wLo)+'–'+num(wHi);
+ $('r-sales').textContent=fmt(wLo*s)+'–'+fmt(wHi*s);
+ $('j-views').textContent=$('r-views').textContent; $('j-clicks').textContent=$('r-clicks').textContent; $('j-walk').textContent=$('r-walk').textContent;
+ $('j-sales').textContent=$('r-sales').textContent; $('j-year').textContent=num(wLo*12)+'–'+num(wHi*12); $('j-salelab').textContent='Example first-visit sales ($'+s+' each)';
+ document.querySelectorAll('#jump .days button').forEach(x=>x.classList.toggle('on',+x.dataset.d===d));
+ $('t-plan').textContent=fmt(plan); $('t-dayl').textContent='$'+d; $('t-ads').textContent=fmt(m);
+ $('row-site').style.display=site?'':'none';
+ $('t-first').textContent=fmt(plan+m+(site?800:0)); $('t-after').textContent=fmt(plan+m);
+ $('p-plan').textContent=plan===499?'Ads Growth':'Ads Starter'; $('p-planp').textContent=fmt(plan)+'/mo'; $('p-siterow').style.display=site?'':'none'; $('p-day').textContent='$'+d; $('p-ads').textContent=fmt(m)+'/mo'; $('p-first').textContent=$('t-first').textContent;
+}
+$('day').oninput=calc; document.querySelectorAll('#jump .days button').forEach(b=>b.onclick=()=>{$('day').value=b.dataset.d;calc()}); $('sale').oninput=calc;
+document.querySelectorAll('.plan[data-plan]').forEach(p=>{const pick=()=>{document.querySelectorAll('.plan[data-plan]').forEach(x=>{x.classList.toggle('on',x===p);x.setAttribute('aria-checked',x===p)});plan=+p.dataset.price;calc()};p.onclick=pick;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}}});
+const sb=$('siteBox'); sb.classList.add('on'); const tog=()=>{site=!site;sb.classList.toggle('on',site);sb.setAttribute('aria-checked',site);calc()}; sb.onclick=tog; sb.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}};
+calc();
+// nav highlight
+const links=[...document.querySelectorAll('#nav a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+['jump','site','proof','ads','how','reach','price','faq','start'].forEach(id=>io.observe($(id)));
+
+// present mode
+(()=>{const pv=$('pv'),sl=[...pv.querySelectorAll('.sl')];let i=0;
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ sl.forEach((x,j)=>{x.dataset.n=String(j+1).padStart(2,'0');[...x.children].forEach((c,k)=>c.style.setProperty('--i',k));
+  x.querySelectorAll('.jn>div,.row img,.wg>div,.pr>div,.st3>div,.chips span').forEach((c,k)=>c.style.setProperty('--i',k));
+  const h=x.querySelector('h2');if(h){let w=0;const walk=n=>{[...n.childNodes].forEach(t=>{if(t.nodeType===3){const f=document.createDocumentFragment();t.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.append(p);return}const o=document.createElement('span');o.className='w';const q=document.createElement('span');q.textContent=p;q.style.setProperty('--w',w++);o.append(q);f.append(o)});t.replaceWith(f)}else if(t.nodeType===1&&t.tagName!=='BR'&&!t.classList.contains('w'))walk(t)})};walk(h)}});
+ const count=x=>{if(calm)return;x.querySelectorAll('[data-j]').forEach(e=>{const k=e.dataset.j;if(k==='day')return;const fin=e.dataset.f||e.textContent,parts=fin.split('–');const ps=parts.map(t=>{const m=t.match(/^([^0-9]*)([0-9.,]+)(.*)$/);return m?{pre:m[1],v:parseFloat(m[2].replace(/,/g,'')),suf:m[3]}:null});if(ps.some(q=>!q))return;const t0=performance.now(),D=1400;
+  const step=t=>{const r=Math.min(1,(t-t0)/D),ez=1-Math.pow(1-r,3);e.textContent=ps.map(q=>q.pre+Math.round(q.v*ez).toLocaleString('en-US')+q.suf).join('–');if(r<1)requestAnimationFrame(step);else e.textContent=fin};setTimeout(()=>requestAnimationFrame(step),550)})};
+ $('pvD').innerHTML=sl.map(()=>'<i></i>').join('');const dots=[...$('pvD').children];
+ const fill=()=>{const g=id=>$(id).textContent;pv.querySelectorAll('[data-j]').forEach(e=>{const k=e.dataset.j;e.textContent=k==='day'?$('day').value:g('j-'+k);e.dataset.f=e.textContent})};
+ const show=n=>{const prev=i;i=Math.max(0,Math.min(sl.length-1,n));$('pvBar').style.width=((i+1)/sl.length*100)+'%';
+  if(prev!==i&&!calm){const w=$('pvW');w.classList.remove('go');void w.offsetWidth;w.classList.add('go')}
+  if(i!==prev||!sl[i].classList.contains('cur')){sl.forEach(x=>x.classList.remove('cur'));void pv.offsetWidth}
+  sl.forEach((x,j)=>x.classList.toggle('cur',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i));$('pvC').textContent=(i+1)+' / '+sl.length;
+  pv.querySelectorAll('video[data-pv]').forEach(v=>{if(sl[i].contains(v)){v.play().catch(()=>{})}else v.pause()});count(sl[i])};
+ const intro=$('pvIntro');let it=null;const endIntro=()=>{clearTimeout(it);intro.classList.remove('on','go')};intro.onclick=endIntro;
+ const open=()=>{fill();syncDays();syncTot();pv.classList.add('on');document.body.classList.add('pv-on');show(0);
+  if(!calm){intro.classList.add('on');void intro.offsetWidth;intro.classList.add('go');it=setTimeout(()=>{endIntro();show(0)},3800)}pv.requestFullscreen?.().catch(()=>{})};
+ const close=()=>{pv.classList.remove('on');document.body.classList.remove('pv-on');pv.querySelectorAll('video').forEach(v=>v.pause());if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
+ 
+ // budget buttons
+ const days=[...pv.querySelectorAll('[data-pd]')];const syncDays=()=>days.forEach(b=>b.classList.toggle('on',b.dataset.pd===$('day').value));
+ days.forEach(b=>b.onclick=()=>{$('day').value=b.dataset.pd;calc();fill();syncDays();count(sl[i]);syncTot()});
+ // reel controls
+ const rv=$('pvReel'),vol=$('pvVol');let paused=false;
+ const sndUI=()=>{const on=!rv.muted&&rv.volume>0;$('pvSnd').innerHTML=on?'&#128266; Sound on':'&#128263; Sound off';$('pvSnd').classList.toggle('on',on);$('pvSnd').setAttribute('aria-label',on?'Turn sound off':'Turn sound on')};
+ $('pvSnd').onclick=()=>{rv.muted=!rv.muted;if(!rv.muted&&+vol.value===0)vol.value=.8;rv.volume=+vol.value;if(!rv.muted&&!paused)rv.play().catch(()=>{});sndUI()};
+ vol.oninput=()=>{rv.volume=+vol.value;rv.muted=+vol.value===0;sndUI()};
+ $('pvPlay').onclick=()=>{paused=!rv.paused;if(paused){rv.pause()}else{rv.play().catch(()=>{})}$('pvPlay').innerHTML=paused?'&#9654; Play':'&#10074;&#10074; Pause'};
+ $('pvRe').onclick=()=>{rv.currentTime=0;paused=false;rv.play().catch(()=>{});$('pvPlay').innerHTML='&#10074;&#10074; Pause'};
+ // ad close-ups
+ const lb=$('pvLb'),ads=[...pv.querySelectorAll('.row.ads img')];let li=0;
+ const lbShow=n=>{li=(n+ads.length)%ads.length;const im=$('pvLbI');im.src=ads[li].src;im.alt=ads[li].alt;im.style.animation='none';void im.offsetWidth;im.style.animation='';$('pvLbC').textContent=(li+1)+' / '+ads.length+'  ·  '+ads[li].alt};
+ ads.forEach((a,k)=>a.onclick=()=>{lb.classList.add('on');lbShow(k)});
+ const lbClose=()=>lb.classList.remove('on');$('pvLbX').onclick=lbClose;$('pvLbP').onclick=()=>lbShow(li-1);$('pvLbN').onclick=()=>lbShow(li+1);lb.onclick=e=>{if(e.target===lb)lbClose()};
+ // plan picker
+ const picks=[...pv.querySelectorAll('[data-pick]')];
+ const syncTot=()=>{const pl=document.querySelector('.plan[data-plan].on'),site=$('siteBox').classList.contains('on');picks.forEach(c=>c.classList.toggle('sel',c.dataset.pick==='site'?site:c.dataset.pick===pl?.dataset.price));
+  const n=t=>+t.replace(/[^0-9]/g,''),pf=n($('t-plan').textContent),d=+$('day').value,ad=n($('t-ads').textContent);
+  $('pvTot').innerHTML='<span class="fee">Our fee: <b>'+fmt(pf+(site?800:0))+'</b> first month, then <b>'+fmt(pf)+'</b> a month</span><span class="adm">+ ad money <b>'+fmt(ad)+'</b> a month ($'+d+'/day), paid straight to Meta on your own card</span><span>All in: '+$('t-first').textContent+' first month, then '+$('t-after').textContent+' a month. Tap a card or a budget to change it.</span>'};
+ picks.forEach(c=>{const act=()=>{if(c.dataset.pick==='site')$('siteBox').click();else document.querySelector('.plan[data-price="'+c.dataset.pick+'"]').click();syncTot()};c.onclick=act;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();act()}}});
+ // cursor spotlight
+ pv.addEventListener('pointermove',e=>{pv.style.setProperty('--mx',e.clientX+'px');pv.style.setProperty('--my',e.clientY+'px')});
+ $('pvOpen').onclick=open;$('pvX').onclick=close;$('pvP').onclick=()=>show(i-1);$('pvN').onclick=()=>show(i+1);
+ document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;const on=pv.classList.contains('on');
+  if(!on){if(e.key==='p'||e.key==='P')open();return}
+  if(intro.classList.contains('on')){endIntro();show(0);e.preventDefault();return}
+  if(lb.classList.contains('on')){if(e.key==='Escape')lbClose();else if(e.key==='ArrowRight')lbShow(li+1);else if(e.key==='ArrowLeft')lbShow(li-1);e.preventDefault();return}
+  if((e.key===' '||e.key==='Enter')&&e.target.closest&&e.target.closest('#pv button,#pv [role=button]'))return;
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}else if(e.key==='Escape')close();else if(e.key==='Home')show(0);else if(e.key==='End')show(sl.length-1)});
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&pv.classList.contains('on')){if(lb.classList.contains('on'))lbClose();else close()}});
+ let x0=null;pv.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});pv.addEventListener('touchend',e=>{if(x0===null)return;if(lb.classList.contains('on')){const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)lbShow(li+(dx<0?1:-1));x0=null;return}const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null});
+ if(location.hash==='#present')open();
+})();
+</script>
+</body>
+</html>
